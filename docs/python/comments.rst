@@ -141,8 +141,7 @@ Multiple Choice Questions
         [x] # This is a comment | Correct! Prefixing text with # creates a valid comment.
         [ ] // This is a comment | Incorrect. // is integer division in Python.
         [ ] -- This is a comment | Incorrect. Double dashes are used in SQL, not Python.
-        [ ] /* This is a comment */ | Incorrect. C-style comment syntax is invalid in Python.
-
+        [ ] <!-- This is a comment --> | Incorrect. HTML comment syntax is not valid in Python.
 
     .. multichoice::
 
@@ -332,8 +331,7 @@ Multiple Choice Questions
         [x] Place a # character at the beginning of every individual line | Correct! Each comment line must explicitly begin with #.
         [ ] Place # only on the first line and # on the last line | Incorrect. Python requires # on every line.
         [ ] Use #* and *# to enclose the block | Incorrect. That syntax is invalid in Python.
-        [ ] Wrap the lines inside braces {# ... #} | Incorrect. Brace comments are not supported in Python.
-
+        [ ] Use a single # and press Enter to continue | Incorrect. Each line must start with # for valid comments.
 
     .. multichoice::
 

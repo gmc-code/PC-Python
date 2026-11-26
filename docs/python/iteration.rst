@@ -198,7 +198,7 @@ Multiple Choice Questions
 ----
 
 While Loops and Condition-Controlled Repetition
-==============================================
+=================================================
 
 A ``while`` loop repeats a block of code continuously **as long as** a specified condition evaluates to ``True``:
 
@@ -378,7 +378,7 @@ Multiple Choice Questions
 ----
 
 Loop Control Statements (Break and Continue)
-===========================================
+----------------------------------------------------
 
 Python provides special control statements to alter standard loop behavior:
 

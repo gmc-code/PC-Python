@@ -30,7 +30,7 @@ Turtle methods
 | **t.right(angle)**, **t.rt(angle)**: turn right, clockwise, angle degrees
 | **t.setheading(to_angle)**, **t.seth(to_angle)**: change heading to direction angle degrees
 | **t.heading()**: return the current direction angle
-| **t.towards(x, y)**: return the angle between the line from turtle position to position specified by (x,y), the vector or the other turtle. 
+| **t.towards(x, y)**: return the angle between the line from turtle position to position specified by (x,y), the vector or the other turtle.
 
 **Movement**
 
@@ -43,7 +43,7 @@ Turtle methods
 **Drawing**
 
 | **t.penup()**, **t.up()**, **t.pu()**: raise the pen, stoping drawing
-| **t.pendown()**, **t.down()**, **t.pd()**:  lower the pen for drawing 
+| **t.pendown()**, **t.down()**, **t.pd()**:  lower the pen for drawing
 | **t.isdown()**: return True if the pen is down, False if up.
 | **t.pensize(width)**, **t.width(width)**: return or set linewidth to width pixels
 | **t.pen()**: return or set turtle characteristics
@@ -67,7 +67,7 @@ Turtle methods
 
 | **t.begin_fill()**: The starting point is remembered for a filled polygon.
 | **t.end_fill()**: Current fill color is filled after closing the polygon.
-| **t.filling()**: Return True if begin_fill has been called or False if not, or if end_fill has been called. 
+| **t.filling()**: Return True if begin_fill has been called or False if not, or if end_fill has been called.
 
 
 **Clear drawing**
@@ -86,7 +86,7 @@ Turtle methods
 **Appearance**
 
 | The turtle appeance can be controlled:
-| See: https://docs.python.org/3.11/library/turtle.html#appearance
+| See: https://docs.python.org/3.15/library/turtle.html#appearance
 
 | shape()
 | resizemode()

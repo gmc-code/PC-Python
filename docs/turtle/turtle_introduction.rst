@@ -15,7 +15,7 @@ Introduction to turtle
 turtle documentation
 ----------------------------------------
 
-| Docs: https://docs.python.org/3.11/library/turtle.html#module-turtle
+| Docs: https://docs.python.org/3.15/library/turtle.html#module-turtle
 | See the docs for a full listing of methods.
 
 ----

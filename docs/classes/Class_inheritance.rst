@@ -10,8 +10,8 @@ Class Inheritance
 Class Inheritance
 --------------------
 
-| Inheritance is a way of reusing code by inheriting the structure from the parent class. 
-| The **parent class** is also called the **base class** or **super class**. 
+| Inheritance is a way of reusing code by inheriting the structure from the parent class.
+| The **parent class** is also called the **base class** or **super class**.
 | The **child class** is also called the **derived class** or **subclass**.
 
 .. image:: images/inheritance.png
@@ -20,10 +20,9 @@ Class Inheritance
     :alt: Inheritance
 
 | Use Inheritance when the child classes have common features (variables/attributes and functions/methods) with the parent class.
-| The child class inherits from the parent class; the child class automatically takes on all the attributes and methods of the parent class. 
+| The child class inherits from the parent class; the child class automatically takes on all the attributes and methods of the parent class.
 | The child class can change (override) some features or add (extend) features without affecting the parent class.
-| The parent class must be part of the current file and must appear before the child class in
-the file.
+| The parent class must be part of the current file and must appear before the child class in the file.
 | To create a child class from a parent class, place the name of the parent class in parentheses after the child class name. e.g ``ChildGame(ParentGame)``.
 
 ----
@@ -32,7 +31,7 @@ super
 -----------
 
 | The super() function is used to give access to attributes and methods of a parent class to extend their functionality.
-| The super() function is used to extend their functionality with minimal code changes. 
+| The super() function is used to extend their functionality with minimal code changes.
 | The super() function returns an object that represents the parent class.
 
 ----
@@ -78,7 +77,7 @@ Magic8Button(Magic8)- modify method
 
         def get_score(self):
             return self.score
-            
+
     class Magic8Pos(Magic8):
         """modifies responses to just positive ones"""
         def __init__(self, magic_text=8):
@@ -87,7 +86,7 @@ Magic8Button(Magic8)- modify method
 
         def get_score(self):
             return self.score * 2
-            
+
     game1 = Magic8()
     print(game1.get_score())
     game2 = Magic8Pos(Magic8)
@@ -106,26 +105,26 @@ Multiple Class Inheritance
 
     class LevelGame:
         game_number = 0
-        
+
         def __init__(self, level):
             self.level = level
             LevelGame.game_number += 1
-            
+
         def increase_level(self):
             self.level += 1
-            
+
     class SpeedGame:
         def __init__(self, speed):
             self.speed = speed
 
         def set_speed(self, speed):
             self.speed = speed
-            
+
     class LevelSpeedGame(LevelGame, SpeedGame):
         def __init__(self, level, speed):
             LevelGame.__init__(self, level)
             SpeedGame.__init__(self, speed)
-            
+
     game = LevelSpeedGame(level=1, speed=10)
     print(game.level, game.game_number, game.speed)
     game2 = LevelSpeedGame(2, 20)

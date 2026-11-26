@@ -80,7 +80,7 @@ To find errors in your logic:
 
 
 Configuring Options in Python IDLE
-==========================================
+----------------------------------------
 
 IDLE allows you to customize the interface to make your coding environment
 more comfortable. All major settings are found under the configuration menu.
@@ -132,7 +132,8 @@ In the **General** tab, look for the "At Startup" section:
     prompt first.
 
 Key Bindings (Shortcuts)
------------------------
+-------------------------
+
 Under the **Keys** tab, you can see a list of every shortcut IDLE uses.
 If you are used to shortcuts from other editors, you can
 select a different "Built-in Key Set" or create your own custom
@@ -140,6 +141,7 @@ mappings for actions like "Save" or "Find".
 
 Saving Your Changes
 -------------------
+
 1. Click **Apply** to see the changes immediately without closing the
     window.
 2. Click **OK** to save your settings and return to coding.

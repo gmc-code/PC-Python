@@ -38,7 +38,7 @@ PC-Python
 
     python/operators_arithmetic.rst
     python/operators_compound_assignment.rst
-    python/operators_boolean.rst.
+    python/operators_boolean.rst
     python/operators_comparison.rst
     python/operators_logical.rst
     python/operators_membership.rst
@@ -131,6 +131,38 @@ PC-Python
 
 .. toctree::
     :maxdepth: 2
+    :caption: Turtle Christmas scene
+    :numbered:
+
+    turtle_xmas/xmas_introduction.rst
+    turtle_xmas/xmas_1_screen.rst
+    turtle_xmas/xmas_2_ground.rst
+    turtle_xmas/xmas_3_rectangle.rst
+    turtle_xmas/xmas_4_tree.rst
+    turtle_xmas/xmas_5_balls.rst
+    turtle_xmas/xmas_6_star.rst
+    turtle_xmas/xmas_7_presents.rst
+    turtle_xmas/xmas_8_snowman.rst
+    turtle_xmas/xmas_9_challenges.rst
+
+
+.. toctree::
+    :maxdepth: 2
+    :caption: Turtle Christmas extension
+    :numbered:
+
+    turtle_xmas_ext/xmasx_introduction.rst
+    turtle_xmas_ext/xmasx_1_tree.rst
+    turtle_xmas_ext/xmasx_2_snowman.rst
+    turtle_xmas_ext/xmasx_3_presents.rst
+    turtle_xmas_ext/xmasx_4_random.rst
+    turtle_xmas_ext/xmasx_5_scene.rst
+    turtle_xmas_ext/xmasx_6_spread.rst
+    turtle_xmas_ext/xmasx_7_new_scene.rst
+
+
+.. toctree::
+    :maxdepth: 2
     :caption: Classes
     :numbered:
 
@@ -159,7 +191,9 @@ PC-Python
     class_examples/rectangle_inheritance.rst
     class_examples/dice_inheritance.rst
     class_examples/user_class.rst
-    class_examples/user_composition.rst
+
+    .. class_examples/user_composition.rst
+
     class_examples/car_class.rst
     class_examples/car_inheritance.rst
     class_examples/car_composition.rst

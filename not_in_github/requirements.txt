@@ -1,0 +1,12 @@
+docutils
+imagesize
+matplotlib
+microbit
+numpy
+pandas
+pydantic
+Sphinx
+sphinx-copybutton
+sphinx-design
+sphinx-rtd-theme
+sphinx-togglebutton

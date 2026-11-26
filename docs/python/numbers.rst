@@ -20,7 +20,7 @@ Python Numbers
 ----
 
 Numeric Types and Arithmetic Operators (+, -, *, /, //, %, **)
-=============================================================
+-------------------------------------------------------------------
 
 Python supports various numeric data types and arithmetic operators for mathematical calculations:
 

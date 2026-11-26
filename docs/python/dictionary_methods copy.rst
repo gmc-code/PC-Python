@@ -750,7 +750,7 @@ copy()
 
 
 copy.deepcopy()
-~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~
 
 | Deepcopy is part of the copy module.
 | The deepcopy function is best to use when the values in the dictionary are mutable, i.e. lists, dictionaries, and an independent copy is wanted.
