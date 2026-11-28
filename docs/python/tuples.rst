@@ -15,6 +15,74 @@ Tuples
     # Creating a single-item tuple requires a trailing comma
     single_item = ("apple",)  # Without the comma, Python treats this as a regular string!
 
+Syntax Summary
+==============
+
+``point = (3, 7, 3)`` is used in the examples below.
+
+.. list-table::
+    :widths: 32 30 38
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``(a, b, c)``
+        - ``point = (3, 7, 3)``
+        - Make a tuple
+    *   - ``a, b, c``
+        - ``point = 3, 7, 3``
+        - Brackets are optional
+    *   - ``(x,)``
+        - ``single = (5,)``
+        - A one-item tuple needs a comma
+    *   - ``()``
+        - ``empty = ()``
+        - An empty tuple
+    *   - ``tuple[i]``
+        - ``point[0]``, ``point[-1]``
+        - ``3``, ``3``
+    *   - ``tuple[a:b]``
+        - ``point[0:2]``
+        - ``(3, 7)``
+    *   - ``len(tuple)``
+        - ``len(point)``
+        - ``3``
+    *   - ``.count(x)``
+        - ``point.count(3)``
+        - ``2``
+    *   - ``.index(x)``
+        - ``point.index(7)``
+        - ``1``
+    *   - ``x in tuple``
+        - ``7 in point``
+        - ``True``
+    *   - ``a, b, c = tuple``
+        - ``x, y, z = point``
+        - Unpack into variables
+    *   - ``+`` / ``*``
+        - ``(1, 2) + (3,)``
+        - ``(1, 2, 3)`` (a **new** tuple)
+    *   - ``tuple(list)``
+        - ``tuple([1, 2])``
+        - ``(1, 2)``
+    *   - ``list(tuple)``
+        - ``list(point)``
+        - ``[3, 7, 3]`` (so you can change it)
+    *   - ``for x in tuple:``
+        - ``for n in point:``
+        - Loop over every item
+    *   - ``return a, b``
+        - ``return low, high``
+        - A function returns several values as a tuple
+
+.. admonition:: Tuples cannot be changed (immutable)
+    :class: tip
+
+    ``point[0] = 10`` gives ``TypeError: 'tuple' object does not support item assignment``.
+    There is no ``append()``, ``remove()`` or ``sort()``. Use a tuple for values that should stay fixed,
+    such as coordinates, RGB colours or days of the week.
+
 ----
 
 Accessing Tuple Items
@@ -200,10 +268,8 @@ Immutability and Updating Tuples
 
 Tuples are **immutable**, which means their elements **cannot be changed, added, or removed** after creation.
 
--
-Attempting to assign a new value to a tuple index (e.g., ``tup[0] = "new"``) raises a **TypeError**.
--
-To modify tuple data, you must **convert the tuple into a list**, make your changes, and **convert it back into a tuple**.
+- Attempting to assign a new value to a tuple index (e.g., ``tup[0] = "new"``) raises a **TypeError**.
+- To modify tuple data, you must **convert the tuple into a list**, make your changes, and **convert it back into a tuple**.
 
 .. code-block:: python
 
@@ -379,7 +445,7 @@ Multiple Choice Questions
 ----
 
 Tuple Unpacking and Operations
-=============================
+==============================
 
 Python allows you to extract tuple values directly into variables using **tuple unpacking**. You can also perform operations like checking membership or multiplying tuples.
 
@@ -491,8 +557,8 @@ Multiple Choice Questions
 
         What is the result of ``("hi",) * 3``?
 
-        [x] ("hi", "hi", "hi") | Correct! The * operator repeats tuple elements.
-        [ ] ("hihihi",) | Incorrect. * repeats tuple elements, not string content inside an existing element.
+        [x] ("hi", "hi", "hi") | Correct! The ``*`` operator repeats tuple elements.
+        [ ] ("hihihi",) | Incorrect. ``*`` repeats tuple elements, not string content inside an existing element.
         [ ] ("hi", 3) | Incorrect. Repetition multiplies elements.
         [ ] TypeError | Incorrect. Tuple repetition using integers is valid syntax.
 
@@ -698,4 +764,313 @@ Multiple Choice Questions
         [ ] Error | Incorrect. Iterating over an empty tuple is valid.
         [ ] () | Incorrect. No print statements execute.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`tuples_examples.py <pythonfiles/tuples_examples.py>`
+
+Example 1: Creating and reading tuples
+--------------------------------------
+
+.. code-block:: python
+
+    days = ("Mon", "Tue", "Wed", "Thu", "Fri")
+    print(days[0])
+    print(days[-1])
+    print(days[1:3])
+    print(len(days))
+    print("Sat" in days)
+
+**Output:**
+
+.. code-block:: text
+
+    Mon
+    Fri
+    ('Tue', 'Wed')
+    5
+    False
+
+
+Example 2: The one-item tuple
+-----------------------------
+
+.. code-block:: python
+
+    not_a_tuple = (5)
+    a_tuple = (5,)
+    print(type(not_a_tuple))
+    print(type(a_tuple))
+
+**Output:**
+
+.. code-block:: text
+
+    <class 'int'>
+    <class 'tuple'>
+
+
+Example 3: Tuples cannot change
+-------------------------------
+
+.. code-block:: python
+
+    rgb = (255, 128, 0)
+    try:
+        rgb[0] = 100
+    except TypeError as error:
+        print("Error:", error)
+
+    # Make a new tuple instead
+    rgb = (100,) + rgb[1:]
+    print(rgb)
+
+**Output:**
+
+.. code-block:: text
+
+    Error: 'tuple' object does not support item assignment
+    (100, 128, 0)
+
+
+Example 4: Unpacking coordinates
+--------------------------------
+
+.. code-block:: python
+
+    start = (2, 5)
+    end = (8, 13)
+
+    x1, y1 = start
+    x2, y2 = end
+    distance = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+    print("Distance:", distance)
+
+**Output:**
+
+.. code-block:: text
+
+    Distance: 10.0
+
+
+Example 5: Returning two values from a function
+-----------------------------------------------
+
+.. code-block:: python
+
+    def min_max(numbers):
+        return min(numbers), max(numbers)
+
+    result = min_max([7, 3, 9, 1])
+    print(result)
+
+    low, high = min_max([7, 3, 9, 1])
+    print("Lowest:", low, "Highest:", high)
+
+**Output:**
+
+.. code-block:: text
+
+    (1, 9)
+    Lowest: 1 Highest: 9
+
+
+Example 6: A list of tuples
+---------------------------
+
+.. code-block:: python
+
+    results = [("Ava", 87), ("Ben", 72), ("Cara", 95)]
+    for name, score in results:
+        print(f"{name:<6}{score}")
+
+**Output:**
+
+.. code-block:: text
+
+    Ava   87
+    Ben   72
+    Cara  95
+
+
+Example 7: Changing a tuple by converting it
+--------------------------------------------
+
+.. code-block:: python
+
+    sizes = ("S", "M", "L")
+    temp = list(sizes)
+    temp.append("XL")
+    sizes = tuple(temp)
+    print(sizes)
+
+**Output:**
+
+.. code-block:: text
+
+    ('S', 'M', 'L', 'XL')
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # A tuple holding 3 and 4
+    point = @@(@@3, 4@@)@@
+
+    # A tuple holding only 9
+    single = (9@@,@@)
+
+    # Unpack point into x and y
+    x, y = @@point@@
+
+    # How many times 3 appears
+    n = point.@@count@@(3)
+
+    # Turn the tuple into a list
+    items = @@list@@(point)
+
+.. fillin::
+
+    t = (4, 8, 15, 16, 23, 42)
+    print(t[0])          # @@4@@
+    print(t[-1])         # @@42@@
+    print(len(t))        # @@6@@
+    print(t.index(15))   # @@2@@
+    print(16 in t)       # @@True@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the program.
+    :show-code:
+
+    def stats(numbers):
+        return @@min@@(numbers), max(numbers)
+
+    low, @@high@@ = stats([12, 5, 30])
+    colours = ("red", "green", "blue")
+    print(colours[@@0@@])
+    print(@@len@@(colours))
+    print(low, high)
+
+Code ordering
+-------------
+
+**Example 1:** Loop through a list of tuples.
+
+.. ordering::
+
+    pets = [("Rex", "dog"), ("Tom", "cat")]
+    for name, animal in pets:
+        print(name, "is a", animal)
+
+----
+
+**Example 2:** Return two values and unpack them.
+
+.. ordering::
+
+    def divide(a, b):
+        return a // b, a % b
+    whole, left = divide(17, 5)
+    print(whole, left)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which of these is a tuple?
+
+        [x] ``(1, 2, 3)`` | Correct!
+        [ ] ``[1, 2, 3]`` | Incorrect. Square brackets make a list.
+        [ ] ``{1, 2, 3}`` | Incorrect. Curly brackets make a set.
+        [ ] ``"1, 2, 3"`` | Incorrect. Quotes make a string.
+
+
+    .. multichoice::
+
+        What is ``type((7))``?
+
+        [x] <class 'int'> | Correct! Without a comma it is just a number in brackets.
+        [ ] <class 'tuple'> | Incorrect. (7,) would be a tuple.
+        [ ] <class 'list'> | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``t = (1, 2, 3)``. What happens with ``t[0] = 5``?
+
+        [x] TypeError | Correct! Tuples cannot be changed.
+        [ ] t becomes (5, 2, 3) | Incorrect.
+        [ ] t becomes (5, 1, 2, 3) | Incorrect.
+        [ ] IndexError | Incorrect.
+
+
+    .. multichoice::
+
+        ``a, b = (10, 20)``. What is ``b``?
+
+        [x] 20 | Correct!
+        [ ] 10 | Incorrect. That is a.
+        [ ] (10, 20) | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method do tuples have?
+
+        [x] ``count()`` | Correct! Tuples have count() and index().
+        [ ] ``append()`` | Incorrect. Tuples cannot be changed.
+        [ ] ``sort()`` | Incorrect.
+        [ ] ``remove()`` | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``(1, 2) + (3, 4)`` give?
+
+        [x] (1, 2, 3, 4) | Correct! + makes a new, joined tuple.
+        [ ] (4, 6) | Incorrect. Tuples are joined, not added item by item.
+        [ ] Error | Incorrect.
+        [ ] [1, 2, 3, 4] | Incorrect. The result is a tuple.
+
+
+    .. multichoice::
+
+        Why use a tuple instead of a list for ``(latitude, longitude)``?
+
+        [x] The values belong together and should not change | Correct!
+        [ ] Tuples can hold more items | Incorrect.
+        [ ] Lists cannot hold decimals | Incorrect.
+        [ ] Tuples can be sorted | Incorrect.
+
+
+    .. multichoice::
+
+        A function ends with ``return a, b``. What type is returned?
+
+        [x] tuple | Correct!
+        [ ] list | Incorrect.
+        [ ] Two separate values with no type | Incorrect. They are packed into a tuple.
+        [ ] dict | Incorrect.

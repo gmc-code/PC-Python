@@ -68,6 +68,70 @@ Blocks of code nested within other blocks of code need to be indented to the sam
         for y in "123":
             print(x, y)
 
+Syntax Summary
+--------------
+
+.. list-table::
+    :widths: 30 40 30
+    :header-rows: 1
+
+    *   - **Header line (ends with** ``:`` **)**
+        - **Example**
+        - **The indented block runs...**
+    *   - ``if`` / ``elif`` / ``else``
+        - ``if score > 50:``
+        - only when the condition is True
+    *   - ``for``
+        - ``for x in range(3):``
+        - once for each item
+    *   - ``while``
+        - ``while lives > 0:``
+        - again and again while the condition is True
+    *   - ``def``
+        - ``def greet(name):``
+        - when the function is called
+    *   - ``class``
+        - ``class Dog:``
+        - to define the class
+    *   - ``try`` / ``except``
+        - ``try:``
+        - to catch errors
+    *   - ``with``
+        - ``with open("data.txt") as f:``
+        - while the file is open
+
+.. admonition:: Indentation rules
+    :class: tip
+
+    #. Every line ending in ``:`` must be followed by at least one indented line.
+    #. Use **4 spaces** for each level (pressing ``Tab`` in VS Code inserts 4 spaces).
+    #. All lines in the same block must have **exactly** the same indent.
+    #. A block **inside** another block is indented one more level (8 spaces, 12 spaces...).
+    #. The first line **not** indented ends the block.
+
+.. code-block:: text
+
+    for i in range(3):            <- level 0: header
+        print("Outer", i)         <- level 1: inside the for loop
+        if i == 1:                <- level 1: header
+            print("Middle!")      <- level 2: inside the if
+    print("Done")                 <- level 0: after the loop
+
+.. list-table:: Indentation errors
+    :widths: 35 65
+    :header-rows: 1
+
+    *   - **Error**
+        - **Cause**
+    *   - ``IndentationError: expected an indented block``
+        - Nothing indented after a line ending in ``:``
+    *   - ``IndentationError: unexpected indent``
+        - A line is indented when it should not be
+    *   - ``IndentationError: unindent does not match any outer indentation level``
+        - Lines in one block use different numbers of spaces
+    *   - No error, wrong output
+        - A line is in the wrong block (e.g. ``print`` inside the loop instead of after it)
+
 ----
 
 Indenting with Conditionals
@@ -511,3 +575,262 @@ Practice Questions
                                 max_num = num
                         return max_num
 
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`indentation_examples.py <pythonfiles/indentation_examples.py>`
+
+Example 1: Inside or after the loop?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| These two programs have the same lines. Only the indentation of the last line is different.
+
+.. code-block:: python
+
+    total = 0
+    for n in [1, 2, 3]:
+        total += n
+        print("Running total:", total)   # inside: runs 3 times
+
+**Output:**
+
+.. code-block:: text
+
+    Running total: 1
+    Running total: 3
+    Running total: 6
+
+
+.. code-block:: python
+
+    total = 0
+    for n in [1, 2, 3]:
+        total += n
+    print("Final total:", total)          # after: runs once
+
+**Output:**
+
+.. code-block:: text
+
+    Final total: 6
+
+
+Example 2: Nested blocks
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    for row in range(1, 4):
+        print("Row", row)
+        for col in range(1, 4):
+            if col == row:
+                print("  match at column", col)
+    print("Finished")
+
+**Output:**
+
+.. code-block:: text
+
+    Row 1
+      match at column 1
+    Row 2
+      match at column 2
+    Row 3
+      match at column 3
+    Finished
+
+
+Example 3: Indentation in a function
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def check_age(age):
+        if age >= 13:
+            message = "teenager"
+        else:
+            message = "child"
+        return message
+
+    print(check_age(15))
+    print(check_age(9))
+
+**Output:**
+
+.. code-block:: text
+
+    teenager
+    child
+
+
+Example 4: A while loop with an if inside
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    count = 1
+    while count <= 6:
+        if count % 2 == 0:
+            print(count, "is even")
+        count += 1
+    print("Loop over")
+
+**Output:**
+
+.. code-block:: text
+
+    2 is even
+    4 is even
+    6 is even
+    Loop over
+
+
+----
+
+Extra Practice
+--------------
+
+Fill in the spaces
+~~~~~~~~~~~~~~~~~~
+
+| Type the number of spaces at the start of each line.
+
+.. fillin::
+
+    for i in range(5):          # @@0@@ spaces
+        if i > 2:               # @@4@@ spaces
+            print(i)            # @@8@@ spaces
+    print("end")                # @@0@@ spaces
+
+.. fillin::
+
+    # How many times is each message printed?
+    for i in range(3):
+        print("A")
+    print("B")
+
+    # A is printed @@3@@ times
+    # B is printed @@1@@ times
+
+Code ordering with indentation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| Drag the lines into order **and** click to set the correct indentation.
+
+**Example 1:** Print only the even numbers from 1 to 10.
+
+.. ordering::
+
+    for n in range(1, 11):
+        if n % 2 == 0:
+            print(n)
+    print("Done")
+
+----
+
+**Example 2:** A function that grades a mark.
+
+.. ordering::
+
+    def grade(mark):
+        if mark >= 85:
+            return "A"
+        elif mark >= 70:
+            return "B"
+        else:
+            return "C"
+    print(grade(77))
+
+----
+
+**Example 3:** Count down, then say lift off.
+
+.. ordering::
+
+    count = 3
+    while count > 0:
+        print(count)
+        count -= 1
+    print("Lift off!")
+
+Multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        How many spaces are normally used for one level of indentation in Python?
+
+        [x] 4 | Correct!
+        [ ] 2 | Incorrect. Python style uses 4.
+        [ ] 8 | Incorrect. 8 is two levels.
+        [ ] 1 | Incorrect.
+
+
+    .. multichoice::
+
+        Which line must be followed by an indented block?
+
+        [x] ``while x < 10:`` | Correct! Lines ending in a colon start a block.
+        [ ] ``x = x + 1`` | Incorrect.
+        [ ] ``print(x)`` | Incorrect.
+        [ ] ``import math`` | Incorrect.
+
+
+    .. multichoice::
+
+        What error do you get with nothing indented after ``if x > 5:``?
+
+        [x] IndentationError: expected an indented block | Correct!
+        [ ] NameError | Incorrect.
+        [ ] TypeError | Incorrect.
+        [ ] No error | Incorrect.
+
+
+    .. multichoice::
+
+        In a loop over 5 items, an indented ``print`` runs how many times?
+
+        [x] 5 | Correct! Indented lines are inside the loop.
+        [ ] 1 | Incorrect. That is for a line after the loop.
+        [ ] 0 | Incorrect.
+        [ ] 6 | Incorrect.
+
+
+    .. multichoice::
+
+        A program prints the total inside the loop instead of once at the end. How do you fix it?
+
+        [x] Remove the indentation from the print line | Correct! It then runs after the loop.
+        [ ] Add more indentation to the print line | Incorrect. It would still be inside the loop.
+        [ ] Add a colon to the print line | Incorrect.
+        [ ] Change print to return | Incorrect.
+
+
+    .. multichoice::
+
+        An ``if`` inside a ``for`` loop. How many spaces go before the lines inside the ``if``?
+
+        [x] 8 | Correct! Two levels of 4 spaces.
+        [ ] 4 | Incorrect. That is one level.
+        [ ] 0 | Incorrect.
+        [ ] 12 | Incorrect. That is three levels.
+
+
+    .. multichoice::
+
+        What causes ``IndentationError: unexpected indent``?
+
+        [x] A line is indented when it should not be | Correct!
+        [ ] A missing colon | Incorrect. That is a SyntaxError.
+        [ ] A misspelt variable | Incorrect. That is a NameError.
+        [ ] Using Tab in VS Code | Incorrect. VS Code turns Tab into 4 spaces.

@@ -5,6 +5,53 @@ Dictionary Comprehensions
 | See docs at: https://docs.python.org/3/tutorial/datastructures.html#dictionaries
 | See ref video at: https://youtu.be/3dt4OGnU5sM?feature=shared&t=738
 
+Syntax Summary
+--------------
+
+.. code-block:: python
+
+    new_dict = {key: value for item in iterable}
+    new_dict = {key: value for item in iterable if condition}
+    new_dict = {k: v for k, v in zip(keys, values)}
+    new_dict = {k: v for k, v in old_dict.items() if condition}
+    new_dict = {k: (a if test else b) for k, v in old_dict.items()}
+
+.. list-table::
+    :widths: 46 54
+    :header-rows: 1
+
+    *   - **Comprehension**
+        - **Result**
+    *   - ``{n: n * n for n in range(4)}``
+        - ``{0: 0, 1: 1, 2: 4, 3: 9}``
+    *   - ``{w: len(w) for w in ["cat", "emu"]}``
+        - ``{'cat': 3, 'emu': 3}``
+    *   - ``{ch: ord(ch) for ch in "AB"}``
+        - ``{'A': 65, 'B': 66}``
+    *   - ``{n: s for n, s in zip(names, scores)}``
+        - pairs two lists together
+    *   - ``{n: s for n, s in zip(names, scores) if s > 80}``
+        - only the pairs that pass the test
+    *   - ``{k: v * 2 for k, v in prices.items()}``
+        - same keys, changed values
+    *   - ``{v: k for k, v in d.items()}``
+        - swaps keys and values
+    *   - ``{k: v for k, v in d.items() if v > 0}``
+        - filters a dictionary
+    *   - ``{k: ("pass" if v >= 50 else "fail") for k, v in marks.items()}``
+        - chooses a value with if-else
+    *   - ``{k: sum(v) / len(v) for k, v in scores.items()}``
+        - average of each list of values
+    *   - ``{s["name"]: s["mark"] for s in students}``
+        - builds a lookup from a list of dictionaries
+
+.. admonition:: Reading a dictionary comprehension
+    :class: tip
+
+    - The part before the colon is the **key**, the part after is the **value**.
+    - ``.items()`` gives each ``(key, value)`` pair so you can unpack both: ``for k, v in d.items()``.
+    - If two items make the same key, the **later** value replaces the earlier one.
+
 ----
 
 Dictionary comprehension
@@ -1051,4 +1098,334 @@ Dictionary comprehension of a list of dictionaries
                     print(element_electronegativities)
                     # Output is {'Hydrogen': 2.20, 'Oxygen': 3.44, 'Carbon': 2.55}
 
+----
 
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`dict_comprehensions_examples.py <files/dict_comprehensions_examples.py>`
+
+Example 1: Loop vs comprehension
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    fruit = ["apple", "kiwi", "banana"]
+
+    lengths_loop = {}
+    for f in fruit:
+        lengths_loop[f] = len(f)
+
+    lengths_comp = {f: len(f) for f in fruit}
+
+    print(lengths_loop)
+    print(lengths_comp)
+
+**Output:**
+
+.. code-block:: text
+
+    {'apple': 5, 'kiwi': 4, 'banana': 6}
+    {'apple': 5, 'kiwi': 4, 'banana': 6}
+
+
+Example 2: Pairing two lists
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    states = ["VIC", "NSW", "QLD", "WA"]
+    capitals = ["Melbourne", "Sydney", "Brisbane", "Perth"]
+
+    lookup = {s: c for s, c in zip(states, capitals)}
+    print(lookup)
+    print(lookup["QLD"])
+
+**Output:**
+
+.. code-block:: text
+
+    {'VIC': 'Melbourne', 'NSW': 'Sydney', 'QLD': 'Brisbane', 'WA': 'Perth'}
+    Brisbane
+
+
+Example 3: Changing every value
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    prices = {"pie": 5.00, "wrap": 6.50, "juice": 3.00}
+    with_gst = {item: round(price * 1.1, 2) for item, price in prices.items()}
+    print(with_gst)
+
+**Output:**
+
+.. code-block:: text
+
+    {'pie': 5.5, 'wrap': 7.15, 'juice': 3.3}
+
+
+Example 4: Filtering a dictionary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    stock = {"apples": 12, "pears": 0, "plums": 4, "figs": 0}
+    in_stock = {k: v for k, v in stock.items() if v > 0}
+    sold_out = [k for k, v in stock.items() if v == 0]
+    print(in_stock)
+    print(sold_out)
+
+**Output:**
+
+.. code-block:: text
+
+    {'apples': 12, 'plums': 4}
+    ['pears', 'figs']
+
+
+Example 5: if-else for the value
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    marks = {"Ava": 82, "Ben": 47, "Cara": 65}
+    results = {name: ("Pass" if m >= 50 else "Fail") for name, m in marks.items()}
+    print(results)
+
+**Output:**
+
+.. code-block:: text
+
+    {'Ava': 'Pass', 'Ben': 'Fail', 'Cara': 'Pass'}
+
+
+Example 6: Swapping keys and values
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    codes = {"A": "Adelaide", "H": "Hobart", "D": "Darwin"}
+    by_city = {city: letter for letter, city in codes.items()}
+    print(by_city)
+
+**Output:**
+
+.. code-block:: text
+
+    {'Adelaide': 'A', 'Hobart': 'H', 'Darwin': 'D'}
+
+
+Example 7: Counting letters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    word = "mississippi"
+    counts = {ch: word.count(ch) for ch in set(word)}
+    print(dict(sorted(counts.items())))
+
+**Output:**
+
+.. code-block:: text
+
+    {'i': 4, 'm': 1, 'p': 2, 's': 4}
+
+
+Example 8: Averages from lists of marks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    marks = {"Ava": [80, 90, 85], "Ben": [60, 72], "Cara": [95, 88, 91, 99]}
+    averages = {name: round(sum(m) / len(m), 1) for name, m in marks.items()}
+    best = max(averages, key=averages.get)
+    print(averages)
+    print("Top average:", best)
+
+**Output:**
+
+.. code-block:: text
+
+    {'Ava': 85.0, 'Ben': 66.0, 'Cara': 93.2}
+    Top average: Cara
+
+
+Example 9: From a list of dictionaries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    students = [
+        {"name": "Ava", "house": "Blue", "mark": 88},
+        {"name": "Ben", "house": "Red", "mark": 74},
+        {"name": "Cara", "house": "Blue", "mark": 91},
+    ]
+    marks = {s["name"]: s["mark"] for s in students}
+    blue = {s["name"]: s["mark"] for s in students if s["house"] == "Blue"}
+    print(marks)
+    print(blue)
+
+**Output:**
+
+.. code-block:: text
+
+    {'Ava': 88, 'Ben': 74, 'Cara': 91}
+    {'Ava': 88, 'Cara': 91}
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting ``.items()``: ``for k, v in d`` tries to unpack each **key** and usually fails.
+    - Using the same key twice: only the last value is kept.
+    - Using a list as a key: keys must be immutable (strings, numbers, tuples).
+    - Brackets: ``{k: v ...}`` makes a dictionary, ``{v ...}`` (no colon) makes a set.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    names = ["Ava", "Ben", "Cara"]
+    scores = [88, 61, 95]
+
+    # Map each name to its length
+    lengths = {n@@:@@ len(n) for n in names}
+
+    # Pair names with scores
+    results = {n: s for n, s in @@zip@@(names, scores)}
+
+    # Keep scores over 80 only
+    top = {n: s for n, s in results.@@items@@() @@if@@ s > 80}
+
+.. fillin::
+
+    d = {n: n * 10 for n in range(1, 4)}
+    print(d[2])                     # @@20@@
+    print(len(d))                   # @@3@@
+    swapped = {v: k for k, v in d.items()}
+    print(swapped[30])              # @@3@@
+    big = {k: v for k, v in d.items() if v > 15}
+    print(len(big))                 # @@2@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the canteen program.
+    :show-code:
+
+    items = ["pie", "wrap", "cake"]
+    prices = [5, 7, 4]
+    menu = {i: p @@for@@ i, p in @@zip@@(items, prices)}
+    cheap = {i: p for i, p in menu.@@items@@() if p @@<@@ 6}
+    labels = {i: ("$" if p < 6 @@else@@ "$$") for i, p in menu.items()}
+    print(menu, cheap, labels)
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Build a dictionary of squares with a loop.
+
+.. ordering::
+
+    squares = {}
+    for n in range(1, 6):
+        squares[n] = n * n
+    print(squares)
+
+----
+
+**Example 2:** Filter a dictionary of temperatures with a comprehension.
+
+.. ordering::
+
+    temps = {"Mon": 22, "Tue": 31, "Wed": 28}
+    hot_days = {day: t for day, t in temps.items() if t > 25}
+    print(hot_days)
+
+Multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What does ``{n: n + 1 for n in range(3)}`` give?
+
+        [x] {0: 1, 1: 2, 2: 3} | Correct!
+        [ ] {1: 2, 2: 3, 3: 4} | Incorrect. range(3) starts at 0.
+        [ ] [1, 2, 3] | Incorrect. Curly brackets with a colon make a dictionary.
+        [ ] {0, 1, 2} | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``{w: len(w) for w in ["hi", "hey"]}`` give?
+
+        [x] {"hi": 2, "hey": 3} | Correct!
+        [ ] {2: "hi", 3: "hey"} | Incorrect. The key comes before the colon.
+        [ ] [2, 3] | Incorrect.
+        [ ] {"hi", "hey"} | Incorrect.
+
+
+    .. multichoice::
+
+        Which comprehension swaps the keys and values of ``d``?
+
+        [x] ``{v: k for k, v in d.items()}`` | Correct!
+        [ ] ``{k: v for k, v in d.items()}`` | Incorrect. This copies d.
+        [ ] ``{v: k for k, v in d}`` | Incorrect. It needs .items().
+        [ ] ``{d: v for v in d}`` | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"a": 3, "b": 0, "c": 5}``. What is ``{k: v for k, v in d.items() if v}``?
+
+        [x] {"a": 3, "c": 5} | Correct! 0 is falsy, so "b" is left out.
+        [ ] {"a": 3, "b": 0, "c": 5} | Incorrect.
+        [ ] {"b": 0} | Incorrect.
+        [ ] ["a", "c"] | Incorrect.
+
+
+    .. multichoice::
+
+        What happens with ``{len(w): w for w in ["cat", "dog"]}``?
+
+        [x] {3: "dog"} | Correct! Both words make the key 3, so the later value wins.
+        [ ] {3: "cat", 3: "dog"} | Incorrect. Keys are unique.
+        [ ] {3: ["cat", "dog"]} | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Why is ``.items()`` needed in ``{k: v * 2 for k, v in prices.items()}``?
+
+        [x] It gives each (key, value) pair so both can be unpacked | Correct!
+        [ ] It sorts the dictionary | Incorrect.
+        [ ] It makes a copy | Incorrect.
+        [ ] It is not needed | Incorrect. Looping over prices only gives keys.
+
+
+    .. multichoice::
+
+        Which brackets and symbol show it is a dictionary comprehension?
+
+        [x] Curly brackets with a colon between key and value | Correct!
+        [ ] Square brackets | Incorrect. That is a list.
+        [ ] Curly brackets without a colon | Incorrect. That is a set.
+        [ ] Round brackets | Incorrect. That is a generator.

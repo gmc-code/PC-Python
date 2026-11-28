@@ -22,6 +22,96 @@ Operators
     # Comparison check
     is_valid = result > 15  # Result is True
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 22 22 22 34
+    :header-rows: 1
+
+    *   - **Group**
+        - **Operators**
+        - **Example**
+        - **Result**
+    *   - Arithmetic
+        - ``+  -  *  /``
+        - ``7 / 2``
+        - ``3.5``
+    *   - Arithmetic
+        - ``//  %  **``
+        - ``7 // 2``, ``7 % 2``, ``7 ** 2``
+        - ``3``, ``1``, ``49``
+    *   - Comparison
+        - ``==  !=``
+        - ``"a" == "A"``
+        - ``False``
+    *   - Comparison
+        - ``<  >  <=  >=``
+        - ``5 >= 5``
+        - ``True``
+    *   - Logical
+        - ``and  or  not``
+        - ``True and not False``
+        - ``True``
+    *   - Assignment
+        - ``=``
+        - ``x = 5``
+        - stores 5 in ``x``
+    *   - Compound assignment
+        - ``+=  -=  *=  /=  //=  %=  **=``
+        - ``x += 2``
+        - same as ``x = x + 2``
+    *   - Membership
+        - ``in  not in``
+        - ``"a" in "cat"``
+        - ``True``
+    *   - Identity
+        - ``is  is not``
+        - ``x is None``
+        - ``True`` if ``x`` is ``None``
+    *   - String
+        - ``+  *``
+        - ``"ab" + "c"``, ``"ab" * 2``
+        - ``"abc"``, ``"abab"``
+
+.. list-table:: Order of operations (highest first)
+    :widths: 15 45 40
+    :header-rows: 1
+
+    *   - **Order**
+        - **Operators**
+        - **Example**
+    *   - 1
+        - ``( )`` brackets
+        - ``(2 + 3) * 4`` is ``20``
+    *   - 2
+        - ``**``
+        - ``2 * 3 ** 2`` is ``18``
+    *   - 3
+        - ``*  /  //  %``
+        - ``2 + 3 * 4`` is ``14``
+    *   - 4
+        - ``+  -``
+        - ``10 - 2 + 1`` is ``9`` (left to right)
+    *   - 5
+        - ``==  !=  <  >  <=  >=  in  is``
+        - ``1 + 1 == 2`` is ``True``
+    *   - 6
+        - ``not``
+        - ``not 1 == 2`` is ``True``
+    *   - 7
+        - ``and``
+        -
+    *   - 8
+        - ``or``
+        - ``True or False and False`` is ``True``
+
+.. tip::
+
+    Each kind of operator also has its own page with more examples:
+    :doc:`operators_arithmetic`, :doc:`operators_comparison`, :doc:`operators_logical`,
+    :doc:`operators_compound_assignment`, :doc:`operators_membership` and :doc:`operators_identity`.
+
 ----
 
 Arithmetic Operators
@@ -117,7 +207,7 @@ Multiple Choice Questions
 
         [x] / | Correct! Standard division / always returns a float in Python 3.
         [ ] // | Incorrect. Floor division yields an integer when given integer inputs.
-        [ ] * | Incorrect. Integer multiplication yields an integer.
+        [ ] ``*`` | Incorrect. Integer multiplication yields an integer.
         [ ] + | Incorrect. Integer addition yields an integer.
 
 
@@ -126,7 +216,7 @@ Multiple Choice Questions
         What does ``2 ** 4`` evaluate to in Python?
 
         [x] 16 | Correct! 2 raised to the power of 4 ($2 \times 2 \times 2 \times 2$) is 16.
-        [ ] 8 | Incorrect. 2 * 4 is 8, but ** is the exponentiation operator.
+        [ ] 8 | Incorrect. 2 ``*`` 4 is 8, but ``**`` is the exponentiation operator.
         [ ] 6 | Incorrect. Exponentiation multiplies base by itself power times.
         [ ] 64 | Incorrect. $2^4 = 16$.
 
@@ -188,7 +278,7 @@ Multiple Choice Questions
         [x] % | Correct! Checking if `number % 2 == 0` determines whether a number is even.
         [ ] // | Incorrect. Quotient does not directly indicate parity.
         [ ] / | Incorrect. True division returns float results.
-        [ ] ** | Incorrect. Exponentiation raises numbers to powers.
+        [ ] ``**`` | Incorrect. Exponentiation raises numbers to powers.
 
 
     .. multichoice::
@@ -196,7 +286,7 @@ Multiple Choice Questions
         What is the result of ``3 ** 3``?
 
         [x] 27 | Correct! $3^3 = 3 \times 3 \times 3 = 27$.
-        [ ] 9 | Incorrect. 3 * 3 is 9, but $3^3 = 27$.
+        [ ] 9 | Incorrect. 3 ``*`` 3 is 9, but $3^3 = 27$.
         [ ] 12 | Incorrect. Exponentiation is repeated multiplication.
         [ ] 81 | Incorrect. $3^4 = 81$, whereas $3^3 = 27$.
 
@@ -656,10 +746,10 @@ Multiple Choice Questions
 
         Which statement is equivalent to ``x = x * 3``?
 
-        [x] x *= 3 | Correct! *= is the compound multiplication assignment operator.
-        [ ] x =* 3 | Incorrect. Invalid operator syntax sequence.
-        [ ] x **= 3 | Incorrect. **= is compound exponentiation assignment.
-        [ ] x3 = * | Incorrect. Invalid syntax.
+        [x] x ``*=`` 3 | Correct! ``*=`` is the compound multiplication assignment operator.
+        [ ] x ``=*`` 3 | Incorrect. Invalid operator syntax sequence.
+        [ ] x ``**=`` 3 | Incorrect. ``**=`` is compound exponentiation assignment.
+        [ ] x3 = ``*`` | Incorrect. Invalid syntax.
 
 
     .. multichoice::
@@ -697,7 +787,7 @@ Multiple Choice Questions
         If ``n = 4``, what does ``n **= 2`` set ``n`` to?
 
         [x] 16 | Correct! $4^2 = 16$.
-        [ ] 8 | Incorrect. **= is exponentiation ($4^2$), not multiplication ($4 \times 2$).
+        [ ] 8 | Incorrect. ``**=`` is exponentiation ($4^2$), not multiplication ($4 \times 2$).
         [ ] 6 | Incorrect. Exponentiation multiplies 4 by itself.
         [ ] 2 | Incorrect. Exponent is 2.
 
@@ -741,3 +831,289 @@ Multiple Choice Questions
         [ ] 1 | Incorrect. 1 is remainder (%=); //= computes integer quotient.
         [ ] 30 | Incorrect. Floor division was executed.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`operators_examples.py <pythonfiles/operators_examples.py>`
+
+Example 1: Every kind of operator in one program
+------------------------------------------------
+
+.. code-block:: python
+
+    apples = 17
+    bags = 5
+
+    per_bag = apples // bags          # arithmetic
+    spare = apples % bags
+    enough = per_bag >= 3             # comparison
+    no_spare = spare == 0
+    happy = enough and not no_spare   # logical
+    apples -= spare                   # compound assignment
+    fruit = ["apple", "pear"]
+    has_pear = "pear" in fruit        # membership
+
+    print(per_bag, spare, enough, happy, apples, has_pear)
+
+**Output:**
+
+.. code-block:: text
+
+    3 2 True True 15 True
+
+
+Example 2: Order of operations
+------------------------------
+
+.. code-block:: python
+
+    print(3 + 4 * 2)
+    print((3 + 4) * 2)
+    print(2 ** 3 * 2)
+    print(20 - 6 / 2)
+    print(10 > 5 and 2 + 2 == 4)
+    print(not 5 > 3 or 1 == 1)
+
+**Output:**
+
+.. code-block:: text
+
+    11
+    14
+    16
+    17.0
+    True
+    True
+
+
+Example 3: Leap year rule
+-------------------------
+
+| A year is a leap year if it divides by 4, except century years, which must divide by 400.
+
+.. code-block:: python
+
+    for year in [2024, 2025, 1900, 2000]:
+        is_leap = (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+        print(year, is_leap)
+
+**Output:**
+
+.. code-block:: text
+
+    2024 True
+    2025 False
+    1900 False
+    2000 True
+
+
+Example 4: Shopping discount
+----------------------------
+
+.. code-block:: python
+
+    total = 0
+    for price in [12.50, 30.00, 8.75]:
+        total += price
+
+    is_member = True
+    if total >= 50 or is_member:
+        total *= 0.9                 # 10% off
+    print(f"Pay ${total:.2f}")
+
+**Output:**
+
+.. code-block:: text
+
+    Pay $46.12
+
+
+Example 5: Digits of a number
+-----------------------------
+
+.. code-block:: python
+
+    number = 357
+    hundreds = number // 100
+    tens = number // 10 % 10
+    ones = number % 10
+    print(hundreds, tens, ones)
+    print("Digit sum:", hundreds + tens + ones)
+
+**Output:**
+
+.. code-block:: text
+
+    3 5 7
+    Digit sum: 15
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the operator
+--------------------
+
+.. fillin::
+
+    # Remainder of 20 divided by 6
+    r = 20 @@%@@ 6
+
+    # Is age at least 18?
+    adult = age @@>=@@ 18
+
+    # True if both are True
+    ok = has_ticket @@and@@ has_id
+
+    # Add 5 to score
+    score @@+=@@ 5
+
+    # Is "x" in the word?
+    found = "x" @@in@@ word
+
+    # Two to the power of 8
+    big = 2 @@**@@ 8
+
+.. fillin::
+
+    print(15 // 4)                # @@3@@
+    print(15 % 4)                 # @@3@@
+    print(3 + 2 * 5)              # @@13@@
+    print(4 == 4 and 2 > 3)       # @@False@@
+    print("an" in "banana")       # @@True@@
+    print(not 0 == 0)             # @@False@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the operators into the gaps to complete the number checker.
+    :show-code:
+
+    number = 24
+    is_even = number @@%@@ 2 @@==@@ 0
+    in_range = number @@>=@@ 1 @@and@@ number <= 100
+    if is_even and in_range:
+        number @@+=@@ 1
+    print(number, is_even, in_range)
+
+Code ordering
+-------------
+
+**Example 1:** Check if a year is a leap year.
+
+.. ordering::
+
+    year = 2028
+    if year % 4 == 0 and year % 100 != 0:
+        print("Leap year")
+    elif year % 400 == 0:
+        print("Leap year")
+    else:
+        print("Not a leap year")
+
+----
+
+**Example 2:** Add up only the multiples of 3.
+
+.. ordering::
+
+    total = 0
+    for n in range(1, 13):
+        if n % 3 == 0:
+            total += n
+    print(total)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What is ``10 - 2 * 3``?
+
+        [x] 4 | Correct! 2 * 3 = 6 first, then 10 - 6.
+        [ ] 24 | Incorrect. Multiplication is done before subtraction.
+        [ ] 2 | Incorrect.
+        [ ] 18 | Incorrect.
+
+
+    .. multichoice::
+
+        Which operator group does ``in`` belong to?
+
+        [x] Membership | Correct!
+        [ ] Arithmetic | Incorrect.
+        [ ] Identity | Incorrect. Identity is is.
+        [ ] Assignment | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``2 ** 3 ** 2`` give?
+
+        [x] 512 | Correct! ``**`` works right to left: 3 ``**`` 2 = 9, then 2 ``**`` 9 = 512.
+        [ ] 64 | Incorrect. That would be (2 ``**`` 3) ``**`` 2.
+        [ ] 36 | Incorrect.
+        [ ] 12 | Incorrect.
+
+
+    .. multichoice::
+
+        What is ``True or False and False``?
+
+        [x] True | Correct! and is done first: False and False = False, then True or False = True.
+        [ ] False | Incorrect. and is worked out before or.
+        [ ] None | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What is ``357 // 10 % 10``?
+
+        [x] 5 | Correct! 357 // 10 = 35, and 35 % 10 = 5.
+        [ ] 7 | Incorrect. That is 357 % 10.
+        [ ] 35 | Incorrect. That is 357 // 10.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        ``x = 4`` then ``x *= 3`` then ``x -= 2``. What is ``x``?
+
+        [x] 10 | Correct! 4 x 3 = 12, then 12 - 2 = 10.
+        [ ] 4 | Incorrect.
+        [ ] 12 | Incorrect. Do not forget the -= 2.
+        [ ] 6 | Incorrect.
+
+
+    .. multichoice::
+
+        Which operator should be used to check ``if result is None``?
+
+        [x] ``is`` | Correct!
+        [ ] ``in`` | Incorrect.
+        [ ] ``=`` | Incorrect.
+        [ ] ``and`` | Incorrect.
+
+
+    .. multichoice::
+
+        What is ``"ab" * 2 + "c"``?
+
+        [x] "ababc" | Correct! * is done first, then +.
+        [ ] "abcabc" | Incorrect. That would need brackets: ("ab" + "c") * 2.
+        [ ] "abc2" | Incorrect.
+        [ ] Error | Incorrect.

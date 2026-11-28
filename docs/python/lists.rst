@@ -12,6 +12,100 @@ Lists
     # Creating a simple list of fruits
     fruits = ["apple", "banana", "cherry"]
 
+Syntax Summary
+==============
+
+``nums = [5, 2, 8]`` is used in the examples below.
+
+.. list-table::
+    :widths: 32 30 38
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``[a, b, c]``
+        - ``nums = [5, 2, 8]``
+        - Make a list
+    *   - ``[]``
+        - ``empty = []``
+        - An empty list
+    *   - ``list[i]``
+        - ``nums[0]``, ``nums[-1]``
+        - ``5``, ``8`` (first and last item)
+    *   - ``list[i] = x``
+        - ``nums[1] = 9``
+        - Change an item: ``[5, 9, 8]``
+    *   - ``list[a:b]``
+        - ``nums[0:2]``
+        - ``[5, 2]`` (a slice; ``b`` not included)
+    *   - ``len(list)``
+        - ``len(nums)``
+        - ``3``
+    *   - ``.append(x)``
+        - ``nums.append(4)``
+        - Add to the end: ``[5, 2, 8, 4]``
+    *   - ``.insert(i, x)``
+        - ``nums.insert(0, 1)``
+        - Add at a position: ``[1, 5, 2, 8]``
+    *   - ``.extend(list)``
+        - ``nums.extend([7, 6])``
+        - Add several items to the end
+    *   - ``.remove(x)``
+        - ``nums.remove(2)``
+        - Remove the first item equal to ``2``
+    *   - ``.pop()`` / ``.pop(i)``
+        - ``nums.pop()``
+        - Remove **and return** the last item (or item ``i``)
+    *   - ``del list[i]``
+        - ``del nums[0]``
+        - Delete the item at position ``i``
+    *   - ``.clear()``
+        - ``nums.clear()``
+        - Remove everything
+    *   - ``.sort()``
+        - ``nums.sort()``
+        - Sort the list itself: ``[2, 5, 8]``
+    *   - ``.sort(reverse=True)``
+        - ``nums.sort(reverse=True)``
+        - Largest first: ``[8, 5, 2]``
+    *   - ``sorted(list)``
+        - ``sorted(nums)``
+        - A **new** sorted list; the original is unchanged
+    *   - ``.reverse()``
+        - ``nums.reverse()``
+        - Reverse the order: ``[8, 2, 5]``
+    *   - ``.index(x)``
+        - ``nums.index(8)``
+        - ``2`` (position of the first ``8``)
+    *   - ``.count(x)``
+        - ``[1, 1, 2].count(1)``
+        - ``2``
+    *   - ``x in list``
+        - ``8 in nums``
+        - ``True``
+    *   - ``sum()`` ``min()`` ``max()``
+        - ``sum(nums)``
+        - ``15``
+    *   - ``+`` / ``*``
+        - ``[1] + [2]``, ``[0] * 3``
+        - ``[1, 2]``, ``[0, 0, 0]``
+    *   - ``.copy()``
+        - ``backup = nums.copy()``
+        - A separate copy of the list
+    *   - ``for x in list:``
+        - ``for n in nums:``
+        - Loop over every item
+
+.. admonition:: Index positions
+    :class: tip
+
+    .. code-block:: text
+
+        fruit = ["apple", "pear", "kiwi", "plum"]
+                    0        1       2       3      <- positive index
+                   -4       -3      -2      -1      <- negative index
+
 ----
 
 Adding Items to a List
@@ -816,5 +910,413 @@ Multiple Choice Questions
         [ ] ["a", "b"] | Incorrect. The loop prints elements individually.
         [ ] a b | Incorrect. No space separator was specified.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`lists_examples.py <pythonfiles/lists_examples.py>`
+
+Example 1: Building a list
+--------------------------
+
+.. code-block:: python
+
+    shopping = []
+    shopping.append("milk")
+    shopping.append("bread")
+    shopping.insert(0, "eggs")
+    shopping.extend(["apples", "cheese"])
+    print(shopping)
+    print("Items:", len(shopping))
+
+**Output:**
+
+.. code-block:: text
+
+    ['eggs', 'milk', 'bread', 'apples', 'cheese']
+    Items: 5
 
 
+Example 2: Removing items
+-------------------------
+
+.. code-block:: python
+
+    queue = ["Ava", "Ben", "Cara", "Dev", "Eli"]
+
+    queue.remove("Cara")      # remove by value
+    first = queue.pop(0)      # remove by position and keep it
+    last = queue.pop()        # remove the last item
+    print("Served:", first, "and", last)
+    print("Still waiting:", queue)
+
+**Output:**
+
+.. code-block:: text
+
+    Served: Ava and Eli
+    Still waiting: ['Ben', 'Dev']
+
+
+Example 3: Indexing and slicing
+-------------------------------
+
+.. code-block:: python
+
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+    print(months[0])
+    print(months[-1])
+    print(months[1:4])
+    print(months[:3])
+    print(months[3:])
+    print(months[::2])
+
+**Output:**
+
+.. code-block:: text
+
+    Jan
+    Jun
+    ['Feb', 'Mar', 'Apr']
+    ['Jan', 'Feb', 'Mar']
+    ['Apr', 'May', 'Jun']
+    ['Jan', 'Mar', 'May']
+
+
+Example 4: Changing items
+-------------------------
+
+.. code-block:: python
+
+    scores = [70, 55, 90]
+    scores[1] = 60            # fix a marking mistake
+    scores[-1] += 5           # bonus for the last student
+    print(scores)
+
+**Output:**
+
+.. code-block:: text
+
+    [70, 60, 95]
+
+
+Example 5: sort() vs sorted()
+-----------------------------
+
+.. code-block:: python
+
+    marks = [67, 92, 45, 81]
+
+    top = sorted(marks, reverse=True)
+    print("Sorted copy:", top)
+    print("Original:", marks)
+
+    marks.sort()
+    print("After sort():", marks)
+
+    names = ["cara", "Ava", "ben"]
+    names.sort()
+    print(names)              # capitals come first
+
+**Output:**
+
+.. code-block:: text
+
+    Sorted copy: [92, 81, 67, 45]
+    Original: [67, 92, 45, 81]
+    After sort(): [45, 67, 81, 92]
+    ['Ava', 'ben', 'cara']
+
+
+Example 6: Statistics
+---------------------
+
+.. code-block:: python
+
+    rainfall = [12, 0, 5, 22, 3, 0, 8]
+    print("Total:", sum(rainfall))
+    print("Wettest day:", max(rainfall))
+    print("Dry days:", rainfall.count(0))
+    print("Average:", round(sum(rainfall) / len(rainfall), 1))
+    print("Wettest day number:", rainfall.index(max(rainfall)) + 1)
+
+**Output:**
+
+.. code-block:: text
+
+    Total: 50
+    Wettest day: 22
+    Dry days: 2
+    Average: 7.1
+    Wettest day number: 4
+
+
+Example 7: Filtering into a new list
+------------------------------------
+
+.. code-block:: python
+
+    numbers = [4, 11, 7, 20, 15, 2]
+    big = []
+    for n in numbers:
+        if n > 10:
+            big.append(n)
+    print(big)
+
+**Output:**
+
+.. code-block:: text
+
+    [11, 20, 15]
+
+
+Example 8: Lists that share and lists that copy
+-----------------------------------------------
+
+.. code-block:: python
+
+    original = [1, 2, 3]
+    same = original           # another name for the same list
+    copy = original.copy()    # a separate list
+
+    original.append(4)
+    print(same)
+    print(copy)
+
+**Output:**
+
+.. code-block:: text
+
+    [1, 2, 3, 4]
+    [1, 2, 3]
+
+
+Example 9: A list of lists
+--------------------------
+
+.. code-block:: python
+
+    seats = [["Ava", "Ben"], ["Cara", "Dev"], ["Eli", "Fay"]]
+    print(seats[1])
+    print(seats[1][0])
+    for row in seats:
+        print(" | ".join(row))
+
+**Output:**
+
+.. code-block:: text
+
+    ['Cara', 'Dev']
+    Cara
+    Ava | Ben
+    Cara | Dev
+    Eli | Fay
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``nums[3]`` on a 3-item list is an ``IndexError``; the last index is ``2``.
+    - ``nums = nums.sort()`` sets ``nums`` to ``None``. ``.sort()`` changes the list and returns nothing.
+    - ``.remove(x)`` gives a ``ValueError`` if ``x`` is not in the list. Check with ``in`` first.
+    - ``.append([1, 2])`` adds **one** item (a list). Use ``.extend([1, 2])`` to add two items.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    pets = ["cat", "dog"]
+
+    # Add "fish" to the end
+    pets.@@append@@("fish")
+
+    # Add "bird" at the start
+    pets.@@insert@@(0, "bird")
+
+    # Remove "dog"
+    pets.@@remove@@("dog")
+
+    # Sort the list A to Z
+    pets.@@sort@@()
+
+    # Number of pets
+    total = @@len@@(pets)
+
+.. fillin::
+
+    nums = [10, 20, 30, 40, 50]
+    print(nums[1])          # @@20@@
+    print(nums[-2])         # @@40@@
+    print(len(nums))        # @@5@@
+    print(sum(nums))        # @@150@@
+    print(nums.index(30))   # @@2@@
+    print(60 in nums)       # @@False@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the methods into the gaps to complete the class list program.
+    :show-code:
+
+    students = ["Mia", "Leo"]
+    students.@@append@@("Zoe")
+    students.@@insert@@(0, "Ari")
+    students.@@remove@@("Leo")
+    students.@@sort@@()
+    last = students.@@pop@@()
+    print(students, last, @@len@@(students))
+
+Code ordering
+-------------
+
+**Example 1:** Make a list of square numbers.
+
+.. ordering::
+
+    squares = []
+    for n in range(1, 6):
+        squares.append(n ** 2)
+    print(squares)
+
+----
+
+**Example 2:** Find the highest score and who got it.
+
+.. ordering::
+
+    names = ["Ava", "Ben", "Cara"]
+    scores = [78, 91, 85]
+    best = max(scores)
+    position = scores.index(best)
+    print(names[position], "scored", best)
+
+----
+
+**Example 3:** Keep asking for items until the user types done.
+
+.. ordering::
+
+    items = []
+    item = input("Item: ")
+    while item != "done":
+        items.append(item)
+        item = input("Item: ")
+    print(items)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``colours = ["red", "blue", "green"]``. What is ``colours[1]``?
+
+        [x] "blue" | Correct! Indexes start at 0.
+        [ ] "red" | Incorrect. That is colours[0].
+        [ ] "green" | Incorrect. That is colours[2].
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method adds an item to the end of a list?
+
+        [x] ``append()`` | Correct!
+        [ ] ``add()`` | Incorrect. Lists do not have add(); sets do.
+        [ ] ``insert()`` | Incorrect. insert() needs a position.
+        [ ] ``push()`` | Incorrect. Python lists do not have push().
+
+
+    .. multichoice::
+
+        ``nums = [3, 1, 2]`` then ``nums = nums.sort()``. What is ``nums``?
+
+        [x] None | Correct! sort() changes the list and returns None.
+        [ ] [1, 2, 3] | Incorrect. The result of sort() replaced the list.
+        [ ] [3, 1, 2] | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``[1, 2, 3, 4, 5][1:3]`` give?
+
+        [x] [2, 3] | Correct! It starts at index 1 and stops before index 3.
+        [ ] [1, 2, 3] | Incorrect.
+        [ ] [2, 3, 4] | Incorrect. Index 3 is not included.
+        [ ] [1, 2] | Incorrect.
+
+
+    .. multichoice::
+
+        What is the difference between ``pop()`` and ``remove()``?
+
+        [x] pop() removes by position and returns the item; remove() removes by value | Correct!
+        [ ] They are the same | Incorrect.
+        [ ] remove() removes by position | Incorrect. remove() uses the value.
+        [ ] pop() only works on empty lists | Incorrect.
+
+
+    .. multichoice::
+
+        ``a = [1, 2]`` and ``a.append([3, 4])``. What is ``len(a)``?
+
+        [x] 3 | Correct! The list [3, 4] is added as one item.
+        [ ] 4 | Incorrect. That would happen with extend().
+        [ ] 2 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``sorted([3, 1, 2])`` do to the original list?
+
+        [x] Nothing; it returns a new sorted list | Correct!
+        [ ] Sorts it in place | Incorrect. That is .sort().
+        [ ] Deletes it | Incorrect.
+        [ ] Reverses it | Incorrect.
+
+
+    .. multichoice::
+
+        ``grid = [[1, 2], [3, 4]]``. What is ``grid[1][0]``?
+
+        [x] 3 | Correct! Row 1 is [3, 4], and item 0 of that is 3.
+        [ ] 2 | Incorrect. That is grid[0][1].
+        [ ] 1 | Incorrect.
+        [ ] 4 | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``[0] * 3`` give?
+
+        [x] [0, 0, 0] | Correct!
+        [ ] [0] | Incorrect.
+        [ ] 0 | Incorrect.
+        [ ] [3] | Incorrect.
+
+
+    .. multichoice::
+
+        What error does ``["a", "b"][2]`` cause?
+
+        [x] IndexError | Correct! The last index is 1.
+        [ ] ValueError | Incorrect.
+        [ ] KeyError | Incorrect. KeyError is for dictionaries.
+        [ ] No error | Incorrect.

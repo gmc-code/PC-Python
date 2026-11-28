@@ -14,6 +14,90 @@ Bytes & Bytearrays
     print(type(raw_data))  # Output: <class 'bytes'>
     print(raw_data[0])     # Output: 72 (ASCII integer value for 'H')
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 34 34 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``b"text"``
+        - ``data = b"Hi"``
+        - a ``bytes`` object (ASCII characters only)
+    *   - ``bytes(list)``
+        - ``bytes([72, 105])``
+        - ``b'Hi'``
+    *   - ``bytes(n)``
+        - ``bytes(3)``
+        - ``b'\x00\x00\x00'`` (n zero bytes)
+    *   - ``bytes(text, "utf-8")``
+        - ``bytes("café", "utf-8")``
+        - ``b'caf\xc3\xa9'``
+    *   - ``data[i]``
+        - ``b"Hi"[0]``
+        - ``72`` (an **integer**, not a letter)
+    *   - ``data[a:b]``
+        - ``b"Hello"[1:3]``
+        - ``b'el'`` (a slice is still bytes)
+    *   - ``len(data)``
+        - ``len(b"Hi")``
+        - ``2``
+    *   - ``list(data)``
+        - ``list(b"Hi")``
+        - ``[72, 105]``
+    *   - ``bytearray(...)``
+        - ``ba = bytearray(b"cat")``
+        - a **changeable** version of bytes
+    *   - ``ba[i] = n``
+        - ``ba[0] = 98``
+        - ``bytearray(b'bat')``
+    *   - ``ba.append(n)``
+        - ``ba.append(115)``
+        - ``bytearray(b'bats')``
+    *   - ``text.encode()``
+        - ``"Hi".encode()``
+        - ``b'Hi'`` (str → bytes, UTF-8 by default)
+    *   - ``data.decode()``
+        - ``b'Hi'.decode()``
+        - ``'Hi'`` (bytes → str)
+    *   - ``ord(char)`` / ``chr(n)``
+        - ``ord("A")``, ``chr(65)``
+        - ``65``, ``'A'``
+    *   - ``data.hex()``
+        - ``b"Hi".hex()``
+        - ``'4869'``
+
+.. admonition:: bytes vs bytearray vs str
+    :class: tip
+
+    .. list-table::
+        :widths: 25 25 25 25
+        :header-rows: 1
+
+        *   -
+            - **str**
+            - **bytes**
+            - **bytearray**
+        *   - Holds
+            - characters
+            - numbers 0 to 255
+            - numbers 0 to 255
+        *   - Can change?
+            - No
+            - No
+            - Yes
+        *   - Looks like
+            - ``"Hi"``
+            - ``b"Hi"``
+            - ``bytearray(b"Hi")``
+        *   - ``x[0]`` gives
+            - ``"H"``
+            - ``72``
+            - ``72``
+
 ----
 
 The Bytes Data Type (bytes)
@@ -197,7 +281,7 @@ Multiple Choice Questions
 ----
 
 The Bytearray Data Type (bytearray)
-==================================
+===================================
 
 The ``bytearray`` data type is the **mutable** (changeable) version of ``bytes``:
 
@@ -561,3 +645,292 @@ Multiple Choice Questions
         [ ] Only when running on Linux | Incorrect. Cross-platform behavioral consistency.
         [ ] Raises a SyntaxError | Incorrect. Expression is valid syntax.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`bytes_examples.py <pythonfiles/bytes_examples.py>`
+
+Example 1: Characters are stored as numbers
+-------------------------------------------
+
+.. code-block:: python
+
+    word = "Cat"
+    for letter in word:
+        print(letter, ord(letter))
+
+    data = word.encode()
+    print(data)
+    print(list(data))
+
+**Output:**
+
+.. code-block:: text
+
+    C 67
+    a 97
+    t 116
+    b'Cat'
+    [67, 97, 116]
+
+
+Example 2: Numbers back into characters
+---------------------------------------
+
+.. code-block:: python
+
+    codes = [80, 121, 116, 104, 111, 110]
+    print(bytes(codes))
+    print(bytes(codes).decode())
+
+    message = ""
+    for n in codes:
+        message += chr(n)
+    print(message)
+
+**Output:**
+
+.. code-block:: text
+
+    b'Python'
+    Python
+    Python
+
+
+Example 3: bytes cannot change, bytearray can
+---------------------------------------------
+
+.. code-block:: python
+
+    fixed = b"cat"
+    try:
+        fixed[0] = 98
+    except TypeError as error:
+        print("bytes error:", error)
+
+    flexible = bytearray(b"cat")
+    flexible[0] = ord("b")
+    flexible.append(ord("s"))
+    print(flexible)
+    print(flexible.decode())
+
+**Output:**
+
+.. code-block:: text
+
+    bytes error: 'bytes' object does not support item assignment
+    bytearray(b'bats')
+    bats
+
+
+Example 4: Some characters take more than one byte
+--------------------------------------------------
+
+.. code-block:: python
+
+    for text in ["hi", "café", "😀"]:
+        encoded = text.encode("utf-8")
+        print(text, len(text), "characters,", len(encoded), "bytes", encoded)
+
+**Output:**
+
+.. code-block:: text
+
+    hi 2 characters, 2 bytes b'hi'
+    café 4 characters, 5 bytes b'caf\xc3\xa9'
+    😀 1 characters, 4 bytes b'\xf0\x9f\x98\x80'
+
+
+Example 5: A simple secret code (Caesar shift)
+----------------------------------------------
+
+.. code-block:: python
+
+    secret = bytearray(b"HELLO")
+    for i in range(len(secret)):
+        secret[i] = (secret[i] - 65 + 3) % 26 + 65   # shift each letter by 3
+    print(secret.decode())
+
+**Output:**
+
+.. code-block:: text
+
+    KHOOR
+
+
+Example 6: Looking at bytes in hexadecimal
+------------------------------------------
+
+.. code-block:: python
+
+    data = b"Hi!"
+    print(data.hex())
+    print(bytes.fromhex("486921"))
+
+**Output:**
+
+.. code-block:: text
+
+    486921
+    b'Hi!'
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Expecting ``b"A"[0]`` to be ``"A"``. It is the number ``65``.
+    - Putting non-ASCII characters in a ``b"..."`` literal: ``b"café"`` is a ``SyntaxError``. Use ``"café".encode()``.
+    - Values must be 0 to 255: ``bytes([300])`` is a ``ValueError``.
+    - Mixing types: ``b"ab" + "cd"`` is a ``TypeError``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Turn the string into bytes
+    data = "hello".@@encode@@()
+
+    # Turn the bytes back into a string
+    text = data.@@decode@@()
+
+    # The number for the letter "A"
+    code = @@ord@@("A")
+
+    # The letter for the number 66
+    letter = @@chr@@(66)
+
+    # A changeable version of the bytes
+    changeable = @@bytearray@@(data)
+
+.. fillin::
+
+    data = b"ABC"
+    print(data[0])          # @@65@@
+    print(len(data))        # @@3@@
+    print(chr(data[2]))     # @@C@@
+    print(ord("a"))         # @@97@@
+    print(data.decode())    # @@ABC@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the program.
+    :show-code:
+
+    word = "dog"
+    raw = word.@@encode@@()
+    changeable = @@bytearray@@(raw)
+    changeable[0] = @@ord@@("l")
+    changeable.@@append@@(ord("s"))
+    print(changeable.@@decode@@())
+
+Code ordering
+-------------
+
+**Example 1:** Print the number code for each letter.
+
+.. ordering::
+
+    name = "Ava"
+    data = name.encode()
+    for number in data:
+        print(number)
+
+----
+
+**Example 2:** Change the first letter using a bytearray.
+
+.. ordering::
+
+    word = bytearray(b"mat")
+    word[0] = ord("c")
+    print(word.decode())
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What does ``b"Hi"[0]`` give?
+
+        [x] 72 | Correct! Indexing bytes gives an integer.
+        [ ] "H" | Incorrect. That would be "Hi"[0].
+        [ ] b"H" | Incorrect. That would be a slice: b"Hi"[0:1].
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method turns a string into bytes?
+
+        [x] ``encode()`` | Correct!
+        [ ] ``decode()`` | Incorrect. decode() turns bytes into a string.
+        [ ] ``bytes()`` on its own | Incorrect. bytes() needs an encoding for strings.
+        [ ] ``str()`` | Incorrect.
+
+
+    .. multichoice::
+
+        Which type can be changed after it is created?
+
+        [x] bytearray | Correct!
+        [ ] bytes | Incorrect. bytes is immutable.
+        [ ] str | Incorrect. Strings are immutable.
+        [ ] tuple | Incorrect.
+
+
+    .. multichoice::
+
+        What is ``chr(97)``?
+
+        [x] "a" | Correct!
+        [ ] "A" | Incorrect. "A" is 65.
+        [ ] 97 | Incorrect.
+        [ ] "97" | Incorrect.
+
+
+    .. multichoice::
+
+        What range of values can one byte hold?
+
+        [x] 0 to 255 | Correct!
+        [ ] 0 to 100 | Incorrect.
+        [ ] 1 to 256 | Incorrect.
+        [ ] -128 to 128 | Incorrect.
+
+
+    .. multichoice::
+
+        ``len("é".encode("utf-8"))`` is 2. Why?
+
+        [x] Some characters need more than one byte in UTF-8 | Correct!
+        [ ] encode() adds a space | Incorrect.
+        [ ] é is two letters | Incorrect.
+        [ ] It is an error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``bytes([104, 105]).decode()`` give?
+
+        [x] "hi" | Correct! 104 is h and 105 is i.
+        [ ] [104, 105] | Incorrect.
+        [ ] b"hi" | Incorrect. decode() gives a string.
+        [ ] "104105" | Incorrect.

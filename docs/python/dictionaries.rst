@@ -17,6 +17,78 @@ Dictionaries
         "grade": 8
     }
 
+Syntax Summary
+==============
+
+``pet = {"name": "Rex", "age": 4}`` is used in the examples below.
+
+.. list-table::
+    :widths: 32 32 36
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``{key: value, ...}``
+        - ``pet = {"name": "Rex", "age": 4}``
+        - Make a dictionary of key: value pairs
+    *   - ``{}`` / ``dict()``
+        - ``scores = {}``
+        - An empty dictionary
+    *   - ``d[key]``
+        - ``pet["name"]``
+        - ``"Rex"`` (``KeyError`` if the key is missing)
+    *   - ``d.get(key)``
+        - ``pet.get("colour")``
+        - ``None`` instead of an error
+    *   - ``d.get(key, default)``
+        - ``pet.get("colour", "brown")``
+        - ``"brown"``
+    *   - ``d[key] = value``
+        - ``pet["age"] = 5``
+        - Change a value, or **add** a new key
+    *   - ``d.update({...})``
+        - ``pet.update({"vet": "Dr Lee"})``
+        - Add or change several pairs
+    *   - ``del d[key]``
+        - ``del pet["age"]``
+        - Delete a pair
+    *   - ``d.pop(key)``
+        - ``pet.pop("age")``
+        - Delete a pair and return its value
+    *   - ``key in d``
+        - ``"name" in pet``
+        - ``True`` (checks **keys**)
+    *   - ``len(d)``
+        - ``len(pet)``
+        - ``2`` (number of pairs)
+    *   - ``d.keys()``
+        - ``pet.keys()``
+        - all the keys
+    *   - ``d.values()``
+        - ``pet.values()``
+        - all the values
+    *   - ``d.items()``
+        - ``pet.items()``
+        - all the (key, value) pairs
+    *   - ``for k in d:``
+        - ``for key in pet:``
+        - loop over the keys
+    *   - ``for k, v in d.items():``
+        - ``for key, value in pet.items():``
+        - loop over keys and values together
+    *   - ``d[key] += 1``
+        - ``votes["pizza"] += 1``
+        - add to a number stored in the dictionary
+
+.. admonition:: Keys and values
+    :class: tip
+
+    - Keys must be **unique**. Using the same key again replaces the old value.
+    - Keys are usually strings or numbers (they must be immutable).
+    - Values can be anything: numbers, strings, lists, even other dictionaries.
+    - Keys are case-sensitive: ``"Name"`` and ``"name"`` are different keys.
+
 ----
 
 Adding and Modifying Items in a Dictionary
@@ -1005,3 +1077,387 @@ Multiple Choice Questions
         [x] ``None`` | Correct! Calling .get() with a missing key and no explicit default returns None.
         [ ] Raises a ``KeyError`` | Incorrect. .get() handles missing keys gracefully by returning None.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`dictionaries_examples.py <pythonfiles/dictionaries_examples.py>`
+
+Example 1: A student record
+---------------------------
+
+.. code-block:: python
+
+    student = {"name": "Zoe", "year": 8, "house": "Blue"}
+
+    print(student["name"])
+    student["year"] = 9              # change
+    student["sport"] = "netball"     # add
+    del student["house"]             # delete
+    print(student)
+    print(len(student))
+
+**Output:**
+
+.. code-block:: text
+
+    Zoe
+    {'name': 'Zoe', 'year': 9, 'sport': 'netball'}
+    3
+
+
+Example 2: Safe lookups with get()
+----------------------------------
+
+.. code-block:: python
+
+    prices = {"pie": 5.50, "sausage roll": 4.00}
+
+    print(prices.get("pie"))
+    print(prices.get("sushi"))
+    print(prices.get("sushi", "not sold here"))
+
+    item = "chips"
+    if item in prices:
+        print(item, "costs", prices[item])
+    else:
+        print(item, "is not on the menu")
+
+**Output:**
+
+.. code-block:: text
+
+    5.5
+    None
+    not sold here
+    chips is not on the menu
+
+
+Example 3: Looping three ways
+-----------------------------
+
+.. code-block:: python
+
+    capitals = {"NSW": "Sydney", "VIC": "Melbourne", "QLD": "Brisbane"}
+
+    for state in capitals:
+        print(state, end=" ")
+    print()
+
+    for city in capitals.values():
+        print(city, end=" ")
+    print()
+
+    for state, city in capitals.items():
+        print(f"The capital of {state} is {city}")
+
+**Output:**
+
+.. code-block:: text
+
+    NSW VIC QLD 
+    Sydney Melbourne Brisbane 
+    The capital of NSW is Sydney
+    The capital of VIC is Melbourne
+    The capital of QLD is Brisbane
+
+
+Example 4: Counting with a dictionary
+-------------------------------------
+
+.. code-block:: python
+
+    votes = ["pizza", "tacos", "pizza", "sushi", "pizza", "tacos"]
+    tally = {}
+    for food in votes:
+        if food in tally:
+            tally[food] += 1
+        else:
+            tally[food] = 1
+    print(tally)
+
+**Output:**
+
+.. code-block:: text
+
+    {'pizza': 3, 'tacos': 2, 'sushi': 1}
+
+
+Example 5: Counting letters with get()
+--------------------------------------
+
+.. code-block:: python
+
+    word = "banana"
+    counts = {}
+    for letter in word:
+        counts[letter] = counts.get(letter, 0) + 1
+    print(counts)
+
+**Output:**
+
+.. code-block:: text
+
+    {'b': 1, 'a': 3, 'n': 2}
+
+
+Example 6: Finding the highest score
+------------------------------------
+
+.. code-block:: python
+
+    scores = {"Ava": 82, "Ben": 95, "Cara": 78}
+    best_name = ""
+    best_score = 0
+    for name, score in scores.items():
+        if score > best_score:
+            best_name = name
+            best_score = score
+    print(best_name, "has the top score of", best_score)
+
+**Output:**
+
+.. code-block:: text
+
+    Ben has the top score of 95
+
+
+Example 7: Values can be lists
+------------------------------
+
+.. code-block:: python
+
+    timetable = {
+        "Monday": ["Maths", "Science", "PE"],
+        "Tuesday": ["English", "Digital Tech"],
+    }
+    timetable["Tuesday"].append("Art")
+    for day, subjects in timetable.items():
+        print(day, "->", ", ".join(subjects))
+
+**Output:**
+
+.. code-block:: text
+
+    Monday -> Maths, Science, PE
+    Tuesday -> English, Digital Tech, Art
+
+
+Example 8: A list of dictionaries
+---------------------------------
+
+.. code-block:: python
+
+    books = [
+        {"title": "Holes", "pages": 272},
+        {"title": "Wonder", "pages": 310},
+    ]
+    total = 0
+    for book in books:
+        print(book["title"], book["pages"])
+        total += book["pages"]
+    print("Total pages:", total)
+
+**Output:**
+
+.. code-block:: text
+
+    Holes 272
+    Wonder 310
+    Total pages: 582
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``d["missing"]`` gives a ``KeyError``. Use ``in`` or ``.get()`` first.
+    - Forgetting quotes: ``pet[name]`` uses the **variable** ``name``, not the key ``"name"``.
+    - ``d[0]`` does not mean "the first item"; it looks for the key ``0``.
+    - ``votes["pizza"] += 1`` fails if ``"pizza"`` is not already a key.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Make an empty dictionary
+    ages = @@{}@@
+
+    # Add Ava, aged 13
+    ages[@@"Ava"@@] = 13
+
+    # Get Ben's age, or 0 if he is not there
+    ben = ages.@@get@@("Ben", 0)
+
+    # Check if "Cara" is a key
+    if "Cara" @@in@@ ages:
+        print("found")
+
+    # Loop over keys and values
+    for name, age in ages.@@items@@():
+        print(name, age)
+
+.. fillin::
+
+    d = {"a": 1, "b": 2, "c": 3}
+    print(d["b"])           # @@2@@
+    print(len(d))           # @@3@@
+    print("c" in d)         # @@True@@
+    print(3 in d)           # @@False@@
+    print(d.get("z", 0))    # @@0@@
+    d["a"] = 10
+    print(d["a"])           # @@10@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the canteen program.
+    :show-code:
+
+    menu = {"pie": 5, "wrap": 6}
+    menu[@@"juice"@@] = 3
+    menu["pie"] @@=@@ 4
+    del menu[@@"wrap"@@]
+    for item, price in menu.@@items@@():
+        print(item, price)
+    print(menu.@@get@@("cake", "sold out"))
+    print(@@len@@(menu))
+
+Code ordering
+-------------
+
+**Example 1:** Count how many times each colour appears.
+
+.. ordering::
+
+    colours = ["red", "blue", "red"]
+    counts = {}
+    for c in colours:
+        if c in counts:
+            counts[c] += 1
+        else:
+            counts[c] = 1
+    print(counts)
+
+----
+
+**Example 2:** Look up a word in a glossary.
+
+.. ordering::
+
+    glossary = {"cell": "basic unit of life", "atom": "smallest unit of an element"}
+    word = input("Word: ")
+    if word in glossary:
+        print(glossary[word])
+    else:
+        print("Not found")
+
+----
+
+**Example 3:** Print a receipt from a dictionary.
+
+.. ordering::
+
+    cart = {"apple": 0.8, "milk": 2.5}
+    total = 0
+    for item, price in cart.items():
+        print(item, price)
+        total += price
+    print("Total:", total)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``car = {"make": "Mazda", "year": 2020}``. What is ``car["year"]``?
+
+        [x] 2020 | Correct!
+        [ ] "year" | Incorrect. That is the key.
+        [ ] "Mazda" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What happens with ``car["colour"]`` if there is no ``"colour"`` key?
+
+        [x] KeyError | Correct!
+        [ ] It gives None | Incorrect. That is what get() does.
+        [ ] It adds the key | Incorrect.
+        [ ] IndexError | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"x": 1}`` then ``d["y"] = 2``. What is ``d``?
+
+        [x] {"x": 1, "y": 2} | Correct! Assigning to a new key adds it.
+        [ ] {"y": 2} | Incorrect.
+        [ ] {"x": 2} | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"a": 1, "a": 5}``. What is ``d["a"]``?
+
+        [x] 5 | Correct! Keys are unique, so the later value replaces the earlier one.
+        [ ] 1 | Incorrect.
+        [ ] [1, 5] | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which loop gives you both the key and the value?
+
+        [x] ``for k, v in d.items():`` | Correct!
+        [ ] ``for k, v in d:`` | Incorrect. Looping over d gives only keys.
+        [ ] ``for k, v in d.keys():`` | Incorrect.
+        [ ] ``for k, v in d.values():`` | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"cat": 3}``. What is ``d.get("dog", 0)``?
+
+        [x] 0 | Correct! The default is used when the key is missing.
+        [ ] None | Incorrect. A default of 0 was given.
+        [ ] 3 | Incorrect.
+        [ ] KeyError | Incorrect. get() never gives a KeyError.
+
+
+    .. multichoice::
+
+        ``d = {"cat": 3}``. What is ``3 in d``?
+
+        [x] False | Correct! in checks keys, and 3 is a value.
+        [ ] True | Incorrect. in does not check values.
+        [ ] Error | Incorrect.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        Which line removes the key ``"age"`` and gives back its value?
+
+        [x] ``d.pop("age")`` | Correct!
+        [ ] ``del d["age"]`` | Incorrect. del removes it but does not give the value back.
+        [ ] ``d.remove("age")`` | Incorrect. Dictionaries do not have remove().
+        [ ] ``d.get("age")`` | Incorrect. get() does not remove anything.

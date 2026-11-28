@@ -18,6 +18,98 @@ Python Strings
     # Checking data type
     print(type(greeting))  # Output: <class 'str'>
 
+Syntax Summary
+==============
+
+``word = "python"`` is used in the examples below.
+
+.. list-table::
+    :widths: 30 30 40
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``"text"`` or ``'text'``
+        - ``"Hi"``
+        - A string (text). Use matching quotes.
+    *   - ``"""..."""``
+        - ``"""Dear Sam,`` (new lines) ``Bye"""``
+        - A string over several lines
+    *   - ``+``
+        - ``"py" + "thon"``
+        - ``"python"`` (join)
+    *   - ``*``
+        - ``"ha" * 3``
+        - ``"hahaha"`` (repeat)
+    *   - ``len(s)``
+        - ``len(word)``
+        - ``6`` (number of characters)
+    *   - ``s[i]``
+        - ``word[0]``, ``word[-1]``
+        - ``"p"``, ``"n"`` (first and last character)
+    *   - ``s[start:stop]``
+        - ``word[0:3]``
+        - ``"pyt"`` (stop is **not** included)
+    *   - ``s[:n]`` / ``s[n:]``
+        - ``word[:2]``, ``word[2:]``
+        - ``"py"``, ``"thon"``
+    *   - ``s[::-1]``
+        - ``word[::-1]``
+        - ``"nohtyp"`` (reversed)
+    *   - ``in``
+        - ``"th" in word``
+        - ``True``
+    *   - ``s.upper()`` / ``s.lower()``
+        - ``word.upper()``
+        - ``"PYTHON"``
+    *   - ``s.title()`` / ``s.capitalize()``
+        - ``"hello world".title()``
+        - ``"Hello World"``
+    *   - ``s.strip()``
+        - ``"  hi  ".strip()``
+        - ``"hi"`` (removes spaces from both ends)
+    *   - ``s.replace(old, new)``
+        - ``word.replace("p", "j")``
+        - ``"jython"``
+    *   - ``s.count(x)``
+        - ``"banana".count("a")``
+        - ``3``
+    *   - ``s.find(x)``
+        - ``word.find("h")``
+        - ``3`` (position, or ``-1`` if not found)
+    *   - ``s.split()``
+        - ``"a b c".split()``
+        - ``["a", "b", "c"]``
+    *   - ``sep.join(list)``
+        - ``"-".join(["a", "b"])``
+        - ``"a-b"``
+    *   - ``s.startswith(x)``
+        - ``word.startswith("py")``
+        - ``True``
+    *   - ``s.isdigit()``
+        - ``"123".isdigit()``
+        - ``True``
+    *   - ``str(x)``
+        - ``str(42)``
+        - ``"42"``
+    *   - ``f"...{x}..."``
+        - ``f"Age: {age}"``
+        - Puts variable values into text
+
+.. admonition:: Index positions
+    :class: tip
+
+    For ``word = "python"``:
+
+    .. code-block:: text
+
+          p   y   t   h   o   n
+          0   1   2   3   4   5     <- positive index
+         -6  -5  -4  -3  -2  -1     <- negative index
+
+    Strings are **immutable**: ``word[0] = "j"`` gives a ``TypeError``. Make a new string instead.
+
 ----
 
 Basic String Operations and Indexing (concatenation, len, indexing, slicing)
@@ -143,7 +235,7 @@ Multiple Choice Questions
         What operator is used to concatenate strings in Python?
 
         [x] "+" | Correct! The + operator joins strings end-to-end.
-        [ ] "*" | Incorrect. The * operator repeats strings.
+        [ ] ``"*"`` | Incorrect. The ``*`` operator repeats strings.
         [ ] "&"| Incorrect. & is a bitwise operator.
         [ ] "." | Incorrect. Dot operator is used for methods/attributes.
 
@@ -163,7 +255,7 @@ Multiple Choice Questions
         What happens when you execute ``"Py" * 3``?
 
         [x] "PyPyPy" | Correct! Multiplying a string by an integer repeats it that many times.
-        [ ] "Py3" | Incorrect. * repeats the text sequence.
+        [ ] "Py3" | Incorrect. ``*`` repeats the text sequence.
         [ ] TypeError | Incorrect. String repetition with integers is valid.
         [ ] "Py Py Py" | Incorrect. No extra spaces are inserted automatically.
 
@@ -393,3 +485,406 @@ Multiple Choice Questions
         [ ] .cut() | Incorrect. Method name is .split().
         [ ] .separate() | Incorrect. Method name is .split().
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`strings_examples.py <pythonfiles/strings_examples.py>`
+
+Example 1: Indexing and slicing
+-------------------------------
+
+.. code-block:: python
+
+    word = "python"
+
+    print(word[0])
+    print(word[-1])
+    print(word[1:4])
+    print(word[:3])
+    print(word[3:])
+    print(word[::-1])
+    print(len(word))
+
+**Output:**
+
+.. code-block:: text
+
+    p
+    n
+    yth
+    pyt
+    hon
+    nohtyp
+    6
+
+
+Example 2: Making initials
+--------------------------
+
+.. code-block:: python
+
+    first_name = "Mia"
+    last_name = "Nguyen"
+
+    initials = first_name[0] + last_name[0]
+    print(initials)
+    print(first_name + " " + last_name)
+
+**Output:**
+
+.. code-block:: text
+
+    MN
+    Mia Nguyen
+
+
+Example 3: Cleaning up user input
+---------------------------------
+
+| ``.strip()`` removes extra spaces and ``.lower()`` makes the answer easy to compare.
+
+.. code-block:: python
+
+    answer = "  YES  "
+    clean = answer.strip().lower()
+    print("[" + clean + "]")
+
+    if clean == "yes":
+        print("You said yes!")
+
+**Output:**
+
+.. code-block:: text
+
+    [yes]
+    You said yes!
+
+
+Example 4: Counting and finding
+-------------------------------
+
+.. code-block:: python
+
+    sentence = "the cat sat on the mat"
+
+    print(sentence.count("at"))
+    print(sentence.find("sat"))
+    print(sentence.find("dog"))
+    print(sentence.replace("cat", "dog"))
+    print(sentence.upper())
+
+**Output:**
+
+.. code-block:: text
+
+    3
+    8
+    -1
+    the dog sat on the mat
+    THE CAT SAT ON THE MAT
+
+
+Example 5: Splitting and joining
+--------------------------------
+
+.. code-block:: python
+
+    sentence = "Python is really fun"
+    words = sentence.split()
+    print(words)
+    print("Number of words:", len(words))
+
+    joined = "-".join(words)
+    print(joined)
+
+**Output:**
+
+.. code-block:: text
+
+    ['Python', 'is', 'really', 'fun']
+    Number of words: 4
+    Python-is-really-fun
+
+
+Example 6: Looping over a string
+--------------------------------
+
+.. code-block:: python
+
+    word = "banana"
+    for letter in word:
+        print(letter, end=" ")
+    print()
+
+    vowels = 0
+    for letter in word:
+        if letter in "aeiou":
+            vowels += 1
+    print("Vowels:", vowels)
+
+**Output:**
+
+.. code-block:: text
+
+    b a n a n a 
+    Vowels: 3
+
+
+Example 7: Checking for a palindrome
+------------------------------------
+
+| A palindrome reads the same forwards and backwards.
+
+.. code-block:: python
+
+    for word in ["racecar", "level", "python"]:
+        if word == word[::-1]:
+            print(word, "is a palindrome")
+        else:
+            print(word, "is not a palindrome")
+
+**Output:**
+
+.. code-block:: text
+
+    racecar is a palindrome
+    level is a palindrome
+    python is not a palindrome
+
+
+Example 8: Joining text and numbers
+-----------------------------------
+
+| ``+`` can only join strings to strings. Use ``str()`` or an f-string.
+
+.. code-block:: python
+
+    age = 13
+    print("I am " + str(age) + " years old")
+    print(f"I am {age} years old")
+    print("I am", age, "years old")
+
+**Output:**
+
+.. code-block:: text
+
+    I am 13 years old
+    I am 13 years old
+    I am 13 years old
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``"Age: " + 13`` is a ``TypeError``. Use ``str(13)`` or an f-string.
+    - ``word[6]`` on a 6-letter word is an ``IndexError``; the last index is ``5``.
+    - ``word.upper()`` does **not** change ``word``. Save the result: ``word = word.upper()``.
+    - Mixing quotes: ``"Hello'`` is a ``SyntaxError``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    word = "computer"
+
+    # First letter
+    first = word[@@0@@]
+
+    # Last letter using a negative index
+    last = word[@@-1@@]
+
+    # Number of characters
+    size = @@len@@(word)
+
+    # Capital letters
+    loud = word.@@upper@@()
+
+    # Remove spaces from both ends of name
+    clean_name = name.@@strip@@()
+
+    # Turn a sentence into a list of words
+    words = sentence.@@split@@()
+
+.. fillin::
+
+    word = "science"
+    print(word[0])          # @@s@@
+    print(word[-1])         # @@e@@
+    print(word[0:3])        # @@sci@@
+    print(word[3:])         # @@ence@@
+    print(len(word))        # @@7@@
+    print(word.count("c"))  # @@2@@
+    print("ie" in word)     # @@True@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the words into the gaps to complete the username maker.
+    :show-code:
+
+    first = "  Olivia "
+    last = "Smith"
+    first = first.@@strip@@()
+    username = first[:3] @@+@@ last[:3]
+    username = username.@@lower@@()
+    print(username)
+    print(@@len@@(username))
+    print(username.@@upper@@())
+
+Code ordering
+-------------
+
+**Example 1:** Make a username from a name.
+
+.. ordering::
+
+    name = "Jack Brown"
+    parts = name.split()
+    username = parts[0][0] + parts[1]
+    username = username.lower()
+    print(username)
+
+----
+
+**Example 2:** Count the vowels in a word.
+
+.. ordering::
+
+    word = "education"
+    count = 0
+    for letter in word:
+        if letter in "aeiou":
+            count += 1
+    print(count)
+
+----
+
+**Example 3:** Check if a word is a palindrome.
+
+.. ordering::
+
+    word = input("Enter a word: ")
+    word = word.lower()
+    if word == word[::-1]:
+        print("Palindrome!")
+    else:
+        print("Not a palindrome")
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``word = "planet"``. What is ``word[2]``?
+
+        [x] "a" | Correct! Counting from 0: p=0, l=1, a=2.
+        [ ] "l" | Incorrect. Indexes start at 0.
+        [ ] "n" | Incorrect.
+        [ ] "pl" | Incorrect. One index gives one character.
+
+
+    .. multichoice::
+
+        ``word = "planet"``. What is ``word[1:4]``?
+
+        [x] "lan" | Correct! It starts at index 1 and stops before index 4.
+        [ ] "lane" | Incorrect. The stop index is not included.
+        [ ] "plan" | Incorrect. Index 1 is "l".
+        [ ] "ane" | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``"ha" * 3`` give?
+
+        [x] "hahaha" | Correct! * repeats a string.
+        [ ] "ha3" | Incorrect.
+        [ ] "ha ha ha" | Incorrect. No spaces are added.
+        [ ] Error | Incorrect. Strings can be multiplied by integers.
+
+
+    .. multichoice::
+
+        What does ``"banana".count("a")`` give?
+
+        [x] 3 | Correct!
+        [ ] 2 | Incorrect. Count them again: b-a-n-a-n-a.
+        [ ] 6 | Incorrect. 6 is the length.
+        [ ] 1 | Incorrect.
+
+
+    .. multichoice::
+
+        Which line causes a ``TypeError``?
+
+        [x] ``print("Score: " + 10)`` | Correct! You cannot join a string and an integer with +.
+        [ ] ``print("Score: " + str(10))`` | Incorrect. str() makes this work.
+        [ ] ``print("Score:", 10)`` | Incorrect. Commas can mix types.
+        [ ] ``print(f"Score: {10}")`` | Incorrect. f-strings can include numbers.
+
+
+    .. multichoice::
+
+        What does ``"Hello World".split()`` give?
+
+        [x] ["Hello", "World"] | Correct! split() breaks the string at spaces.
+        [ ] "Hello", "World" | Incorrect. split() gives a list.
+        [ ] ["H", "e", "l", "l", "o"] | Incorrect.
+        [ ] "HelloWorld" | Incorrect.
+
+
+    .. multichoice::
+
+        ``name = "sam"`` then ``name.upper()``. What is ``name`` now?
+
+        [x] "sam" | Correct! Strings cannot change; upper() makes a new string that was not saved.
+        [ ] "SAM" | Incorrect. The result was not stored back in name.
+        [ ] "Sam" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``"python".find("z")`` give?
+
+        [x] -1 | Correct! find() gives -1 when the text is not found.
+        [ ] 0 | Incorrect.
+        [ ] False | Incorrect.
+        [ ] Error | Incorrect. find() does not raise an error.
+
+
+    .. multichoice::
+
+        What does ``"stressed"[::-1]`` give?
+
+        [x] "desserts" | Correct! [::-1] reverses a string.
+        [ ] "stressed" | Incorrect.
+        [ ] "s" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method removes spaces from the start and end of a string?
+
+        [x] ``strip()`` | Correct!
+        [ ] ``split()`` | Incorrect. split() breaks a string into a list.
+        [ ] ``replace()`` | Incorrect. replace() swaps text.
+        [ ] ``trim()`` | Incorrect. Python strings do not have trim().

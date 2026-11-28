@@ -1,3 +1,9 @@
+"""Dictionary comprehension examples.
+
+Pattern:  {key: value for item in iterable if condition}
+Each print is followed by a comment showing the expected output.
+"""
+
 names = ['Lockett', 'Coventry', 'Dunstall']
 goals = [1360, 1299, 1254]
 print(dict(zip(names, goals)))
@@ -37,25 +43,30 @@ print(high_scores)
 
 students = ['Alice', 'Bob', 'Charlie', 'David']
 grades = [85, 72, 90, 65]
-# Dictionary comprehension with a condition
+# Dictionary comprehension of zipped lists (no condition)
 student_grades = {student: grade for student, grade in zip(students, grades)}
 print(student_grades)
+# Output: {'Alice': 85, 'Bob': 72, 'Charlie': 90, 'David': 65}
 
 numbers = range(1, 10)
-# Dictionary comprehension with a condition
-squared_evens = {num: num ** 2 for num in numbers}
-print(squared_evens)
+# Dictionary comprehension without a condition: every number is squared
+squares = {num: num ** 2 for num in numbers}
+print(squares)
+# Output: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25, 6: 36, 7: 49, 8: 64, 9: 81}
 
 products = ['apple', 'banana', 'cherry', 'date']
 prices = [15, 25, 10, 30]
-# Dictionary comprehension with a condition
-expensive_products = {product: price for product, price in zip(products, prices)}
+# Dictionary comprehension with a condition: only prices over 20
+expensive_products = {product: price for product, price in zip(products, prices) if price > 20}
 print(expensive_products)
+# Output: {'banana': 25, 'date': 30}
 
 vehicles = ['car', 'bike', 'boat', 'plane']
 types = ['land', 'land', 'water', 'air']
-land_vehicles = {vehicle: vehicle_type for vehicle, vehicle_type in zip(vehicles, types)}
+# Dictionary comprehension with a condition: only land vehicles
+land_vehicles = {vehicle: vehicle_type for vehicle, vehicle_type in zip(vehicles, types) if vehicle_type == 'land'}
 print(land_vehicles)
+# Output: {'car': 'land', 'bike': 'land'}
 
 
 cities_in_F = {'Sydney': 86, 'Melbourne': 68, 'Brisbane': 95, 'Perth': 77}
@@ -114,8 +125,9 @@ print(average_ratings)
 # Output is {'laptop': 4.6, 'phone': 4.8, 'tablet': 4.2}
 
 city_temperatures = {"Sydney": [25, 27, 26], "Melbourne": [20, 22, 21], "Brisbane": [28, 30, 29]}
-average_temperatures = {city: (min(temps), max(temps)) for city, temps in city_temperatures.items()}
-print(average_temperatures)
+# (lowest, highest) temperature for each city
+temperature_ranges = {city: (min(temps), max(temps)) for city, temps in city_temperatures.items()}
+print(temperature_ranges)
 # {'Sydney': (25, 27), 'Melbourne': (20, 22), 'Brisbane': (28, 30)}
 
 employee_salaries = {'engineering': [170000, 150000, 124000], 'marketing': [120000, 114000, 102000], 'sales': [100000, 84000]}
@@ -124,8 +136,9 @@ print(average_salaries)
 # {'engineering': 148000, 'marketing': 112000, 'sales': 92000}
 
 workout_durations = {"running": [30, 35, 40], "cycling": [45, 50, 55], "swimming": [25, 30]}
-average_durations = {activity: max(durations) for activity, durations in workout_durations.items()}
-print(average_durations)
+# Longest workout for each activity
+longest_durations = {activity: max(durations) for activity, durations in workout_durations.items()}
+print(longest_durations)
 # {'running': 40, 'cycling': 55, 'swimming': 30}
 
 employee_reviews = {
@@ -139,6 +152,7 @@ def average_scores(reviews):
     return {employee: {skill: round(sum(scores)/len(scores),1) for skill, scores in skills.items()} for employee, skills in reviews.items()}
 
 print(average_scores(employee_reviews))
+# Output: {'John': {'communication': 4.7, 'technical': 4.2, 'leadership': 4.8}, 'Jane': {'communication': 4.8, 'technical': 4.7, 'creativity': 5.0}, 'Doe': {'technical': 4.2, 'leadership': 4.6, 'teamwork': 4.8}}
 
 #
 
@@ -186,8 +200,4 @@ elements = [
 element_electronegativities = {element['name']: element['electronegativity'] for element in elements}
 
 print(element_electronegativities)
-# Output: {'Hydrogen': 2.20, 'Oxygen': 3.44, 'Carbon': 2.55}
-
-
-
-#
+# Output: {'Hydrogen': 2.2, 'Oxygen': 3.44, 'Carbon': 2.55}

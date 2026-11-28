@@ -14,6 +14,78 @@ Iteration (Loops)
     for i in range(3):
         print("Hello, World!")
 
+Syntax Summary
+==============
+
+.. code-block:: python
+
+    # for loop: repeat once for each item
+    for item in collection:
+        # use item
+
+    # for loop with a counter
+    for i in range(5):          # i = 0, 1, 2, 3, 4
+        # repeat 5 times
+
+    # while loop: repeat while a condition is True
+    while condition:
+        # change something so the condition becomes False
+
+    # loop control
+    break       # leave the loop straight away
+    continue    # skip to the next repeat
+
+.. list-table::
+    :widths: 32 38 30
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Repeats**
+    *   - ``for x in range(n):``
+        - ``for i in range(3):``
+        - ``i`` = 0, 1, 2
+    *   - ``for x in range(a, b):``
+        - ``for i in range(1, 4):``
+        - ``i`` = 1, 2, 3 (``b`` not included)
+    *   - ``for x in range(a, b, step):``
+        - ``for i in range(10, 0, -2):``
+        - ``i`` = 10, 8, 6, 4, 2
+    *   - ``for x in list:``
+        - ``for name in names:``
+        - once for each item in the list
+    *   - ``for ch in string:``
+        - ``for letter in "hi":``
+        - ``letter`` = ``"h"``, ``"i"``
+    *   - ``for i, x in enumerate(list):``
+        - ``for i, name in enumerate(names):``
+        - gives the position **and** the item
+    *   - ``for k, v in dict.items():``
+        - ``for name, age in ages.items():``
+        - each key and value pair
+    *   - ``while condition:``
+        - ``while lives > 0:``
+        - until the condition is False
+    *   - ``while True:`` + ``break``
+        - ``if guess == secret: break``
+        - forever, until ``break`` runs
+    *   - ``continue``
+        - ``if n % 2 == 0: continue``
+        - skips the rest of this repeat
+    *   - Accumulator
+        - ``total += n``
+        - builds up a total inside a loop
+    *   - Counter
+        - ``count += 1``
+        - counts how many times something happens
+
+.. admonition:: for or while?
+    :class: tip
+
+    - Use **for** when you know how many times to repeat, or you are going through a collection.
+    - Use **while** when you repeat **until** something happens (correct guess, lives run out).
+    - A ``while`` loop must change its condition, or it becomes an **infinite loop**.
+
 ----
 
 For Loops and the range() Function
@@ -691,7 +763,7 @@ Multiple Choice Questions
 
         Given ``for a in range(3): for b in range(10): print("#")``, how many '#' characters are printed?
 
-        [x] 30 | Correct! 3 outer iterations * 10 inner iterations = 30 prints.
+        [x] 30 | Correct! 3 outer iterations ``*`` 10 inner iterations = 30 prints.
         [ ] 13 | Incorrect. Multiplicative iteration rules apply ($3 \times 10 = 30$).
         [ ] 3 | Incorrect. Inner loop executes 10 times per outer pass.
         [ ] 10 | Incorrect. Outer loop causes inner loop to repeat 3 times.
@@ -736,4 +808,402 @@ Multiple Choice Questions
         [ ] 8 | Incorrect. Increment runs 4 times total.
         [ ] 0 | Incorrect. count accumulates increments across iterations.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`iteration_examples.py <pythonfiles/iteration_examples.py>`
+
+Example 1: Times table
+----------------------
+
+.. code-block:: python
+
+    number = 7
+    for i in range(1, 11):
+        print(f"{i} x {number} = {i * number}")
+
+**Output:**
+
+.. code-block:: text
+
+    1 x 7 = 7
+    2 x 7 = 14
+    3 x 7 = 21
+    4 x 7 = 28
+    5 x 7 = 35
+    6 x 7 = 42
+    7 x 7 = 49
+    8 x 7 = 56
+    9 x 7 = 63
+    10 x 7 = 70
+
+
+Example 2: Running total and average
+------------------------------------
+
+.. code-block:: python
+
+    scores = [12, 18, 9, 15]
+    total = 0
+    for score in scores:
+        total += score
+    print("Total:", total)
+    print("Average:", total / len(scores))
+
+**Output:**
+
+.. code-block:: text
+
+    Total: 54
+    Average: 13.5
+
+
+Example 3: Counting with a condition
+------------------------------------
+
+.. code-block:: python
+
+    words = ["apple", "kiwi", "banana", "fig", "cherry"]
+    long_words = 0
+    for word in words:
+        if len(word) > 4:
+            long_words += 1
+    print("Words longer than 4 letters:", long_words)
+
+**Output:**
+
+.. code-block:: text
+
+    Words longer than 4 letters: 3
+
+
+Example 4: Finding the biggest value
+------------------------------------
+
+.. code-block:: python
+
+    heights = [152, 167, 149, 171, 160]
+    tallest = heights[0]
+    for h in heights:
+        if h > tallest:
+            tallest = h
+    print("Tallest:", tallest)
+
+**Output:**
+
+.. code-block:: text
+
+    Tallest: 171
+
+
+Example 5: enumerate for position and item
+------------------------------------------
+
+.. code-block:: python
+
+    podium = ["Ava", "Ben", "Cara"]
+    for place, name in enumerate(podium, start=1):
+        print(place, name)
+
+**Output:**
+
+.. code-block:: text
+
+    1 Ava
+    2 Ben
+    3 Cara
+
+
+Example 6: while loop that doubles
+----------------------------------
+
+.. code-block:: python
+
+    savings = 1
+    weeks = 0
+    while savings < 100:
+        savings *= 2
+        weeks += 1
+    print("Weeks:", weeks, "Savings:", savings)
+
+**Output:**
+
+.. code-block:: text
+
+    Weeks: 7 Savings: 128
+
+
+Example 7: break and continue
+-----------------------------
+
+.. code-block:: python
+
+    for n in range(1, 11):
+        if n % 3 == 0:
+            continue          # skip multiples of 3
+        if n > 8:
+            break             # stop completely
+        print(n, end=" ")
+    print()
+
+**Output:**
+
+.. code-block:: text
+
+    1 2 4 5 7 8 
+
+
+Example 8: Guessing game with while True
+----------------------------------------
+
+.. code-block:: python
+
+    secret = 7
+    guesses = [3, 9, 7, 5]      # pretend these were typed in
+    tries = 0
+
+    while True:
+        guess = guesses[tries]
+        tries += 1
+        if guess == secret:
+            print("Got it in", tries, "tries")
+            break
+        print(guess, "is wrong")
+
+**Output:**
+
+.. code-block:: text
+
+    3 is wrong
+    9 is wrong
+    Got it in 3 tries
+
+
+Example 9: Nested loops make a pattern
+--------------------------------------
+
+.. code-block:: python
+
+    for row in range(1, 5):
+        line = ""
+        for col in range(row):
+            line += "*"
+        print(line)
+
+**Output:**
+
+.. code-block:: text
+
+    *
+    **
+    ***
+    ****
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``range(1, 10)`` stops at 9. Use ``range(1, 11)`` to include 10.
+    - Forgetting to change the variable in a ``while`` loop makes it run forever.
+    - Setting ``total = 0`` **inside** the loop resets it every time.
+    - Printing the result inside the loop (indented) when you only want it once at the end.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Print 0 to 4
+    @@for@@ i in range(@@5@@):
+        print(i)
+
+    # Print each letter of the word
+    for letter @@in@@ word:
+        print(letter)
+
+    # Keep going while lives are left
+    @@while@@ lives > 0:
+        lives -= 1
+
+    # Leave a loop straight away
+    @@break@@
+
+.. fillin::
+
+    # Give the first and last number each range produces
+    range(4)            # first @@0@@  last @@3@@
+    range(2, 6)         # first @@2@@  last @@5@@
+    range(0, 10, 3)     # first @@0@@  last @@9@@
+    range(5, 0, -1)     # first @@5@@  last @@1@@
+
+.. fillin::
+
+    total = 0
+    for n in [2, 4, 6]:
+        total += n
+    print(total)        # @@12@@
+
+    count = 0
+    while count < 4:
+        count += 1
+    print(count)        # @@4@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the words into the gaps to complete the program that adds up the even numbers.
+    :show-code:
+
+    total = @@0@@
+    @@for@@ n @@in@@ range(1, 21):
+        if n % 2 @@==@@ 0:
+            total @@+=@@ n
+    @@print@@(total)
+
+.. cloze:: python
+    :instructions: Drag the words into the gaps to complete the countdown.
+    :show-code:
+
+    count = 10
+    @@while@@ count > 0:
+        if count == 3:
+            @@break@@
+        print(count)
+        count @@-=@@ 1
+    print("Stopped at", count)
+
+Code ordering
+-------------
+
+**Example 1:** Find the average of a list.
+
+.. ordering::
+
+    marks = [80, 65, 90]
+    total = 0
+    for mark in marks:
+        total += mark
+    average = total / len(marks)
+    print(average)
+
+----
+
+**Example 2:** Ask for a password until it is correct.
+
+.. ordering::
+
+    password = "python"
+    attempt = input("Password: ")
+    while attempt != password:
+        print("Wrong, try again")
+        attempt = input("Password: ")
+    print("Access granted")
+
+----
+
+**Example 3:** Print a 3 by 3 grid of numbers.
+
+.. ordering::
+
+    for row in range(1, 4):
+        for col in range(1, 4):
+            print(row * col, end=" ")
+        print()
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        How many times does ``for i in range(2, 7):`` repeat?
+
+        [x] 5 | Correct! 2, 3, 4, 5, 6.
+        [ ] 7 | Incorrect.
+        [ ] 6 | Incorrect. 7 is not included.
+        [ ] 4 | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``break`` do?
+
+        [x] Leaves the loop straight away | Correct!
+        [ ] Skips to the next repeat | Incorrect. That is continue.
+        [ ] Pauses the program | Incorrect.
+        [ ] Restarts the loop | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``continue`` do?
+
+        [x] Skips the rest of this repeat and goes to the next | Correct!
+        [ ] Leaves the loop | Incorrect. That is break.
+        [ ] Ends the program | Incorrect.
+        [ ] Repeats the same item | Incorrect.
+
+
+    .. multichoice::
+
+        Which loop is best when you do not know how many repeats are needed?
+
+        [x] while | Correct! It repeats until a condition changes.
+        [ ] for with range | Incorrect. range needs a known number.
+        [ ] if | Incorrect. if is not a loop.
+        [ ] elif | Incorrect.
+
+
+    .. multichoice::
+
+        Why does this loop never stop? ``x = 1`` ``while x < 5: print(x)``
+
+        [x] x never changes, so x < 5 is always True | Correct! Add x += 1.
+        [ ] while loops cannot use < | Incorrect.
+        [ ] print stops loops | Incorrect.
+        [ ] x should start at 0 | Incorrect. It would still never stop.
+
+
+    .. multichoice::
+
+        What is printed? ``total = 0`` ``for n in range(4): total += n`` ``print(total)``
+
+        [x] 6 | Correct! 0 + 1 + 2 + 3 = 6.
+        [ ] 10 | Incorrect. range(4) stops at 3.
+        [ ] 4 | Incorrect.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        ``for i, name in enumerate(["Ava", "Ben"]):`` What is ``i`` the first time?
+
+        [x] 0 | Correct! enumerate starts at 0 unless you give a start value.
+        [ ] 1 | Incorrect.
+        [ ] "Ava" | Incorrect. That is name.
+        [ ] None | Incorrect.
+
+
+    .. multichoice::
+
+        A nested loop has an outer loop of 3 and an inner loop of 4. How many times does the inner body run?
+
+        [x] 12 | Correct! 3 x 4.
+        [ ] 7 | Incorrect. Multiply, do not add.
+        [ ] 4 | Incorrect.
+        [ ] 3 | Incorrect.

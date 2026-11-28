@@ -1,8 +1,16 @@
+"""Count how many premierships each AFL club has won since 2000, using csv.DictReader.
+
+The data files are found in the same folder as this script, so it works
+wherever it is run from.
+"""
 import csv
+from pathlib import Path
+
+HERE = Path(__file__).parent   # the folder this script is in
 
 def process_data(csv_path):
     # Read data from CSV file
-    with open(csv_path, 'r') as file:
+    with open(csv_path, 'r', newline='') as file:
         reader = csv.DictReader(file)
         data = list(reader)
 
@@ -22,8 +30,5 @@ def process_data(csv_path):
     # Return the output string
     return output
 
-
-# csv_path = 'files/afl_premiers_2000s.csv'
-
-csv_path = 'docs/python_files/files/afl_premiers_2000s.csv'
+csv_path = HERE / "afl_premiers_2000s.csv"
 print(process_data(csv_path))

@@ -11,7 +11,90 @@ Text files
 | Corey Schafer video See: https://www.youtube.com/watch?v=Uh2ebFW8OYM&list=PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7&index=11
 | Socratica video See: https://www.youtube.com/watch?v=4mX0uPQFLDU&list=RDCMUCW6TXMZ5Pq6yL6_k5NZ2e0Q&index=7
 
-| Download the test csv file :download:`12days.txt <files/12days.txt>`
+| Download the test text file :download:`12days.txt <files/12days.txt>`
+
+Syntax Summary
+--------------
+
+.. code-block:: python
+
+    with open("files/notes.txt", "r", encoding="utf-8") as f:   # file closes automatically
+        text = f.read()
+
+.. list-table:: File modes
+    :widths: 14 46 40
+    :header-rows: 1
+
+    *   - **Mode**
+        - **Meaning**
+        - **If the file does not exist...**
+    *   - ``"r"``
+        - read (the default)
+        - ``FileNotFoundError``
+    *   - ``"w"``
+        - write: **wipes** the file first
+        - creates it
+    *   - ``"a"``
+        - append: adds to the end
+        - creates it
+    *   - ``"x"``
+        - create a new file only
+        - creates it (error if it already exists)
+    *   - ``"r+"``
+        - read and write
+        - ``FileNotFoundError``
+    *   - ``"rb"`` / ``"wb"``
+        - binary (images, sound)
+        -
+
+.. list-table:: Reading and writing
+    :widths: 32 36 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Gives / does**
+        - **Best for**
+    *   - ``f.read()``
+        - the whole file as **one string**
+        - small files
+    *   - ``f.read(10)``
+        - the next 10 characters
+        - reading in pieces
+    *   - ``f.readline()``
+        - the next line (with ``\n``)
+        - reading a header line
+    *   - ``f.readlines()``
+        - a **list** of lines (each with ``\n``)
+        - when you need indexes
+    *   - ``f.read().splitlines()``
+        - a list of lines **without** ``\n``
+        - clean lists of lines
+    *   - ``for line in f:``
+        - one line at a time
+        - big files
+    *   - ``line.strip()``
+        - removes ``\n`` and spaces
+        - cleaning each line
+    *   - ``f.write("text\n")``
+        - writes a string (add your own ``\n``)
+        - writing lines
+    *   - ``f.writelines(list)``
+        - writes every string in a list
+        - writing many lines
+    *   - ``print(x, file=f)``
+        - writes like print does (adds ``\n``)
+        - quick output
+    *   - ``os.path.exists(path)``
+        - ``True`` if the file is there
+        - checking before reading
+
+.. admonition:: Remember
+    :class: tip
+
+    - Use ``with open(...) as f:`` so the file is always closed, even if there is an error.
+    - Everything read from a text file is a **string**. Use ``int()`` or ``float()`` for numbers.
+    - ``write()`` only accepts strings: ``f.write(str(score))``.
+    - Paths like ``"files/12days.txt"`` are relative to the folder the program is **run** from.
 
 ----
 
@@ -201,7 +284,7 @@ Copying parts of a text file
 
 | In the code below, rf is the read file object.
 | wf is the file object for writing.
-| Multiple lines can be written to the same file within the **with open** context mamnager.
+| Multiple lines can be written to the same file within the **with open** context manager.
 
 | The code below copies each line of the file **12days.txt** to the file **12days_copy.txt**.
 
@@ -241,3 +324,385 @@ Copying parts of a text file
     5 golden rings
     ...
 
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`text_files_examples.py <files/text_files_examples.py>`
+
+Example 1: Three ways to read the same file
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    path = "files/12days.txt"
+
+    with open(path, "r", encoding="utf-8") as f:
+        whole = f.read()
+    print(len(whole), "characters")
+
+    with open(path, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+    print(lines[:2])
+
+    with open(path, "r", encoding="utf-8") as f:
+        clean = f.read().splitlines()
+    print(clean[:2])
+
+**Output:**
+
+.. code-block:: text
+
+    214 characters
+    ['1 partridge in a pear tree\n', '2 turtle-doves\n']
+    ['1 partridge in a pear tree', '2 turtle-doves']
+
+
+Example 2: Processing each line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| Each line of ``12days.txt`` starts with a number, then the gift.
+
+.. code-block:: python
+
+    total_gifts = 0
+    with open("files/12days.txt", "r", encoding="utf-8") as f:
+        for line in f:
+            number, gift = line.strip().split(" ", 1)
+            total_gifts += int(number)
+            if int(number) % 4 == 0:
+                print(f"Day {number}: {gift}")
+    print("Gifts on day 12 alone:", total_gifts)
+
+**Output:**
+
+.. code-block:: text
+
+    Day 4: calling birds
+    Day 8: maids a-milking
+    Day 12: drummers drumming
+    Gifts on day 12 alone: 78
+
+
+Example 3: Searching a file
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    word = "a-"
+    with open("files/12days.txt", "r", encoding="utf-8") as f:
+        matches = [line.strip() for line in f if word in line]
+    print(f"Lines containing {word!r}:")
+    for m in matches:
+        print(" ", m)
+
+**Output:**
+
+.. code-block:: text
+
+    Lines containing 'a-':
+      6 geese a-laying
+      7 swans a-swimming
+      8 maids a-milking
+      10 lords a-leaping
+
+
+Example 4: Writing a list of lines
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    scores = [("Ava", 88), ("Ben", 72), ("Cara", 95)]
+
+    with open("files/scores.txt", "w", encoding="utf-8") as f:
+        for name, score in scores:
+            f.write(f"{name},{score}\n")
+
+    with open("files/scores.txt", "r", encoding="utf-8") as f:
+        print(f.read())
+
+**Output:**
+
+.. code-block:: text
+
+    Ava,88
+    Ben,72
+    Cara,95
+
+
+Example 5: Reading numbers back in
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    with open("files/numbers.txt", "w", encoding="utf-8") as f:
+        f.write("12\n7\n30\n5\n")
+
+    with open("files/numbers.txt", "r", encoding="utf-8") as f:
+        numbers = [int(line) for line in f]
+
+    print(numbers)
+    print("Total:", sum(numbers), "Average:", sum(numbers) / len(numbers))
+
+**Output:**
+
+.. code-block:: text
+
+    [12, 7, 30, 5]
+    Total: 54 Average: 13.5
+
+
+Example 6: Appending to a log
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    with open("files/log.txt", "w", encoding="utf-8") as f:
+        f.write("Program started\n")
+
+    for event in ["Level 1 complete", "Level 2 complete"]:
+        with open("files/log.txt", "a", encoding="utf-8") as f:
+            f.write(event + "\n")
+
+    with open("files/log.txt", "r", encoding="utf-8") as f:
+        print(f.read(), end="")
+
+**Output:**
+
+.. code-block:: text
+
+    Program started
+    Level 1 complete
+    Level 2 complete
+
+
+Example 7: Handling a missing file
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import os
+
+    path = "files/high_score.txt"
+    if os.path.exists(path):
+        with open(path) as f:
+            high = int(f.read())
+    else:
+        high = 0
+    print("High score:", high)
+
+    try:
+        with open("files/missing.txt") as f:
+            print(f.read())
+    except FileNotFoundError:
+        print("missing.txt was not found")
+
+**Output:**
+
+.. code-block:: text
+
+    High score: 0
+    missing.txt was not found
+
+
+Example 8: Saving and loading a high score
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def save_high_score(score):
+        with open("files/high_score.txt", "w") as f:
+            f.write(str(score))
+
+    def load_high_score():
+        try:
+            with open("files/high_score.txt") as f:
+                return int(f.read())
+        except (FileNotFoundError, ValueError):
+            return 0
+
+    print(load_high_score())
+    save_high_score(420)
+    print(load_high_score())
+
+**Output:**
+
+.. code-block:: text
+
+    0
+    420
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Opening with ``"w"`` when you meant ``"a"`` wipes everything already in the file.
+    - Forgetting ``\n`` when writing, so all the lines join together.
+    - ``f.write(42)`` is a ``TypeError``; write ``str(42)``.
+    - Reading the file twice inside one ``with`` block: the second ``read()`` gives ``""`` because you are already at the end.
+    - Lines from ``readlines()`` end in ``\n``, so ``"cat\n" == "cat"`` is ``False``. Use ``strip()``.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    # Open the file for reading so it closes automatically
+    @@with@@ open("files/12days.txt", @@"r"@@) @@as@@ f:
+        contents = f.@@read@@()
+
+    # Open a file to add to the end of it
+    with open("files/log.txt", @@"a"@@) as f:
+        f.@@write@@("Saved\n")
+
+.. fillin::
+
+    # Which mode? r, w or a
+    # Read an existing story                      @@r@@
+    # Start a brand new results file              @@w@@
+    # Add today's entry to the end of a diary     @@a@@
+
+.. fillin::
+
+    # Assume the file holds the 3 lines: cat / dog / emu
+    with open("pets.txt") as f:
+        lines = f.read().splitlines()
+    print(len(lines))       # @@3@@
+    print(lines[1])         # @@dog@@
+    print(lines[-1][0])     # @@e@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to copy only the even days to a new file.
+    :show-code:
+
+    @@with@@ open("files/12days.txt", "r") as rf:
+        with open("files/even_days.txt", @@"w"@@) as wf:
+            @@for@@ line in rf:
+                number = int(line.@@split@@()[0])
+                if number % 2 == 0:
+                    wf.@@write@@(line)
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Count the lines in a file.
+
+.. ordering::
+
+    count = 0
+    with open("files/12days.txt", "r") as f:
+        for line in f:
+            count += 1
+    print(count, "lines")
+
+----
+
+**Example 2:** Write three names to a file, then read them back.
+
+.. ordering::
+
+    names = ["Ava", "Ben", "Cara"]
+    with open("files/names.txt", "w") as f:
+        for name in names:
+            f.write(name + "\n")
+    with open("files/names.txt", "r") as f:
+        print(f.read())
+
+Extra multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which mode wipes a file and starts it again?
+
+        [x] "w" | Correct!
+        [ ] "a" | Incorrect. "a" adds to the end.
+        [ ] "r" | Incorrect. "r" only reads.
+        [ ] "x" | Incorrect. "x" refuses if the file already exists.
+
+
+    .. multichoice::
+
+        What is the main reason to use ``with open(...) as f:``?
+
+        [x] The file is closed automatically | Correct!
+        [ ] It reads faster | Incorrect.
+        [ ] It allows writing numbers | Incorrect.
+        [ ] It creates a backup | Incorrect.
+
+
+    .. multichoice::
+
+        What type does ``f.read()`` return?
+
+        [x] str | Correct! Text files always give strings.
+        [ ] list | Incorrect. readlines() gives a list.
+        [ ] int | Incorrect.
+        [ ] bytes | Incorrect. Only in binary mode.
+
+
+    .. multichoice::
+
+        What does ``f.readlines()`` return?
+
+        [x] A list of lines, each ending in a newline | Correct!
+        [ ] One long string | Incorrect. That is read().
+        [ ] The first line only | Incorrect. That is readline().
+        [ ] The number of lines | Incorrect.
+
+
+    .. multichoice::
+
+        What happens when you open a missing file with mode "r"?
+
+        [x] FileNotFoundError | Correct!
+        [ ] An empty file is created | Incorrect. That happens with "w" or "a".
+        [ ] It returns an empty string | Incorrect.
+        [ ] Nothing happens | Incorrect.
+
+
+    .. multichoice::
+
+        Why does ``f.write(100)`` fail?
+
+        [x] write() only accepts strings | Correct! Use f.write(str(100)).
+        [ ] 100 is too big | Incorrect.
+        [ ] The file is read-only | Incorrect.
+        [ ] write() needs two arguments | Incorrect.
+
+
+    .. multichoice::
+
+        Which removes the newline from the end of ``line``?
+
+        [x] ``line.strip()`` | Correct!
+        [ ] ``line.split()`` | Incorrect. That makes a list of words.
+        [ ] ``line.read()`` | Incorrect. Strings do not have read().
+        [ ] ``line.close()`` | Incorrect.
+
+
+    .. multichoice::
+
+        Which loop is best for a very large file?
+
+        [x] ``for line in f:`` | Correct! It reads one line at a time.
+        [ ] ``for line in f.read():`` | Incorrect. That loops over single characters.
+        [ ] ``while f:`` | Incorrect.
+        [ ] ``for line in f.readlines():`` | Incorrect. It works but loads the whole file first.

@@ -1,105 +1,136 @@
-Pyroom Playground — Online Python IDE.thislist = [1,2,3,4,5,6,7,8,9]
+"""Lists: examples of the most useful list operations.
 
-# slices
-print(thislist[0])
-print(thislist[1])
-print(thislist[-1])
-print(thislist[-2])
-print(thislist[:2])
-print(thislist[2:])
-print(thislist[1:3])
-print(thislist[::2])
+Run this file and compare each printed line with the comment above it.
+"""
 
-# length
-print(len(thislist))
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
-# in list
-print(1 in thislist)
-print(0 in thislist)
+# ---------------------------------------------------------------
+# Indexing and slicing
+# ---------------------------------------------------------------
+print("--- Indexing and slicing ---")
+print(numbers[0])       # 1   first item
+print(numbers[1])       # 2   second item
+print(numbers[-1])      # 9   last item
+print(numbers[-2])      # 8   second last item
+print(numbers[:2])      # [1, 2]         first two items
+print(numbers[2:])      # [3, 4, ... 9]  from index 2 to the end
+print(numbers[1:3])     # [2, 3]         index 1 up to (not including) 3
+print(numbers[::2])     # [1, 3, 5, 7, 9] every second item
 
-# change value
-thislist[0] = 99
-print(thislist)
+# ---------------------------------------------------------------
+# Length and membership
+# ---------------------------------------------------------------
+print("--- Length and membership ---")
+print(len(numbers))     # 9
+print(1 in numbers)     # True
+print(0 in numbers)     # False
 
-# insert
-thislist.insert(0, 55)
-print(thislist)
+# ---------------------------------------------------------------
+# Changing and adding items
+# ---------------------------------------------------------------
+print("--- Changing and adding ---")
+numbers[0] = 99                 # change the first item
+print(numbers)
+numbers.insert(0, 55)           # add 55 at the start
+print(numbers)
+numbers.append(33)              # add 33 at the end
+print(numbers)
+numbers.extend([12, 13, 14])    # add several items at the end
+print(numbers)
 
-# append
-thislist.append(33)
-print(thislist)
+# ---------------------------------------------------------------
+# Removing items
+# ---------------------------------------------------------------
+print("--- Removing ---")
+numbers.remove(33)              # remove by value
+print(numbers)
 
-#extend
-newlist = [12,13,14]
-thislist.extend(newlist)
-print(thislist)
+digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+popped = digits.pop(1)          # remove by position and keep the value
+print(popped)                   # 1
+print(digits)
+last = digits.pop()             # no position: removes the last item
+print(last)                     # 9
+del digits[0]                   # delete by position
+print(digits)
 
-#remove
-thislist.remove(33)
-print(thislist)
+# ---------------------------------------------------------------
+# Sorting and reversing
+# ---------------------------------------------------------------
+print("--- Sorting and reversing ---")
+marks = [67, 92, 45, 81]
+print(sorted(marks))                # new sorted list: [45, 67, 81, 92]
+print(marks)                        # original unchanged
+marks.sort()                        # sorts the list itself
+print(marks)
+marks.sort(reverse=True)            # largest first
+print(marks)
+marks.reverse()                     # flip the current order
+print(marks)
 
-mainlist = [0,1,2,3,4,5,6,7,8,9]
-#pop
-popped = mainlist.pop(1)
-print(popped)
-print(mainlist)
+# ---------------------------------------------------------------
+# Copying and clearing
+# ---------------------------------------------------------------
+print("--- Copying and clearing ---")
+original = [1, 2, 3]
+same = original                     # another name for the SAME list
+copy = original.copy()              # a separate list
+original.append(4)
+print(same)                         # [1, 2, 3, 4]
+print(copy)                         # [1, 2, 3]
+original.clear()
+print(original)                     # []
 
-mainlist.pop(1)
-print(mainlist)
+# ---------------------------------------------------------------
+# Joining and repeating
+# ---------------------------------------------------------------
+print("--- Joining and repeating ---")
+list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+print(list1 + list2)                # [1, 2, 3, 4, 5, 6]
+print(list1 * 3)                    # [1, 2, 3, 1, 2, 3, 1, 2, 3]
+print(list(range(1, 10)))           # [1, 2, ... 9]
 
-#sort
-mainlist.sort()
-print(mainlist)
+# ---------------------------------------------------------------
+# Useful built-in functions
+# ---------------------------------------------------------------
+print("--- sum, min, max, count, index ---")
+rainfall = [12, 0, 5, 22, 3, 0, 8]
+print(sum(rainfall))                # 50
+print(min(rainfall))                # 0
+print(max(rainfall))                # 22
+print(rainfall.count(0))            # 2
+print(rainfall.index(22))           # 3
 
-#reverse
-mainlist.reverse()
-print(mainlist)
+# ---------------------------------------------------------------
+# Building a new list with a loop (filtering)
+# ---------------------------------------------------------------
+print("--- Building lists with loops ---")
+evens = []
+odds = []
+for num in range(1, 10):
+    if num % 2 == 0:
+        evens.append(num)
+    else:
+        odds.append(num)
+print(evens)                        # [2, 4, 6, 8]
+print(odds)                         # [1, 3, 5, 7, 9]
 
-#copy
-copylist = mainlist.copy()
-print(copylist)
+# The same thing with list comprehensions (a shorter way, Year 9+)
+evens = [num for num in range(1, 10) if num % 2 == 0]
+odds = [num for num in range(1, 10) if num % 2 != 0]
+squares = [num ** 2 for num in range(1, 6)]
+print(evens)
+print(odds)
+print(squares)                      # [1, 4, 9, 16, 25]
 
-#clear
-mainlist.clear()
-print(mainlist)
-
-#join
-list1 = [1,2,3]
-list2 = [4,5,6]
-list3 = list1 + list2
-print(list3)
-
-#multiply
-list4 = list1 * 3
-print(list4)
-
-#range
-list5 = list(range(1,10))
-print(list5)
-
-#list comprehension
-list6 = [num for num in range(1,10)]
-print(list6)
-
-#list comprehension with condition
-list7 = [num for num in range(1,10) if num % 2 == 0]
-print(list7)
-
-#list comprehension with condition
-list8 = [num for num in range(1,10) if num % 2 != 0]
-print(list8)
-
-#list comprehension with condition
-list9 = [num for num in range(1,10) if num % 2 == 0]
-print(list9)
-
-#list comprehension with condition
-list10 = [num for num in range(1,10) if num % 2 != 0]
-print(list10)
-
-#list comprehension with condition
-list11 = [num for num in range(1,10) if num % 2 == 0]
-print(list11)
-
-
-
+# ---------------------------------------------------------------
+# A list of lists
+# ---------------------------------------------------------------
+print("--- List of lists ---")
+seats = [["Ava", "Ben"], ["Cara", "Dev"]]
+print(seats[1])                     # ['Cara', 'Dev']
+print(seats[1][0])                  # Cara
+for row in seats:
+    print(" | ".join(row))

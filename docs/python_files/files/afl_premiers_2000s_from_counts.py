@@ -1,4 +1,12 @@
+"""Build afl_premiers_2000s.csv (one row per season since 2000) from the club totals in afl_premiers_counts.csv.
+
+The data files are found in the same folder as this script, so it works
+wherever it is run from.
+"""
 import csv
+from pathlib import Path
+
+HERE = Path(__file__).parent   # the folder this script is in
 
 # Function to extract premiership and runner-up data from 2000 onwards
 def extract_grand_final_data(data):
@@ -36,10 +44,10 @@ def extract_grand_final_data(data):
                         extracted_data[index]["Runner-up"] = entry["Club"]
     return extracted_data
 
-csv_path = 'docs/python_files/files/afl_premiers_counts.csv'
-csv_path2 = 'docs/python_files/files/afl_premiers_2000s.csv'
+csv_path = HERE / "afl_premiers_counts.csv"
+csv_path2 = HERE / "afl_premiers_2000s.csv"
 
-with open(csv_path, 'r') as csv_file:
+with open(csv_path, 'r', newline='') as csv_file:
     csv_reader = csv.DictReader(csv_file)
     extracted_data = extract_grand_final_data(csv_reader)
     

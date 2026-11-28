@@ -11,6 +11,78 @@ Match - Case
 | See: https://peps.python.org/pep-0636/
 | See: https://datagy.io/python-switch-case/
 
+Syntax Summary
+--------------
+
+.. code-block:: python
+
+    match subject:
+        case "exact value":                 # literal pattern
+            ...
+        case "a" | "b" | "c":               # alternatives (or)
+            ...
+        case int(n) if n > 10:              # type check plus a guard
+            ...
+        case ["go", direction]:             # list pattern; binds direction
+            ...
+        case (x, y):                        # tuple pattern; binds x and y
+            ...
+        case {"name": name, "age": age}:    # dictionary pattern
+            ...
+        case other:                         # catch-all that keeps the value
+            ...
+        case _:                             # wildcard: matches anything
+            ...
+
+.. list-table::
+    :widths: 36 34 30
+    :header-rows: 1
+
+    *   - **Pattern**
+        - **Example**
+        - **Matches**
+    *   - Literal
+        - ``case 404:``
+        - exactly ``404``
+    *   - Alternatives ``|``
+        - ``case "y" | "yes":``
+        - either value
+    *   - Wildcard ``_``
+        - ``case _:``
+        - anything (put it last)
+    *   - Capture variable
+        - ``case other:``
+        - anything, stored in ``other``
+    *   - Guard ``if``
+        - ``case n if n < 0:``
+        - only when the condition is True
+    *   - Sequence
+        - ``case [first, second]:``
+        - a list or tuple of exactly 2 items
+    *   - Star in a sequence
+        - ``case ["add", *items]:``
+        - ``"add"`` followed by any number of items
+    *   - Capture with ``as``
+        - ``case ("n" | "north") as d:``
+        - either value, stored in ``d``
+    *   - Tuple coordinates
+        - ``case (0, y):``
+        - any point with x = 0
+    *   - Dictionary
+        - ``case {"type": "circle", "r": r}:``
+        - dicts with those keys (extra keys allowed)
+    *   - Type
+        - ``case str():`` / ``case int(n):``
+        - any string / any int (stored in ``n``)
+
+.. admonition:: How match-case works
+    :class: tip
+
+    - Python checks the ``case`` patterns **from top to bottom** and runs only the **first** one that matches.
+    - There is no "fall through" to the next case and no ``break`` is needed.
+    - If nothing matches and there is no ``case _:``, nothing happens.
+    - Match-case needs **Python 3.10 or newer**.
+
 ----
 
 | Match-case can be used to match all the simple data types: string, numbers, booleans, lists, tuples, sets, dictionaries.
@@ -62,10 +134,10 @@ Match-case
 
         .. code-block:: python
 
-            action = "rest"    
-            if action = "rest":
+            action = "rest"
+            if action == "rest":
                 print("resting")
-            elif action = "go":
+            elif action == "go":
                 print("continuing")
 
 
@@ -100,8 +172,8 @@ Case Alternatives
 
             def do_action(action):
                 match action:
-                case "N" | "north" | "go north":
-                    print("going north")
+                    case "N" | "north" | "go north":
+                        print("going north")
 
 ----
 
@@ -135,8 +207,8 @@ Wildcard
 
             def do_action(action):
                 match action:
-                case "get" | "pick up":
-                    print("pick up item")
+                    case "get" | "pick up":
+                        print("pick up item")
 
 ----
 
@@ -168,12 +240,12 @@ Variable instead of Wildcard
 
             def do_action(action):
                 match action:
-                case "north" | "go north":
-                    print("pick up item")
-                case "get" | "pick up":
-                    print("pick up item")
+                    case "north" | "go north":
+                        print("going north")
+                    case "get" | "pick up":
+                        print("pick up item")
 
-             do_action("NW")
+            do_action("NW")
 
 ----
 
@@ -566,3 +638,482 @@ Checking Types in Python Match-Case Statements
 
     1. Run the 2 codes above and check the output.
     2. Create a nested_lists function with cases for a list, a list of 2 lists, a list of 3 lists and a list of 4 lists.
+
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`match_case_examples.py <files/match_case_examples.py>`
+
+Example 1: Day type
+~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def day_type(day):
+        match day.lower():
+            case "saturday" | "sunday":
+                return "weekend"
+            case "monday" | "tuesday" | "wednesday" | "thursday" | "friday":
+                return "school day"
+            case _:
+                return "not a day"
+
+    for d in ["Saturday", "wednesday", "Funday"]:
+        print(d, "->", day_type(d))
+
+**Output:**
+
+.. code-block:: text
+
+    Saturday -> weekend
+    wednesday -> school day
+    Funday -> not a day
+
+
+Example 2: HTTP status codes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def status_message(code):
+        match code:
+            case 200:
+                return "OK"
+            case 301 | 302:
+                return "Moved"
+            case 404:
+                return "Not found"
+            case n if 500 <= n < 600:
+                return "Server error"
+            case _:
+                return "Unknown"
+
+    for c in [200, 302, 404, 503, 999]:
+        print(c, status_message(c))
+
+**Output:**
+
+.. code-block:: text
+
+    200 OK
+    302 Moved
+    404 Not found
+    503 Server error
+    999 Unknown
+
+
+Example 3: Grading with guards
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def grade(mark):
+        match mark:
+            case m if m >= 85:
+                return "A"
+            case m if m >= 70:
+                return "B"
+            case m if m >= 50:
+                return "C"
+            case _:
+                return "D"
+
+    print([grade(m) for m in [92, 74, 51, 30]])
+
+**Output:**
+
+.. code-block:: text
+
+    ['A', 'B', 'C', 'D']
+
+
+Example 4: A text adventure command parser
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def command(text):
+        match text.split():
+            case ["look"]:
+                return "You look around."
+            case ["go", ("north" | "south" | "east" | "west") as direction]:
+                return f"You walk {direction}."
+            case ["get", item]:
+                return f"You pick up the {item}."
+            case ["drop", *items] if items:
+                return f"You drop: {', '.join(items)}."
+            case []:
+                return "Please type a command."
+            case _:
+                return "I don't understand."
+
+    for t in ["look", "go west", "get torch", "drop key map", "", "fly"]:
+        print(f"{t!r:15} {command(t)}")
+
+**Output:**
+
+.. code-block:: text
+
+    'look'          You look around.
+    'go west'       You walk west.
+    'get torch'     You pick up the torch.
+    'drop key map'  You drop: key, map.
+    ''              Please type a command.
+    'fly'           I don't understand.
+
+
+Example 5: Where is the point?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def where(point):
+        match point:
+            case (0, 0):
+                return "origin"
+            case (0, y):
+                return f"on the y-axis at y={y}"
+            case (x, 0):
+                return f"on the x-axis at x={x}"
+            case (x, y) if x == y:
+                return "on the line y = x"
+            case (x, y):
+                return f"at ({x}, {y})"
+
+    for p in [(0, 0), (0, 5), (3, 0), (4, 4), (2, 7)]:
+        print(p, where(p))
+
+**Output:**
+
+.. code-block:: text
+
+    (0, 0) origin
+    (0, 5) on the y-axis at y=5
+    (3, 0) on the x-axis at x=3
+    (4, 4) on the line y = x
+    (2, 7) at (2, 7)
+
+
+Example 6: Matching dictionaries
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def area(shape):
+        match shape:
+            case {"type": "square", "side": s}:
+                return s * s
+            case {"type": "rectangle", "w": w, "h": h}:
+                return w * h
+            case {"type": "circle", "r": r}:
+                return round(3.14159 * r * r, 1)
+            case _:
+                return None
+
+    shapes = [
+        {"type": "square", "side": 4},
+        {"type": "rectangle", "w": 3, "h": 5, "colour": "red"},
+        {"type": "circle", "r": 2},
+        {"type": "triangle"},
+    ]
+    for s in shapes:
+        print(s["type"], area(s))
+
+**Output:**
+
+.. code-block:: text
+
+    square 16
+    rectangle 15
+    circle 12.6
+    triangle None
+
+
+Example 7: Checking types
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def describe(value):
+        match value:
+            case bool():
+                return "a Boolean"
+            case int(n) if n < 0:
+                return "a negative whole number"
+            case int():
+                return "a whole number"
+            case float():
+                return "a decimal"
+            case str() if value == "":
+                return "an empty string"
+            case str():
+                return "some text"
+            case list() | tuple():
+                return f"a collection of {len(value)} items"
+            case _:
+                return "something else"
+
+    for v in [True, -4, 12, 2.5, "", "hi", [1, 2], {"a": 1}]:
+        print(repr(v), "is", describe(v))
+
+**Output:**
+
+.. code-block:: text
+
+    True is a Boolean
+    -4 is a negative whole number
+    12 is a whole number
+    2.5 is a decimal
+    '' is an empty string
+    'hi' is some text
+    [1, 2] is a collection of 2 items
+    {'a': 1} is something else
+
+
+| Notice ``case bool():`` comes before ``case int():``, because ``True`` and ``False`` also count as integers in Python.
+
+Example 8: if-elif vs match-case
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    choice = "s"
+
+    # if-elif version
+    if choice == "r" or choice == "rock":
+        print("if-elif: rock")
+    elif choice == "p" or choice == "paper":
+        print("if-elif: paper")
+    elif choice == "s" or choice == "scissors":
+        print("if-elif: scissors")
+    else:
+        print("if-elif: invalid")
+
+    # match-case version
+    match choice:
+        case "r" | "rock":
+            print("match: rock")
+        case "p" | "paper":
+            print("match: paper")
+        case "s" | "scissors":
+            print("match: scissors")
+        case _:
+            print("match: invalid")
+
+**Output:**
+
+.. code-block:: text
+
+    if-elif: scissors
+    match: scissors
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Putting ``case _:`` first. It matches everything, so the later cases never run.
+    - Using ``or`` instead of ``|`` between alternatives: write ``case "y" | "yes":``.
+    - Using a plain variable name to mean "equal to this variable": ``case limit:`` **captures** anything into ``limit``. Use a guard instead: ``case n if n == limit:``.
+    - Forgetting that ``["go", d]`` only matches lists with **exactly** two items.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    @@match@@ answer:
+        @@case@@ "y" @@|@@ "yes":
+            print("Great!")
+        case "n" | "no":
+            print("Maybe next time")
+        case @@_@@:
+            print("Please answer yes or no")
+
+.. fillin::
+
+    def check(n):
+        match n:
+            case 0:
+                return "zero"
+            case x if x < 0:
+                return "negative"
+            case _:
+                return "positive"
+
+    print(check(0))      # @@zero@@
+    print(check(-7))     # @@negative@@
+    print(check(12))     # @@positive@@
+
+.. fillin::
+
+    def parse(text):
+        match text.split():
+            case ["buy", item]:
+                return item
+            case ["buy", *items]:
+                return len(items)
+            case _:
+                return "?"
+
+    print(parse("buy apples"))           # @@apples@@
+    print(parse("buy milk eggs bread"))  # @@3@@
+    print(parse("sell car"))             # @@?@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the traffic light program.
+    :show-code:
+
+    def next_light(colour):
+        @@match@@ colour.lower():
+            @@case@@ "green":
+                return "amber"
+            case "amber" | @@"yellow"@@:
+                return "red"
+            case "red":
+                return "green"
+            case @@_@@:
+                return "unknown"
+
+    print(next_light("Amber"), next_light("blue"))
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Match a command with an argument.
+
+.. ordering::
+
+    command = "move 5"
+    match command.split():
+        case ["move", steps]:
+            print("Moving", steps, "steps")
+        case ["stop"]:
+            print("Stopping")
+        case _:
+            print("Unknown command")
+
+----
+
+**Example 2:** Use a guard to sort numbers.
+
+.. ordering::
+
+    number = -3
+    match number:
+        case 0:
+            print("zero")
+        case n if n > 0:
+            print("positive")
+        case _:
+            print("negative")
+
+Extra multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which version of Python first included match-case?
+
+        [x] 3.10 | Correct!
+        [ ] 3.6 | Incorrect.
+        [ ] 2.7 | Incorrect.
+        [ ] 3.12 | Incorrect. It was added earlier, in 3.10.
+
+
+    .. multichoice::
+
+        How many case blocks run when several patterns could match?
+
+        [x] Only the first one that matches | Correct!
+        [ ] All the ones that match | Incorrect. There is no fall through.
+        [ ] The last one that matches | Incorrect.
+        [ ] None of them | Incorrect.
+
+
+    .. multichoice::
+        :delimiter: ##
+
+        Which symbol separates alternatives in a case?
+
+        [x] ``|`` ## Correct! For example: ``case "y" | "yes":``
+        [ ] ``or`` ## Incorrect. Patterns use the pipe symbol.
+        [ ] ``,`` ## Incorrect. A comma makes a sequence pattern.
+        [ ] ``&`` ## Incorrect.
+
+
+    .. multichoice::
+
+        What does ``case _:`` do?
+
+        [x] Matches anything that was not matched before | Correct!
+        [ ] Matches only an empty string | Incorrect.
+        [ ] Matches only None | Incorrect.
+        [ ] Causes an error | Incorrect.
+
+
+    .. multichoice::
+
+        ``"get key".split()`` is matched against ``case ["get", item]:``. What is ``item``?
+
+        [x] "key" | Correct! The second word is captured in item.
+        [ ] "get" | Incorrect.
+        [ ] ["key"] | Incorrect. item captures one value, not a list.
+        [ ] "get key" | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``case ["add", *things]:`` match?
+
+        [x] A list starting with "add" followed by any number of items | Correct!
+        [ ] Only ["add"] | Incorrect. It matches that too, but also longer lists.
+        [ ] Lists with exactly two items | Incorrect.
+        [ ] Any list containing "add" anywhere | Incorrect. "add" must be first.
+
+
+    .. multichoice::
+
+        What is the extra condition in ``case n if n > 100:`` called?
+
+        [x] A guard | Correct!
+        [ ] A wildcard | Incorrect.
+        [ ] An alternative | Incorrect.
+        [ ] A capture | Incorrect.
+
+
+    .. multichoice::
+
+        ``point = (0, 6)``. Which case matches first?
+
+        [x] ``case (0, y):`` | Correct! x is 0, and y captures 6.
+        [ ] ``case (x, 0):`` | Incorrect. The y value is 6, not 0.
+        [ ] ``case (0, 0):`` | Incorrect. It is checked first but does not match.
+        [ ] None of them | Incorrect.
+
+
+    .. multichoice::
+
+        Why should ``case bool():`` come before ``case int():``?
+
+        [x] True and False also count as int, so int() would catch them first | Correct!
+        [ ] bool() is faster | Incorrect.
+        [ ] int() cannot match numbers | Incorrect.
+        [ ] It must be alphabetical | Incorrect.

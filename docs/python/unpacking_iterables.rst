@@ -16,6 +16,57 @@ Python Unpacking Iterables
     # Unpacking into variables
     x, y = point  # x gets 10, y gets 20
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 36 30 34
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``a, b = sequence``
+        - ``x, y = [3, 4]``
+        - ``x`` = 3, ``y`` = 4
+    *   - ``a, b, c = "abc"``
+        - ``p, q, r = "cat"``
+        - ``"c"``, ``"a"``, ``"t"``
+    *   - ``first, *rest = seq``
+        - ``a, *b = [1, 2, 3, 4]``
+        - ``a`` = 1, ``b`` = ``[2, 3, 4]``
+    *   - ``*start, last = seq``
+        - ``*a, b = [1, 2, 3, 4]``
+        - ``a`` = ``[1, 2, 3]``, ``b`` = 4
+    *   - ``first, *middle, last = seq``
+        - ``a, *m, z = "hello"``
+        - ``"h"``, ``['e', 'l', 'l']``, ``"o"``
+    *   - ``(a, b), c = ...``
+        - ``(x, y), z = (1, 2), 3``
+        - nested unpacking
+    *   - ``for a, b in pairs:``
+        - ``for name, age in people:``
+        - unpack each item in a loop
+    *   - ``for i, x in enumerate(seq):``
+        - ``for i, c in enumerate("hi"):``
+        - position and item
+    *   - ``for a, b in zip(l1, l2):``
+        - ``for n, s in zip(names, scores):``
+        - pair up two lists
+    *   - ``func(*seq)``
+        - ``print(*[1, 2, 3])``
+        - spread a sequence into arguments: ``1 2 3``
+    *   - ``[*a, *b]``
+        - ``[*[1, 2], *[3]]``
+        - ``[1, 2, 3]`` (join collections)
+
+.. admonition:: Rules
+    :class: tip
+
+    - Without ``*``, the number of names must match the number of items exactly.
+    - Only **one** starred name is allowed on the left side.
+    - A starred name always becomes a **list**, even if it is empty.
+
 ----
 
 Basic Tuple and List Unpacking
@@ -106,7 +157,7 @@ Multiple Choice Questions
 
         [x] Python raises a ValueError because there are too many values to unpack | Correct! The list has 3 items, but only 2 variables are provided.
         [ ] Python assigns 10 to a and 20 to b, ignoring 30 | Incorrect. Python requires exact matching unless star unpacking is used.
-        [ ] Python assigns 10 to a and [20, 30] to b | Incorrect. Standard unpacking does not collect remaining elements without *.
+        [ ] Python assigns 10 to a and [20, 30] to b | Incorrect. Standard unpacking does not collect remaining elements without ``*``.
         [ ] Python creates a new variable c automatically | Incorrect. Variable names must be explicitly declared.
 
 
@@ -482,10 +533,10 @@ Multiple Choice Questions
 
         Given ``def add(a, b): return a + b`` and ``nums = [3, 7]``, how do you pass ``nums`` into ``add`` using unpacking?
 
-        [x] add(*nums) | Correct! * unpacks list elements into positional parameters a and b.
+        [x] ``add(*nums)`` | Correct! ``*`` unpacks list elements into positional parameters a and b.
         [ ] add(nums) | Incorrect. Passing nums directly sends 1 list argument instead of 2 positional numbers.
-        [ ] add(**nums) | Incorrect. ** unpacks dictionary mappings, not lists.
-        [ ] add(nums*) | Incorrect. Asterisk precedes variable name.
+        [ ] ``add(**nums)`` | Incorrect. ``**`` unpacks dictionary mappings, not lists.
+        [ ] ``add(nums*)`` | Incorrect. Asterisk precedes variable name.
 
 
     .. multichoice::
@@ -502,8 +553,8 @@ Multiple Choice Questions
 
         Which operator unpacks a dictionary into keyword arguments inside a function call?
 
-        [x] ** | Correct! Double asterisk ** unpacks dictionary key-value pairs into keyword arguments.
-        [ ] * | Incorrect. Single asterisk * unpacks positional iterables like lists/tuples.
+        [x] ``**`` | Correct! Double asterisk ``**`` unpacks dictionary key-value pairs into keyword arguments.
+        [ ] ``*`` | Incorrect. Single asterisk ``*`` unpacks positional iterables like lists/tuples.
         [ ] & | Incorrect. & is bitwise AND operator.
         [ ] % | Incorrect. % is modulus operator.
 
@@ -512,10 +563,10 @@ Multiple Choice Questions
 
         Given ``def greet(name, age): print(f"{name} is {age}")`` and ``info = {"name": "Sam", "age": 14}``, which call is correct?
 
-        [x] greet(**info) | Correct! ** unpacks key-value dictionary pairs into name="Sam", age=14 keyword arguments.
-        [ ] greet(*info) | Incorrect. Single * unpacks only dictionary keys ("name", "age") positionally.
+        [x] ``greet(**info)`` | Correct! ``**`` unpacks key-value dictionary pairs into name="Sam", age=14 keyword arguments.
+        [ ] ``greet(*info)`` | Incorrect. Single ``*`` unpacks only dictionary keys ("name", "age") positionally.
         [ ] greet(info) | Incorrect. Passes 1 dictionary argument to function expecting 2 parameters.
-        [ ] greet(info**) | Incorrect. Invalid operator syntax.
+        [ ] ``greet(info**)`` | Incorrect. Invalid operator syntax.
 
 
     .. multichoice::
@@ -567,5 +618,338 @@ Multiple Choice Questions
         [ ] print(6) | Incorrect. print displays space-separated arguments rather than summing them.
         [ ] print("123") | Incorrect. Elements are printed as separate positional arguments.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`unpacking_iterables_examples.py <pythonfiles/unpacking_iterables_examples.py>`
+
+Example 1: Unpacking lists, tuples and strings
+----------------------------------------------
+
+.. code-block:: python
+
+    rgb = (255, 165, 0)
+    red, green, blue = rgb
+    print(red, green, blue)
+
+    a, b, c = "dog"
+    print(a, b, c)
+
+    first, second = ["gold", "silver"]
+    print(second)
+
+**Output:**
+
+.. code-block:: text
+
+    255 165 0
+    d o g
+    silver
 
 
+Example 2: Using * to collect the rest
+--------------------------------------
+
+.. code-block:: python
+
+    race = ["Ava", "Ben", "Cara", "Dev", "Eli"]
+
+    winner, *others = race
+    print("Winner:", winner)
+    print("Others:", others)
+
+    *not_last, last = race
+    print("Last:", last)
+
+    first, *middle, final = race
+    print("Middle:", middle)
+
+**Output:**
+
+.. code-block:: text
+
+    Winner: Ava
+    Others: ['Ben', 'Cara', 'Dev', 'Eli']
+    Last: Eli
+    Middle: ['Ben', 'Cara', 'Dev']
+
+
+Example 3: Starred name can be empty
+------------------------------------
+
+.. code-block:: python
+
+    a, *b = [7]
+    print(a, b)
+
+**Output:**
+
+.. code-block:: text
+
+    7 []
+
+
+Example 4: Unpacking in a for loop
+----------------------------------
+
+.. code-block:: python
+
+    students = [("Ava", 13, "Blue"), ("Ben", 14, "Red")]
+    for name, age, house in students:
+        print(f"{name} is {age} and in {house} house")
+
+**Output:**
+
+.. code-block:: text
+
+    Ava is 13 and in Blue house
+    Ben is 14 and in Red house
+
+
+Example 5: zip() and enumerate()
+--------------------------------
+
+.. code-block:: python
+
+    names = ["Ava", "Ben", "Cara"]
+    scores = [88, 75, 93]
+
+    for name, score in zip(names, scores):
+        print(name, score)
+
+    for position, name in enumerate(names, start=1):
+        print(position, name)
+
+**Output:**
+
+.. code-block:: text
+
+    Ava 88
+    Ben 75
+    Cara 93
+    1 Ava
+    2 Ben
+    3 Cara
+
+
+Example 6: Splitting text into variables
+----------------------------------------
+
+.. code-block:: python
+
+    line = "Mia,Nguyen,14"
+    first, last, age = line.split(",")
+    print(last, first, int(age) + 1)
+
+**Output:**
+
+.. code-block:: text
+
+    Nguyen Mia 15
+
+
+Example 7: Unpacking into function calls and new lists
+------------------------------------------------------
+
+.. code-block:: python
+
+    point = [3, 4]
+
+    def distance(x, y):
+        return (x ** 2 + y ** 2) ** 0.5
+
+    print(distance(*point))
+
+    evens = [2, 4]
+    odds = [1, 3]
+    print([*odds, *evens])
+    print(*odds, *evens)
+
+**Output:**
+
+.. code-block:: text
+
+    5.0
+    [1, 3, 2, 4]
+    1 3 2 4
+
+
+Example 8: Too many or too few values
+-------------------------------------
+
+.. code-block:: python
+
+    try:
+        a, b = [1, 2, 3]
+    except ValueError as e:
+        print(e)
+
+    try:
+        a, b, c = [1, 2]
+    except ValueError as e:
+        print(e)
+
+**Output:**
+
+.. code-block:: text
+
+    too many values to unpack (expected 2)
+    not enough values to unpack (expected 3, got 2)
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    colours = ["red", "green", "blue", "pink"]
+
+    # first gets "red", rest gets the others
+    first, @@*@@rest = colours
+
+    # last gets "pink"
+    *start, @@last@@ = colours
+
+    # Loop over pairs of names and scores together
+    for name, score in @@zip@@(names, scores):
+        print(name, score)
+
+    # Loop with the position as well
+    for i, colour in @@enumerate@@(colours):
+        print(i, colour)
+
+.. fillin::
+
+    a, *b = [10, 20, 30]
+    print(a)            # @@10@@
+    print(len(b))       # @@2@@
+    *c, d = "pizza"
+    print(d)            # @@a@@
+    x, y = "hi"
+    print(y)            # @@i@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the race results program.
+    :show-code:
+
+    results = ["Kai", "Mia", "Leo", "Ari"]
+    gold, silver, @@*@@others = results
+    print(gold, silver, others)
+    times = [12.1, 12.4, 13.0, 13.2]
+    for name, time in @@zip@@(results, times):
+        print(name, time)
+    for place, name in @@enumerate@@(results, start=1):
+        print(place, name)
+
+Code ordering
+-------------
+
+**Example 1:** Unpack each record in a loop.
+
+.. ordering::
+
+    records = [("Ava", 92), ("Ben", 81)]
+    for name, mark in records:
+        if mark >= 90:
+            print(name, "gets a merit award")
+
+----
+
+**Example 2:** Separate the first item from the rest.
+
+.. ordering::
+
+    queue = ["Mia", "Leo", "Zoe"]
+    next_person, *waiting = queue
+    print("Now serving", next_person)
+    print("Still waiting:", waiting)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``a, *b = [1, 2, 3]``. What is ``b``?
+
+        [x] [2, 3] | Correct! The starred name collects the rest as a list.
+        [ ] (2, 3) | Incorrect. It is a list, not a tuple.
+        [ ] 2 | Incorrect.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        ``*a, b = "cat"``. What is ``b``?
+
+        [x] "t" | Correct!
+        [ ] "c" | Incorrect.
+        [ ] ["c", "a"] | Incorrect. That is a.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``a, *b = [5]``. What is ``b``?
+
+        [x] [] | Correct! A starred name can be an empty list.
+        [ ] None | Incorrect.
+        [ ] 5 | Incorrect. That is a.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``a, b = [1, 2, 3]`` cause?
+
+        [x] ValueError | Correct! There are too many values to unpack.
+        [ ] a = 1, b = 2 | Incorrect.
+        [ ] a = 1, b = [2, 3] | Incorrect. That needs ``*b``.
+        [ ] TypeError | Incorrect.
+
+
+    .. multichoice::
+
+        Which function pairs up items from two lists?
+
+        [x] ``zip()`` | Correct!
+        [ ] ``enumerate()`` | Incorrect. enumerate() adds positions.
+        [ ] ``pair()`` | Incorrect. There is no pair() function.
+        [ ] ``join()`` | Incorrect. join() is for strings.
+
+
+    .. multichoice::
+
+        What does ``print(*["a", "b"])`` display?
+
+        [x] a b | Correct!
+        [ ] ['a', 'b'] | Incorrect.
+        [ ] ab | Incorrect. print puts a space between values.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        How many starred names are allowed on the left of one assignment?
+
+        [x] One | Correct!
+        [ ] Two | Incorrect.
+        [ ] As many as you like | Incorrect.
+        [ ] None | Incorrect.

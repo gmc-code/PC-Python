@@ -18,6 +18,53 @@ Python Booleans
     # Checking data type
     print(type(is_logged_in))  # Output: <class 'bool'>
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 28 32 40
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``True`` / ``False``
+        - ``is_open = True``
+        - The only two Boolean values. Capital first letter.
+    *   - ``==`` ``!=``
+        - ``5 == 5``, ``5 != 5``
+        - ``True``, ``False``
+    *   - ``>`` ``<`` ``>=`` ``<=``
+        - ``3 >= 4``
+        - ``False``
+    *   - ``and``
+        - ``True and False``
+        - ``False`` (both must be True)
+    *   - ``or``
+        - ``True or False``
+        - ``True`` (at least one True)
+    *   - ``not``
+        - ``not True``
+        - ``False`` (flips the value)
+    *   - ``bool(value)``
+        - ``bool(0)``, ``bool("hi")``
+        - ``False``, ``True``
+    *   - ``type()``
+        - ``type(True)``
+        - ``<class 'bool'>``
+    *   - ``if flag:``
+        - ``if is_open:``
+        - Runs the block when ``is_open`` is ``True``
+    *   - ``while not flag:``
+        - ``while not done:``
+        - Repeats until ``done`` becomes ``True``
+
+.. admonition:: Falsy values
+    :class: tip
+
+    These count as ``False``: ``False``, ``None``, ``0``, ``0.0``, ``""``, ``[]``, ``()``, ``{}``, ``set()``.
+    Everything else counts as ``True``.
+
 ----
 
 Boolean Values and Comparison Operators
@@ -385,4 +432,325 @@ Multiple Choice Questions
         [ ] None | Incorrect. Returns a Boolean value.
         [ ] 10 | Incorrect. Comparison and logical operators evaluate to a Boolean.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`booleans_examples.py <pythonfiles/booleans_examples.py>`
+
+Example 1: Storing a comparison in a variable
+---------------------------------------------
+
+.. code-block:: python
+
+    age = 14
+    is_teenager = age >= 13 and age <= 19
+    can_vote = age >= 18
+
+    print("Teenager:", is_teenager)
+    print("Can vote:", can_vote)
+
+**Output:**
+
+.. code-block:: text
+
+    Teenager: True
+    Can vote: False
+
+
+Example 2: A flag that remembers if something happened
+-------------------------------------------------------
+
+.. code-block:: python
+
+    marks = [67, 45, 88, 52]
+    anyone_failed = False
+
+    for mark in marks:
+        if mark < 50:
+            anyone_failed = True
+
+    print("Anyone failed:", anyone_failed)
+
+**Output:**
+
+.. code-block:: text
+
+    Anyone failed: True
+
+
+Example 3: Counting True values
+-------------------------------
+
+| ``True`` counts as 1 and ``False`` counts as 0, so ``sum()`` counts the ``True`` values.
+
+.. code-block:: python
+
+    answers = [True, True, False, True, False]
+    print("Correct answers:", sum(answers))
+    print("Out of:", len(answers))
+
+**Output:**
+
+.. code-block:: text
+
+    Correct answers: 3
+    Out of: 5
+
+
+Example 4: Checking for empty input
+-----------------------------------
+
+.. code-block:: python
+
+    for name in ["Lily", ""]:
+        if name:
+            print("Hello,", name)
+        else:
+            print("Please enter a name.")
+
+**Output:**
+
+.. code-block:: text
+
+    Hello, Lily
+    Please enter a name.
+
+
+Example 5: A function that returns a Boolean
+--------------------------------------------
+
+| Functions that answer a yes/no question often start with ``is_``.
+
+.. code-block:: python
+
+    def is_even(number):
+        return number % 2 == 0
+
+    print(is_even(10))
+    print(is_even(7))
+
+    for n in range(1, 6):
+        if is_even(n):
+            print(n, "is even")
+
+**Output:**
+
+.. code-block:: text
+
+    True
+    False
+    2 is even
+    4 is even
+
+
+Example 6: Using not in a while loop
+------------------------------------
+
+.. code-block:: python
+
+    found = False
+    numbers = [3, 8, 12, 5]
+    position = 0
+
+    while not found:
+        if numbers[position] > 10:
+            found = True
+        else:
+            position += 1
+
+    print("First number over 10 is at position", position)
+
+**Output:**
+
+.. code-block:: text
+
+    First number over 10 is at position 2
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Create a Boolean variable that is true
+    is_raining = @@True@@
+
+    # True only when BOTH are true
+    can_swim = is_summer @@and@@ is_warm
+
+    # True when AT LEAST ONE is true
+    day_off = is_weekend @@or@@ is_holiday
+
+    # Flip the value
+    is_dry = @@not@@ is_raining
+
+    # Convert a value to a Boolean
+    result = @@bool@@(value)
+
+.. fillin::
+
+    # Write True or False
+    print(4 > 2 and 3 > 5)      # @@False@@
+    print(4 > 2 or 3 > 5)       # @@True@@
+    print(not 4 > 2)            # @@False@@
+    print(bool(""))             # @@False@@
+    print(bool("0"))            # @@True@@
+    print(bool([0]))            # @@True@@
+    print(10 == 10.0)           # @@True@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the words into the gaps to complete the theme park ride checker.
+    :show-code:
+
+    height = 135
+    age = 11
+    with_adult = False
+    tall_enough = height >= 130
+    old_enough = age >= 12 @@or@@ with_adult
+    if tall_enough @@and@@ old_enough:
+        can_ride = @@True@@
+    else:
+        can_ride = @@False@@
+    if @@not@@ can_ride:
+        print("Sorry, not today")
+
+Code ordering
+-------------
+
+**Example 1:** Use a function that returns True or False.
+
+.. ordering::
+
+    def is_positive(n):
+        return n > 0
+    number = -4
+    if is_positive(number):
+        print("Positive")
+    else:
+        print("Not positive")
+
+----
+
+**Example 2:** Keep asking until the answer is correct.
+
+.. ordering::
+
+    correct = False
+    while not correct:
+        answer = input("What is 6 x 7? ")
+        if answer == "42":
+            correct = True
+    print("Well done!")
+
+----
+
+**Example 3:** Count the True values in a list.
+
+.. ordering::
+
+    results = [True, False, True]
+    passed = 0
+    for r in results:
+        if r:
+            passed += 1
+    print(passed)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What does ``print(sum([True, True, False]))`` display?
+
+        [x] 2 | Correct! Each True counts as 1.
+        [ ] 3 | Incorrect. False counts as 0.
+        [ ] True | Incorrect. sum() adds the values.
+        [ ] Error | Incorrect. Booleans can be added.
+
+
+    .. multichoice::
+
+        ``age = 16``. What is ``age >= 13 and age <= 19``?
+
+        [x] True | Correct! Both comparisons are True.
+        [ ] False | Incorrect. 16 is between 13 and 19.
+        [ ] 16 | Incorrect. The result is a Boolean.
+        [ ] Error | Incorrect. This is valid code.
+
+
+    .. multichoice::
+
+        Which function is the best way to test if ``n`` is even?
+
+        [x] ``return n % 2 == 0`` | Correct! It returns True or False.
+        [ ] ``return n / 2`` | Incorrect. This returns a number.
+        [ ] ``return "even"`` | Incorrect. This always returns the same string.
+        [ ] ``print(n % 2)`` | Incorrect. This prints but returns nothing.
+
+
+    .. multichoice::
+
+        ``name = ""``. What does ``if name:`` do?
+
+        [x] Skips the block, because an empty string is falsy | Correct!
+        [ ] Runs the block | Incorrect. An empty string counts as False.
+        [ ] Gives an error | Incorrect. Strings can be used as conditions.
+        [ ] Prints the name | Incorrect.
+
+
+    .. multichoice::
+
+        When does ``while not finished:`` stop looping?
+
+        [x] When finished becomes True | Correct!
+        [ ] When finished becomes False | Incorrect. It loops while finished is False.
+        [ ] After one loop | Incorrect.
+        [ ] Never | Incorrect. It stops when finished is True.
+
+
+    .. multichoice::
+
+        What does ``print(not False and False)`` display?
+
+        [x] False | Correct! not False is True, then True and False is False.
+        [ ] True | Incorrect. not is done first, then and.
+        [ ] None | Incorrect.
+        [ ] Error | Incorrect. This is valid code.
+
+
+    .. multichoice::
+
+        Which of these values is truthy?
+
+        [x] ``"0"`` | Correct! It is a non-empty string.
+        [ ] ``0`` | Incorrect. Zero is falsy.
+        [ ] ``""`` | Incorrect. An empty string is falsy.
+        [ ] ``None`` | Incorrect. None is falsy.
+
+
+    .. multichoice::
+
+        What is a good name for a Boolean variable?
+
+        [x] ``is_finished`` | Correct! Names starting with ``is_``, ``has_`` or ``can_`` read like a yes/no question.
+        [ ] ``finish_number`` | Incorrect. This sounds like a number.
+        [ ] ``True`` | Incorrect. True is a keyword.
+        [ ] ``x`` | Incorrect. This does not describe the value.

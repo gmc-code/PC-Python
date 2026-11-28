@@ -5,6 +5,81 @@ File conversions
 | For json formatting and conversions see: https://jsonformatter.org/
 | For xml formatting and conversion see: https://jsonformatter.org/xml-formatter
 
+Syntax Summary
+--------------
+
+.. list-table:: Which tools convert what
+    :widths: 22 40 38
+    :header-rows: 1
+
+    *   - **Conversion**
+        - **Read with**
+        - **Write with**
+    *   - csv → json
+        - ``csv.DictReader(f)`` gives a dict per row
+        - ``json.dump({"key": rows}, f, indent=4)``
+    *   - json → csv
+        - ``json.load(f)`` then the list of dicts
+        - ``csv.DictWriter(f, fieldnames=...)``
+    *   - xml → json
+        - ``ET.parse()`` (or ``xmltodict.parse(text)``)
+        - ``json.dump(...)``
+    *   - json → xml
+        - ``json.load(f)``
+        - ``ET.SubElement`` (or ``xmltodict.unparse(d, pretty=True)``)
+    *   - csv → xml
+        - ``csv.DictReader(f)``
+        - one element per row, one child per column
+
+.. code-block:: python
+
+    import csv, json
+
+    # csv -> json
+    with open("files/months.csv", newline="") as f:
+        rows = list(csv.DictReader(f))                 # [{'Month': 'January', ...}, ...]
+    with open("files/months2.json", "w") as f:
+        json.dump({"months": rows}, f, indent=4)
+
+    # json -> csv
+    with open("files/months.json") as f:
+        rows = json.load(f)["months"]
+    with open("files/months2.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+.. list-table:: Comparing the formats
+    :widths: 16 28 28 28
+    :header-rows: 1
+
+    *   -
+        - **csv**
+        - **json**
+        - **xml**
+    *   - Shape
+        - a flat table of rows and columns
+        - nested objects ``{}`` and arrays ``[]``
+        - nested elements ``<tag>...</tag>``
+    *   - Types
+        - everything is text
+        - strings, numbers, true/false, null
+        - everything is text
+    *   - Size
+        - smallest
+        - medium
+        - largest (opening and closing tags)
+    *   - Good for
+        - spreadsheets, simple data
+        - web APIs, settings, nested data
+        - documents, older systems, data with attributes
+
+.. admonition:: The common middle step
+    :class: tip
+
+    Every conversion goes through Python data: **file → Python list/dict → file**.
+    A **list of dictionaries** (one dictionary per row, the same keys in each) is the easiest shape to move between all three formats.
+
 ----
 
 Files for csv ⇔ json
@@ -20,8 +95,8 @@ json file to csv file
 
 | json is flexible in its structure.
 | Each particular json file structure will have a different conversion to csv.
-| The json stucture below is based on a simplified structure as ``{mainkey:[dictionaries]}``.
-| The months json follows that structrue.
+| The json structure below is based on a simplified structure as ``{mainkey:[dictionaries]}``.
+| The months json follows that structure.
 | Each object in the array will become a row in csv.
 
 .. code::
@@ -45,13 +120,13 @@ json file to csv file
 | Some parts of the code need some explanation:
 
 | ``j_key = list(json_data.keys())[0]`` gets the key: "months".
-| ``json_data.keys()`` return a dict object withe the key.
+| ``json_data.keys()`` return a dict object with the key.
 | ``list(json_data.keys())`` converts the dict object to a list.
 | ``list(json_data.keys())[0]`` gives the key value "months" which will be needed to get the fieldnames for the csv DictWriter.
 
 | ``fieldnames = list(json_data[j_key][0].keys())`` gets the fieldnames for the csv DictWriter, where j_key is "months".
-| ``json_data[j_key]`` gives the array of dictionaries for each employee. These are listed below in the [].
-| ``json_data[j_key][0]`` gives the first employee dictionary: {"firstName":"John","lastName":"Doe","gender":"Male"}.
+| ``json_data[j_key]`` gives the array of dictionaries, one for each month. These are listed below in the [].
+| ``json_data[j_key][0]`` gives the first month dictionary: {"Month":"January","Abbr":"Jan","Numeric":"1"}.
 | ``json_data[j_key][0].keys()`` gives a dict keys object.
 | ``list(json_data[j_key][0].keys())`` converts the dict keys object into a list.
 
@@ -208,7 +283,7 @@ Files for xml ⇔ json
 Module for xml conversions
 ----------------------------
 
-| ``pip install xmltodict`` from the terminal first so that file converions involving xml can be done.
+| ``pip install xmltodict`` from the terminal first so that file conversions involving xml can be done.
 | See: https://pypi.org/project/xmltodict/
 
 ----
@@ -268,5 +343,378 @@ json file to xml file
 
     json_to_xml_file(json_file_path, xml_file_path)
 
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`file_conversions_examples.py <files/file_conversions_examples.py>`
+
+Example 1: csv to json, with numbers converted
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| csv values are always strings. Convert number columns before saving as JSON so they become real numbers.
+
+.. code-block:: python
+
+    import csv
+    import json
+
+    with open("files/months.csv", "r", newline="") as f:
+        rows = list(csv.DictReader(f))
+
+    for row in rows:
+        row["Numeric"] = int(row["Numeric"])
+
+    with open("files/months_numbers.json", "w") as f:
+        json.dump({"months": rows}, f, indent=4)
+
+    with open("files/months_numbers.json") as f:
+        print(f.read()[:140])
+
+**Output:**
+
+.. code-block:: text
+
+    {
+        "months": [
+            {
+                "Month": "January",
+                "Abbr": "Jan",
+                "Numeric": 1
+            },
+            {
+           
 
 
+Example 2: json to csv with chosen columns
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import csv
+    import json
+
+    with open("files/months.json", "r") as f:
+        months = json.load(f)["months"]
+
+    with open("files/month_abbr.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["Abbr", "Numeric"], extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(months)
+
+    with open("files/month_abbr.csv") as f:
+        print("".join(f.readlines()[:4]))
+
+**Output:**
+
+.. code-block:: text
+
+    Abbr,Numeric
+    Jan,1
+    Feb,2
+    Mar,3
+
+
+Example 3: xml to json using ElementTree
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| This version uses only the built-in ``xml`` module, so nothing needs to be installed.
+
+.. code-block:: python
+
+    import json
+    import xml.etree.ElementTree as ET
+
+    root = ET.parse("files/employees.xml").getroot()
+
+    people = []
+    for person in root:
+        record = {"role": person.tag}
+        for field in person:
+            record[field.tag] = field.text
+        people.append(record)
+
+    print(json.dumps({"employees": people}, indent=2))
+
+**Output:**
+
+.. code-block:: text
+
+    {
+      "employees": [
+        {
+          "role": "office_worker",
+          "firstName": "John",
+          "lastName": "Doe",
+          "gender": "Male"
+        },
+        {
+          "role": "office_worker",
+          "firstName": "Peter",
+          "lastName": "Jones",
+          "gender": "Male"
+        },
+        {
+          "role": "writer",
+          "firstName": "Anna",
+          "lastName": "Smith",
+          "gender": "Female"
+        }
+      ]
+    }
+
+
+Example 4: json to xml using ElementTree
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+    import xml.etree.ElementTree as ET
+
+    with open("files/months.json") as f:
+        months = json.load(f)["months"]
+
+    root = ET.Element("months")
+    for m in months[:2]:
+        month_elem = ET.SubElement(root, "month")
+        for key, value in m.items():
+            ET.SubElement(month_elem, key).text = str(value)
+
+    ET.indent(root)
+    print(ET.tostring(root, encoding="unicode"))
+
+**Output:**
+
+.. code-block:: text
+
+    <months>
+      <month>
+        <Month>January</Month>
+        <Abbr>Jan</Abbr>
+        <Numeric>1</Numeric>
+      </month>
+      <month>
+        <Month>February</Month>
+        <Abbr>Feb</Abbr>
+        <Numeric>2</Numeric>
+      </month>
+    </months>
+
+
+Example 5: csv to xml
+~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import csv
+    import xml.etree.ElementTree as ET
+
+    root = ET.Element("premiers")
+    with open("files/afl_premiers_2000s.csv", newline="") as f:
+        for row in list(csv.DictReader(f))[:2]:
+            season = ET.SubElement(root, "season", year=row["Year"])
+            ET.SubElement(season, "winner").text = row["Premiership team"]
+            ET.SubElement(season, "runner_up").text = row["Runner-up"]
+
+    ET.indent(root)
+    print(ET.tostring(root, encoding="unicode"))
+
+**Output:**
+
+.. code-block:: text
+
+    <premiers>
+      <season year="2024">
+        <winner>Brisbane Lions</winner>
+        <runner_up>South Melbourne/Sydney</runner_up>
+      </season>
+      <season year="2023">
+        <winner>Collingwood</winner>
+        <runner_up>Brisbane Lions</runner_up>
+      </season>
+    </premiers>
+
+
+Example 6: Checking a round trip
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| Convert csv → json → csv and check nothing was lost.
+
+.. code-block:: python
+
+    import csv
+    import json
+
+    with open("files/months.csv", newline="") as f:
+        original = list(csv.DictReader(f))
+
+    text = json.dumps({"months": original})
+    back = json.loads(text)["months"]
+
+    print("Same data after the round trip:", original == back)
+    print(len(back), "rows,", list(back[0].keys()))
+
+**Output:**
+
+.. code-block:: text
+
+    Same data after the round trip: True
+    12 rows, ['Month', 'Abbr', 'Numeric']
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting that csv only stores text, so numbers come back as strings.
+    - Nested JSON (lists inside dictionaries inside lists) does not fit a flat csv table without extra work.
+    - Using ``list(data.keys())[0]`` assumes the JSON has only one main key. Check the structure first.
+    - xmltodict is not built in: run ``pip install xmltodict`` before using it.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    import csv
+    import json
+
+    # csv -> list of dictionaries
+    with open("files/months.csv", newline="") as f:
+        rows = list(csv.@@DictReader@@(f))
+
+    # list of dictionaries -> json file
+    with open("files/months2.json", "w") as f:
+        json.@@dump@@({"months": rows}, f, indent=4)
+
+    # json file -> csv file
+    with open("files/months2.json") as f:
+        rows = json.@@load@@(f)["months"]
+    with open("files/months3.csv", "w", newline="") as f:
+        writer = csv.@@DictWriter@@(f, fieldnames=rows[0].keys())
+        writer.@@writeheader@@()
+        writer.writerows(rows)
+
+.. fillin::
+
+    # Which format? csv, json or xml
+    # Stores data in rows and columns separated by commas      @@csv@@
+    # Uses <tags> with opening and closing parts               @@xml@@
+    # Uses {} objects and [] arrays, common for web APIs       @@json@@
+    # Can store true, false and null values                    @@json@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to convert the months csv file to JSON.
+    :show-code:
+
+    import csv
+    import @@json@@
+    with open("files/months.csv", "r", newline="") as f:
+        rows = @@list@@(csv.DictReader(f))
+    with open("files/months2.json", @@"w"@@) as f:
+        json.@@dump@@({"months": rows}, f, @@indent@@=4)
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Convert a JSON file to a csv file.
+
+.. ordering::
+
+    import csv
+    import json
+    with open("files/months.json", "r") as f:
+        rows = json.load(f)["months"]
+    with open("files/months2.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+Extra multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What Python shape is easiest to convert between csv, json and xml?
+
+        [x] A list of dictionaries with the same keys | Correct!
+        [ ] A single string | Incorrect.
+        [ ] A set | Incorrect.
+        [ ] A tuple of numbers | Incorrect.
+
+
+    .. multichoice::
+
+        After converting csv to json with ``DictReader``, what type are the number values?
+
+        [x] Strings | Correct! csv stores everything as text unless you convert it.
+        [ ] Integers | Incorrect.
+        [ ] Floats | Incorrect.
+        [ ] Booleans | Incorrect.
+
+
+    .. multichoice::
+
+        Which csv tool writes a list of dictionaries?
+
+        [x] ``csv.DictWriter`` | Correct!
+        [ ] ``csv.reader`` | Incorrect.
+        [ ] ``csv.DictReader`` | Incorrect. That reads.
+        [ ] ``json.dump`` | Incorrect. That writes JSON.
+
+
+    .. multichoice::
+
+        Which format is usually the largest for the same data?
+
+        [x] xml | Correct! Every value needs an opening and closing tag.
+        [ ] csv | Incorrect. csv is usually the smallest.
+        [ ] json | Incorrect.
+        [ ] They are always the same size | Incorrect.
+
+
+    .. multichoice::
+
+        Which format can store nested data most naturally for a web API?
+
+        [x] json | Correct!
+        [ ] csv | Incorrect. csv is a flat table.
+        [ ] txt | Incorrect.
+        [ ] None of them | Incorrect.
+
+
+    .. multichoice::
+
+        What must you do before using ``xmltodict``?
+
+        [x] Install it with pip install xmltodict | Correct! It is not part of standard Python.
+        [ ] Nothing, it is built in | Incorrect.
+        [ ] Import json first | Incorrect.
+        [ ] Convert the file to csv | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``extrasaction="ignore"`` do in ``csv.DictWriter``?
+
+        [x] Leaves out dictionary keys that are not in fieldnames | Correct!
+        [ ] Ignores the header row | Incorrect.
+        [ ] Ignores empty rows | Incorrect.
+        [ ] Ignores errors when opening the file | Incorrect.

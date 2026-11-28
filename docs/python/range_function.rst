@@ -19,6 +19,61 @@ Python range() Function
     # Loop count: 3
     # Loop count: 4
 
+Syntax Summary
+==============
+
+.. code-block:: python
+
+    range(stop)               # 0 up to stop - 1
+    range(start, stop)        # start up to stop - 1
+    range(start, stop, step)  # start, start + step, ... while before stop
+
+.. list-table::
+    :widths: 32 40 28
+    :header-rows: 1
+
+    *   - **Code**
+        - **Numbers produced**
+        - **How many**
+    *   - ``range(5)``
+        - 0, 1, 2, 3, 4
+        - 5
+    *   - ``range(1, 6)``
+        - 1, 2, 3, 4, 5
+        - 5
+    *   - ``range(2, 11, 2)``
+        - 2, 4, 6, 8, 10
+        - 5
+    *   - ``range(0, 20, 5)``
+        - 0, 5, 10, 15
+        - 4
+    *   - ``range(10, 0, -1)``
+        - 10, 9, 8, ... 1
+        - 10
+    *   - ``range(10, 0, -3)``
+        - 10, 7, 4, 1
+        - 4
+    *   - ``range(5, 1)``
+        - (nothing)
+        - 0
+    *   - ``list(range(4))``
+        - ``[0, 1, 2, 3]``
+        - turns a range into a list
+    *   - ``len(range(3, 8))``
+        - 5
+        - counts the numbers
+    *   - ``range(len(items))``
+        - 0 up to the last index of ``items``
+        - one for each item
+
+.. admonition:: Remember
+    :class: tip
+
+    - The **stop** number is never included. To count 1 to 10 use ``range(1, 11)``.
+    - ``start`` defaults to ``0`` and ``step`` defaults to ``1``.
+    - To count **down**, start high, stop low and use a **negative** step.
+    - All values must be whole numbers: ``range(0.5)`` is a ``TypeError``.
+
 ----
 
 Understanding Arguments (stop, start, step)
@@ -201,7 +256,7 @@ Multiple Choice Questions
 ----
 
 Practical Applications (len, indexing, list conversion)
-======================================================
+=======================================================
 
 Combining ``range()`` with other Python functions unlocks powerful loop patterns:
 
@@ -383,3 +438,301 @@ Multiple Choice Questions
         [ ] Yes, but only for the step parameter | Incorrect. All parameters must be integers.
         [ ] Yes, floats work identically to ints | Incorrect. Requires integer inputs.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`range_function_examples.py <pythonfiles/range_function_examples.py>`
+
+Example 1: Seeing what a range contains
+---------------------------------------
+
+.. code-block:: python
+
+    print(list(range(5)))
+    print(list(range(3, 8)))
+    print(list(range(1, 20, 4)))
+    print(list(range(9, 0, -2)))
+    print(list(range(5, 1)))
+
+**Output:**
+
+.. code-block:: text
+
+    [0, 1, 2, 3, 4]
+    [3, 4, 5, 6, 7]
+    [1, 5, 9, 13, 17]
+    [9, 7, 5, 3, 1]
+    []
+
+
+Example 2: Counting from 1 to 10
+--------------------------------
+
+.. code-block:: python
+
+    for n in range(1, 11):
+        print(n, end=" ")
+    print()
+
+**Output:**
+
+.. code-block:: text
+
+    1 2 3 4 5 6 7 8 9 10 
+
+
+Example 3: Countdown
+--------------------
+
+.. code-block:: python
+
+    for seconds in range(5, 0, -1):
+        print(seconds)
+    print("Blast off!")
+
+**Output:**
+
+.. code-block:: text
+
+    5
+    4
+    3
+    2
+    1
+    Blast off!
+
+
+Example 4: Square numbers
+-------------------------
+
+.. code-block:: python
+
+    for n in range(1, 6):
+        print(n, "squared is", n ** 2)
+
+**Output:**
+
+.. code-block:: text
+
+    1 squared is 1
+    2 squared is 4
+    3 squared is 9
+    4 squared is 16
+    5 squared is 25
+
+
+Example 5: Using range with list indexes
+----------------------------------------
+
+.. code-block:: python
+
+    planets = ["Mercury", "Venus", "Earth", "Mars"]
+    for i in range(len(planets)):
+        print(i, planets[i])
+
+**Output:**
+
+.. code-block:: text
+
+    0 Mercury
+    1 Venus
+    2 Earth
+    3 Mars
+
+
+Example 6: Adding up 1 to 100
+-----------------------------
+
+.. code-block:: python
+
+    total = 0
+    for n in range(1, 101):
+        total += n
+    print(total)
+    print(sum(range(1, 101)))
+
+**Output:**
+
+.. code-block:: text
+
+    5050
+    5050
+
+
+Example 7: Repeat without using the counter
+-------------------------------------------
+
+| If you do not need the counter, name it ``_``.
+
+.. code-block:: python
+
+    for _ in range(3):
+        print("Hip hip hooray!")
+
+**Output:**
+
+.. code-block:: text
+
+    Hip hip hooray!
+    Hip hip hooray!
+    Hip hip hooray!
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the range
+-----------------
+
+.. fillin::
+
+    # Numbers 0 to 9
+    for i in range(@@10@@):
+        print(i)
+
+    # Numbers 1 to 5
+    for i in range(1, @@6@@):
+        print(i)
+
+    # Even numbers 2 to 20
+    for i in range(2, 21, @@2@@):
+        print(i)
+
+    # Countdown 10 to 1
+    for i in range(10, 0, @@-1@@):
+        print(i)
+
+.. fillin::
+
+    # How many numbers does each range produce?
+    len(range(8))           # @@8@@
+    len(range(3, 7))        # @@4@@
+    len(range(0, 10, 2))    # @@5@@
+    len(range(10, 1))       # @@0@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the numbers and words into the gaps to print the 5 times table from 5 to 50.
+    :show-code:
+
+    @@for@@ n in @@range@@(5, 51, @@5@@):
+        print(n)
+    print(@@list@@(range(3)))
+    print(@@len@@(range(1, 11)))
+
+Code ordering
+-------------
+
+**Example 1:** Print the odd numbers from 1 to 9.
+
+.. ordering::
+
+    for n in range(1, 10, 2):
+        print(n)
+    print("Done")
+
+----
+
+**Example 2:** Print each item with its index.
+
+.. ordering::
+
+    colours = ["red", "green", "blue"]
+    for i in range(len(colours)):
+        print(i, colours[i])
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What is the last number in ``range(3, 9)``?
+
+        [x] 8 | Correct! The stop number 9 is not included.
+        [ ] 9 | Incorrect. Stop is never included.
+        [ ] 3 | Incorrect. That is the first number.
+        [ ] 6 | Incorrect.
+
+
+    .. multichoice::
+
+        Which range gives 1, 2, 3, 4, 5?
+
+        [x] ``range(1, 6)`` | Correct!
+        [ ] ``range(1, 5)`` | Incorrect. This stops at 4.
+        [ ] ``range(5)`` | Incorrect. This gives 0 to 4.
+        [ ] ``range(0, 5)`` | Incorrect. This gives 0 to 4.
+
+
+    .. multichoice::
+
+        What does ``list(range(0, 10, 4))`` give?
+
+        [x] [0, 4, 8] | Correct!
+        [ ] [0, 4, 8, 12] | Incorrect. 12 is past the stop.
+        [ ] [4, 8] | Incorrect. It starts at 0.
+        [ ] [0, 10, 4] | Incorrect.
+
+
+    .. multichoice::
+
+        Which range counts down from 5 to 1?
+
+        [x] ``range(5, 0, -1)`` | Correct!
+        [ ] ``range(5, 1, -1)`` | Incorrect. This stops at 2.
+        [ ] ``range(1, 5, -1)`` | Incorrect. This gives nothing.
+        [ ] ``range(5, 0)`` | Incorrect. Without a negative step, this gives nothing.
+
+
+    .. multichoice::
+
+        What does ``list(range(4, 2))`` give?
+
+        [x] [] | Correct! You cannot count up from 4 to 2.
+        [ ] [4, 3] | Incorrect. That needs a step of -1.
+        [ ] [2, 3] | Incorrect.
+        [ ] Error | Incorrect. It is just empty.
+
+
+    .. multichoice::
+
+        What is ``len(range(1, 101))``?
+
+        [x] 100 | Correct!
+        [ ] 101 | Incorrect.
+        [ ] 99 | Incorrect.
+        [ ] 1 | Incorrect.
+
+
+    .. multichoice::
+
+        ``items = ["a", "b", "c"]``. What does ``range(len(items))`` give?
+
+        [x] 0, 1, 2 | Correct! These are the indexes of the list.
+        [ ] 1, 2, 3 | Incorrect. Indexes start at 0.
+        [ ] "a", "b", "c" | Incorrect. range gives numbers.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        What happens with ``range(2.5)``?
+
+        [x] TypeError | Correct! range needs whole numbers.
+        [ ] It gives 0, 1, 2 | Incorrect.
+        [ ] It gives 0, 1, 2, 2.5 | Incorrect.
+        [ ] It rounds to range(3) | Incorrect.

@@ -15,6 +15,69 @@ f-strings
     greeting = f"Hello, my name is {name} and I am {age} years old."
     print(greeting)  # Output: Hello, my name is Alex and I am 13 years old.
 
+Syntax Summary
+==============
+
+``name = "Ava"``, ``price = 4.5`` and ``n = 42`` are used in the examples below.
+
+.. list-table::
+    :widths: 34 34 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``f"...{variable}..."``
+        - ``f"Hi {name}"``
+        - ``Hi Ava``
+    *   - Expression in ``{}``
+        - ``f"{n * 2}"``
+        - ``84``
+    *   - Method call in ``{}``
+        - ``f"{name.upper()}"``
+        - ``AVA``
+    *   - ``{x:.2f}``
+        - ``f"${price:.2f}"``
+        - ``$4.50`` (2 decimal places)
+    *   - ``{x:.0f}``
+        - ``f"{7.6:.0f}"``
+        - ``8`` (rounded, no decimals)
+    *   - ``{x:,}``
+        - ``f"{1500000:,}"``
+        - ``1,500,000``
+    *   - ``{x:.1%}``
+        - ``f"{0.856:.1%}"``
+        - ``85.6%``
+    *   - ``{x:<10}``
+        - ``f"[{name:<6}]"``
+        - ``[Ava   ]`` (left align in 6 spaces)
+    *   - ``{x:>10}``
+        - ``f"[{name:>6}]"``
+        - ``[   Ava]`` (right align)
+    *   - ``{x:^10}``
+        - ``f"[{name:^7}]"``
+        - ``[  Ava  ]`` (centre)
+    *   - ``{x:05}``
+        - ``f"{n:05}"``
+        - ``00042`` (pad with zeros)
+    *   - ``{x:*^9}``
+        - ``f"{name:*^9}"``
+        - ``***Ava***`` (fill character)
+    *   - ``{x=}``
+        - ``f"{n=}"``
+        - ``n=42`` (shows the name and value)
+    *   - ``{{`` ``}}``
+        - ``f"{{n}}"``
+        - ``{n}`` (prints real curly brackets)
+
+.. admonition:: Format specifier pattern
+    :class: tip
+
+    Everything after the colon is the **format specifier**: ``{value:fill align width , .precision type}``
+
+    - align: ``<`` left, ``>`` right, ``^`` centre
+    - type: ``f`` fixed decimals, ``%`` percentage, ``d`` whole number
+
 ----
 
 Basic f-string Formatting
@@ -337,8 +400,8 @@ Multiple Choice Questions
         What is the value of ``f"{3 ** 2}"``?
 
         [x] "9" | Correct! $3^2 = 9$.
-        [ ] "6" | Incorrect. ** is exponentiation, not $3 \times 2$.
-        [ ] "3 ** 2" | Incorrect. Math operator evaluates inside braces.
+        [ ] "6" | Incorrect. ``**`` is exponentiation, not $3 \times 2$.
+        [ ] "3 ``**`` 2" | Incorrect. Math operator evaluates inside braces.
         [ ] "{9}" | Incorrect. Braces are consumed during evaluation.
 
 
@@ -744,3 +807,327 @@ Multiple Choice Questions
         [ ] 5.0 | Incorrect. = operator includes expression label text.
         [ ] SyntaxError | Incorrect. Valid self-documenting expression.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`f_strings_examples.py <pythonfiles/f_strings_examples.py>`
+
+Example 1: f-strings vs joining with +
+--------------------------------------
+
+.. code-block:: python
+
+    name = "Leo"
+    age = 13
+
+    print("My name is " + name + " and I am " + str(age) + ".")
+    print(f"My name is {name} and I am {age}.")
+
+**Output:**
+
+.. code-block:: text
+
+    My name is Leo and I am 13.
+    My name is Leo and I am 13.
+
+
+Example 2: Doing maths inside the brackets
+------------------------------------------
+
+.. code-block:: python
+
+    length = 7
+    width = 3
+    print(f"A {length} by {width} rectangle has area {length * width}.")
+    print(f"Next year you will be {13 + 1}.")
+
+**Output:**
+
+.. code-block:: text
+
+    A 7 by 3 rectangle has area 21.
+    Next year you will be 14.
+
+
+Example 3: Money
+----------------
+
+.. code-block:: python
+
+    items = 3
+    price = 2.5
+    total = items * price
+    print(f"{items} items at ${price:.2f} each = ${total:.2f}")
+
+    big_number = 2345678.9
+    print(f"Population: {big_number:,.0f}")
+
+**Output:**
+
+.. code-block:: text
+
+    3 items at $2.50 each = $7.50
+    Population: 2,345,679
+
+
+Example 4: Percentages
+----------------------
+
+.. code-block:: python
+
+    correct = 17
+    questions = 20
+    print(f"Score: {correct}/{questions} = {correct / questions:.0%}")
+
+**Output:**
+
+.. code-block:: text
+
+    Score: 17/20 = 85%
+
+
+Example 5: A neat table
+-----------------------
+
+.. code-block:: python
+
+    results = [("Ava", 92.5), ("Benjamin", 78.25), ("Cara", 85)]
+    print(f"{'Name':<10}{'Score':>8}")
+    print("-" * 18)
+    for name, score in results:
+        print(f"{name:<10}{score:>8.1f}")
+
+**Output:**
+
+.. code-block:: text
+
+    Name         Score
+    ------------------
+    Ava           92.5
+    Benjamin      78.2
+    Cara          85.0
+
+
+Example 6: Padding numbers with zeros
+-------------------------------------
+
+.. code-block:: python
+
+    for n in [1, 12, 123]:
+        print(f"Ticket {n:04}")
+
+    hours, minutes = 9, 5
+    print(f"Time: {hours:02}:{minutes:02}")
+
+**Output:**
+
+.. code-block:: text
+
+    Ticket 0001
+    Ticket 0012
+    Ticket 0123
+    Time: 09:05
+
+
+Example 7: Debugging with =
+---------------------------
+
+.. code-block:: python
+
+    x = 8
+    y = 3
+    print(f"{x=}, {y=}, {x // y=}")
+
+**Output:**
+
+.. code-block:: text
+
+    x=8, y=3, x // y=2
+
+
+Example 8: Using a different quote inside
+-----------------------------------------
+
+.. code-block:: python
+
+    pet = {"name": "Rex", "type": "dog"}
+    print(f"{pet['name']} is a {pet['type']}.")
+
+**Output:**
+
+.. code-block:: text
+
+    Rex is a dog.
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting the ``f``: ``"Hi {name}"`` prints the curly brackets as text.
+    - Using the same quotes inside and outside: use ``f"{pet['name']}"``.
+    - ``{price:2f}`` is not 2 decimal places. You need the dot: ``{price:.2f}``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    name = "Mia"
+    score = 87.456
+
+    # Make this an f-string
+    print(@@f@@"Well done {name}")
+
+    # Show score to 2 decimal places
+    print(f"{score:@@.2f@@}")
+
+    # Show score with no decimal places
+    print(f"{score:@@.0f@@}")
+
+    # Right align name in 10 spaces
+    print(f"{name:@@>10@@}")
+
+.. fillin::
+
+    a = 5
+    b = 2
+    print(f"{a + b}")          # @@7@@
+    print(f"{a / b:.1f}")      # @@2.5@@
+    print(f"{a:03}")           # @@005@@
+    print(f"{0.25:.0%}")       # @@25%@@
+    print(f"{1000000:,}")      # @@1,000,000@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the receipt.
+    :show-code:
+
+    item = "Hoodie"
+    cost = 49.5
+    qty = 2
+    print(@@f@@"{item:<10}{qty:>3}")
+    print(f"Each: ${cost:@@.2f@@}")
+    print(f"Total: ${cost @@*@@ qty:.2f}")
+    print(f"{item.@@upper@@()}")
+
+Code ordering
+-------------
+
+**Example 1:** Print a report line using an f-string.
+
+.. ordering::
+
+    name = "Kai"
+    marks = [70, 80, 90]
+    average = sum(marks) / len(marks)
+    print(f"{name}: average {average:.1f}")
+
+----
+
+**Example 2:** Print a times table with neat columns.
+
+.. ordering::
+
+    number = 6
+    for i in range(1, 6):
+        answer = i * number
+        print(f"{i:>2} x {number} = {answer:>3}")
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``x = 3.14159``. What does ``f"{x:.2f}"`` give?
+
+        [x] 3.14 | Correct!
+        [ ] 3.1 | Incorrect. .2f means 2 decimal places.
+        [ ] 3.14159 | Incorrect.
+        [ ] 3 | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``print("Hi {name}")`` print when ``name = "Ava"``?
+
+        [x] Hi {name} | Correct! Without the f, the brackets are printed as text.
+        [ ] Hi Ava | Incorrect. The f is missing.
+        [ ] Error | Incorrect.
+        [ ] Hi | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``f"{7:03}"`` give?
+
+        [x] 007 | Correct! It pads with zeros to 3 characters.
+        [ ] 7.000 | Incorrect.
+        [ ] 703 | Incorrect.
+        [ ] 7 | Incorrect.
+
+
+    .. multichoice::
+
+        Which specifier centres text in 10 spaces?
+
+        [x] ``:^10`` | Correct!
+        [ ] ``:<10`` | Incorrect. That is left align.
+        [ ] ``:>10`` | Incorrect. That is right align.
+        [ ] ``:=10`` | Incorrect.
+
+
+    .. multichoice::
+
+        ``n = 5``. What does ``f"{n=}"`` give?
+
+        [x] n=5 | Correct! The = shows the expression and its value.
+        [ ] 5 | Incorrect.
+        [ ] n | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``f"{0.5:.0%}"`` give?
+
+        [x] 50% | Correct!
+        [ ] 0.5% | Incorrect.
+        [ ] 5% | Incorrect.
+        [ ] 0% | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``f"{2 + 3}"`` give?
+
+        [x] 5 | Correct! Expressions inside {} are worked out.
+        [ ] 2 + 3 | Incorrect.
+        [ ] 23 | Incorrect.
+        [ ] {2 + 3} | Incorrect.
+
+
+    .. multichoice::
+
+        Which line is correct for a dictionary value inside an f-string?
+
+        [x] ``f"{pet['name']}"`` | Correct! Use different quotes inside.
+        [ ] ``f"{pet[name]}"`` | Incorrect. name without quotes is a variable.
+        [ ] ``f"pet['name']"`` | Incorrect. The curly brackets are missing.
+        [ ] ``f{pet['name']}`` | Incorrect. The string needs quotes.

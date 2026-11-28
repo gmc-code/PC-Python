@@ -15,6 +15,75 @@ Selection (If Statements)
     if age >= 12:
         print("You are eligible for a student ticket!")
 
+Syntax Summary
+==============
+
+.. code-block:: python
+
+    # if on its own
+    if condition:
+        # runs when condition is True
+
+    # if ... else
+    if condition:
+        # runs when condition is True
+    else:
+        # runs when condition is False
+
+    # if ... elif ... else (only ONE block runs)
+    if condition1:
+        # runs when condition1 is True
+    elif condition2:
+        # runs when condition1 is False and condition2 is True
+    else:
+        # runs when every condition is False
+
+    # nested if
+    if condition1:
+        if condition2:
+            # runs when both are True
+
+    # one-line conditional expression
+    result = "pass" if mark >= 50 else "fail"
+
+.. list-table::
+    :widths: 30 35 35
+    :header-rows: 1
+
+    *   - **Part**
+        - **Example**
+        - **Notes**
+    *   - ``if``
+        - ``if age >= 13:``
+        - Must come first. Ends with ``:``
+    *   - ``elif``
+        - ``elif age >= 5:``
+        - Short for "else if". You can have as many as you need.
+    *   - ``else``
+        - ``else:``
+        - No condition. Optional. Must be last.
+    *   - Comparison
+        - ``==  !=  <  >  <=  >=``
+        - Gives ``True`` or ``False``
+    *   - Logical
+        - ``and  or  not``
+        - Combine conditions
+    *   - Membership
+        - ``if letter in "aeiou":``
+        - Check if a value is inside a string or list
+    *   - Range check
+        - ``if 1 <= n <= 10:``
+        - Check if a value is between two numbers
+    *   - Truthiness
+        - ``if name:``
+        - True when ``name`` is not empty
+
+.. admonition:: Order matters with elif
+    :class: tip
+
+    Python checks conditions from the top and runs **only the first** one that is True.
+    Put the most specific (or highest) test first: check ``mark >= 85`` **before** ``mark >= 50``.
+
 ----
 
 Comparison and Logical Operators
@@ -760,3 +829,384 @@ Multiple Choice Questions
         [ ] Mathematical operations | Incorrect. Math operations are unaffected by nesting depth.
         [ ] Python installation | Incorrect. Nesting affects code structure rather than installation.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`selection_examples.py <pythonfiles/selection_examples.py>`
+
+Example 1: Grade calculator
+---------------------------
+
+.. code-block:: python
+
+    def get_grade(mark):
+        if mark >= 85:
+            return "A"
+        elif mark >= 70:
+            return "B"
+        elif mark >= 55:
+            return "C"
+        elif mark >= 40:
+            return "D"
+        else:
+            return "E"
+
+    for mark in [92, 74, 55, 41, 12]:
+        print(mark, get_grade(mark))
+
+**Output:**
+
+.. code-block:: text
+
+    92 A
+    74 B
+    55 C
+    41 D
+    12 E
+
+
+Example 2: Why elif order matters
+---------------------------------
+
+.. code-block:: python
+
+    mark = 90
+
+    # Wrong order: the first True test wins
+    if mark >= 50:
+        print("Wrong order says: Pass")
+    elif mark >= 85:
+        print("Wrong order says: Excellent")
+
+    # Right order
+    if mark >= 85:
+        print("Right order says: Excellent")
+    elif mark >= 50:
+        print("Right order says: Pass")
+
+**Output:**
+
+.. code-block:: text
+
+    Wrong order says: Pass
+    Right order says: Excellent
+
+
+Example 3: Several separate ifs vs elif
+---------------------------------------
+
+| Separate ``if`` statements are **all** checked. ``elif`` stops after the first match.
+
+.. code-block:: python
+
+    n = 30
+
+    print("Separate ifs:")
+    if n > 10:
+        print("  more than 10")
+    if n > 20:
+        print("  more than 20")
+
+    print("if / elif:")
+    if n > 10:
+        print("  more than 10")
+    elif n > 20:
+        print("  more than 20")
+
+**Output:**
+
+.. code-block:: text
+
+    Separate ifs:
+      more than 10
+      more than 20
+    if / elif:
+      more than 10
+
+
+Example 4: Combining conditions
+-------------------------------
+
+.. code-block:: python
+
+    temperature = 28
+    is_raining = False
+
+    if temperature > 25 and not is_raining:
+        print("Beach day!")
+    elif temperature > 25 and is_raining:
+        print("Warm but wet.")
+    else:
+        print("Stay inside.")
+
+**Output:**
+
+.. code-block:: text
+
+    Beach day!
+
+
+Example 5: Nested selection
+---------------------------
+
+.. code-block:: python
+
+    age = 15
+    has_ticket = True
+
+    if has_ticket:
+        if age >= 18:
+            print("Adult entry")
+        else:
+            print("Junior entry")
+    else:
+        print("Please buy a ticket")
+
+**Output:**
+
+.. code-block:: text
+
+    Junior entry
+
+
+Example 6: Validating a number
+------------------------------
+
+.. code-block:: python
+
+    for text in ["7", "15", "abc"]:
+        if not text.isdigit():
+            print(text, "-> not a number")
+        elif 1 <= int(text) <= 10:
+            print(text, "-> valid")
+        else:
+            print(text, "-> out of range")
+
+**Output:**
+
+.. code-block:: text
+
+    7 -> valid
+    15 -> out of range
+    abc -> not a number
+
+
+Example 7: Conditional expression
+---------------------------------
+
+.. code-block:: python
+
+    for n in [4, 7]:
+        kind = "even" if n % 2 == 0 else "odd"
+        print(n, "is", kind)
+
+**Output:**
+
+.. code-block:: text
+
+    4 is even
+    7 is odd
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting the colon: ``if x > 5`` is a ``SyntaxError``.
+    - Using ``=`` instead of ``==`` in a condition.
+    - Giving ``else`` a condition: ``else x < 5:`` is a ``SyntaxError``. Use ``elif``.
+    - Writing ``if x == 1 or 2:``, which is always True. Write ``if x == 1 or x == 2:``.
+    - Comparing ``input()`` (a string) with a number without using ``int()``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    mark = int(input("Mark: "))
+    @@if@@ mark >= 85:
+        print("A")
+    @@elif@@ mark >= 70:
+        print("B")
+    @@else@@:
+        print("Keep trying")
+
+.. fillin::
+
+    # Write the output for x = 12
+    x = 12
+    if x > 20:
+        print("big")
+    elif x > 10:
+        print("medium")
+    else:
+        print("small")
+    # Output: @@medium@@
+
+    # Write the output for y = 5
+    y = 5
+    if y % 2 == 0:
+        print("even")
+    else:
+        print("odd")
+    # Output: @@odd@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the keywords and operators into the gaps to complete the ticket program.
+    :show-code:
+
+    age = int(input("Age: "))
+    is_student = input("Student? (y/n) ") == "y"
+    @@if@@ age < 5:
+        price = 0
+    @@elif@@ age >= 65 @@or@@ is_student:
+        price = 10
+    @@else@@:
+        price = 18
+    print("Price:", price)
+
+Code ordering
+-------------
+
+**Example 1:** Say if a number is positive, negative or zero.
+
+.. ordering::
+
+    number = int(input("Number: "))
+    if number > 0:
+        print("Positive")
+    elif number < 0:
+        print("Negative")
+    else:
+        print("Zero")
+
+----
+
+**Example 2:** Check a password with two tries.
+
+.. ordering::
+
+    password = "dragon"
+    guess = input("Password: ")
+    if guess == password:
+        print("Welcome")
+    else:
+        guess = input("Try again: ")
+        if guess == password:
+            print("Welcome")
+
+----
+
+**Example 3:** Nested check for a theme park ride.
+
+.. ordering::
+
+    height = 140
+    age = 10
+    if height >= 130:
+        if age >= 12:
+            print("Ride alone")
+        else:
+            print("Ride with an adult")
+    else:
+        print("Too short")
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``x = 15``. What is printed? ``if x > 10: print("A")`` then ``elif x > 5: print("B")``
+
+        [x] A | Correct! Only the first True branch runs.
+        [ ] B | Incorrect. x > 10 is checked first and is True.
+        [ ] A and B | Incorrect. elif stops after the first match.
+        [ ] Nothing | Incorrect.
+
+
+    .. multichoice::
+
+        How many ``else`` blocks can one ``if`` statement have?
+
+        [x] At most one | Correct!
+        [ ] As many as you like | Incorrect. That is elif.
+        [ ] Exactly two | Incorrect.
+        [ ] It must have one | Incorrect. else is optional.
+
+
+    .. multichoice::
+
+        Which line has an error?
+
+        [x] ``else age < 12:`` | Correct! else cannot have a condition.
+        [ ] ``elif age < 12:`` | Incorrect. This is correct.
+        [ ] ``if age < 12:`` | Incorrect. This is correct.
+        [ ] ``else:`` | Incorrect. This is correct.
+
+
+    .. multichoice::
+
+        ``mark = 90``. The code checks ``if mark >= 50`` first, then ``elif mark >= 85``. What happens?
+
+        [x] It says Pass, because the first True test wins | Correct! Put the highest test first.
+        [ ] It says Excellent | Incorrect. mark >= 50 is checked first.
+        [ ] It says both | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``n = 7``. What is ``"even" if n % 2 == 0 else "odd"``?
+
+        [x] "odd" | Correct!
+        [ ] "even" | Incorrect. 7 % 2 is 1.
+        [ ] True | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which condition is True only when ``n`` is from 1 to 10?
+
+        [x] ``1 <= n <= 10`` | Correct!
+        [ ] ``n >= 1 or n <= 10`` | Incorrect. Every number passes.
+        [ ] ``n == 1 or 10`` | Incorrect. This is always True.
+        [ ] ``1 < n < 10`` | Incorrect. This leaves out 1 and 10.
+
+
+    .. multichoice::
+
+        ``answer = input("Age? ")`` and the user types 12. Why is ``answer == 12`` False?
+
+        [x] input() gives the string "12", not the number 12 | Correct! Use int(answer) == 12.
+        [ ] 12 needs quotes on both sides | Incorrect. That would work, but the reason is the type.
+        [ ] == cannot compare numbers | Incorrect.
+        [ ] input() always gives 0 | Incorrect.
+
+
+    .. multichoice::
+
+        What is printed when ``a = 3`` and ``b = 8``?
+        ``if a > 5 and b > 5: print("both")`` ``elif a > 5 or b > 5: print("one")`` ``else: print("none")``
+
+        [x] one | Correct! b > 5 is True, so the or test is True.
+        [ ] both | Incorrect. a > 5 is False.
+        [ ] none | Incorrect.
+        [ ] both and one | Incorrect.

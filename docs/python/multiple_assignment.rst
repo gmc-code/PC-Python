@@ -15,6 +15,52 @@ Multiple Assignment in Python
     print(age)    # Output: 14
     print(score)  # Output: 95.5
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 34 30 36
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``a, b = 1, 2``
+        - ``x, y = 3, 7``
+        - ``x`` is 3, ``y`` is 7
+    *   - ``a, b, c = "A", "B", "C"``
+        - ``r, g, b = 255, 0, 128``
+        - one value for each name, in order
+    *   - ``a = b = c = value``
+        - ``wins = losses = 0``
+        - every name gets the same value
+    *   - ``a, b = b, a``
+        - ``x, y = y, x``
+        - swap two values
+    *   - ``a, b = list_or_tuple``
+        - ``w, h = (1920, 1080)``
+        - unpack a collection
+    *   - ``a, b = "hi"``
+        - ``first, second = "hi"``
+        - ``"h"`` and ``"i"`` (strings unpack too)
+    *   - ``a, b = func()``
+        - ``low, high = min_max(nums)``
+        - catch two returned values
+    *   - ``a, *rest = list``
+        - ``first, *others = [1, 2, 3]``
+        - ``first`` is 1, ``others`` is ``[2, 3]``
+    *   - ``a, _ = pair``
+        - ``name, _ = ("Ava", 13)``
+        - ``_`` means "I don't need this value"
+
+.. admonition:: Rules
+    :class: tip
+
+    - The number of names must **match** the number of values, unless one name has a ``*``.
+      ``a, b = 1, 2, 3`` gives ``ValueError: too many values to unpack``.
+    - Python works out the **whole right side first**, then assigns. That is why ``a, b = b, a`` swaps.
+    - ``a = b = []`` makes **both names share one list**. Use ``a, b = [], []`` for two separate lists.
+
 ----
 
 Assigning Multiple Values to Multiple Variables
@@ -47,7 +93,7 @@ Fill-in-the-Blanks (Cloze)
 
     1. In positional multiple assignment, Python assigns values from left to @@right@@.
     2. Python evaluates all expressions on the @@right@@ side of the `=` sign before assigning values.
-    3. You can swap two variables `a` and `b` in one line using the syntax @@a, b = b, a@@.
+    3. Writing ``a, b = b, a`` will @@swap@@ the values of `a` and `b` in one line.
     4. Multiple variable names on the left side of an assignment must be separated by @@commas@@.
     5. The number of variables on the left must @@match@@ the number of values on the right when assigning multiple values.
 
@@ -157,7 +203,7 @@ Multiple Choice Questions
 
         What is the result of ``m, n = 10, 20; m, n = m * 2, n / 2; print(m, n)``?
 
-        [x] 20 10.0 | Correct! m becomes 10 * 2 = 20; n becomes 20 / 2 = 10.0 (float division).
+        [x] 20 10.0 | Correct! m becomes 10 ``*`` 2 = 20; n becomes 20 / 2 = 10.0 (float division).
         [ ] 20 10 | Incorrect. Standard division / always returns a float type in Python 3.
         [ ] 10 20 | Incorrect. Reassignment updates both values.
         [ ] ValueError | Incorrect. Counts match correctly.
@@ -189,7 +235,7 @@ Multiple Choice Questions
 
         [x] x = 12, y = 10 | Correct! Right-hand expressions evaluate to 12 and 10 before positional assignment.
         [ ] x = 10, y = 5 | Incorrect. Mathematical expressions are evaluated first.
-        [ ] x = 12, y = 2 | Incorrect. 5 * 2 evaluates to 10.
+        [ ] x = 12, y = 2 | Incorrect. 5 ``*`` 2 evaluates to 10.
         [ ] SyntaxError | Incorrect. Expressions inside multiple assignments are completely valid.
 
 ----
@@ -341,7 +387,7 @@ Multiple Choice Questions
 
         What is output by ``a = b = c = 2 * 4; print(a)``?
 
-        [x] 8 | Correct! Expression 2 * 4 evaluates to 8 first, assigning 8 to c, b, and a.
+        [x] 8 | Correct! Expression 2 ``*`` 4 evaluates to 8 first, assigning 8 to c, b, and a.
         [ ] 2 | Incorrect. Mathematical expression evaluates fully first.
         [ ] 4 | Incorrect. Expression result is 8.
         [ ] 24 | Incorrect. Multiplication yields 8.
@@ -546,3 +592,308 @@ Multiple Choice Questions
         [ ] It speeds up internet downloading | Incorrect. Unpacking affects code syntax in memory.
         [ ] It automatically prints variables to the console | Incorrect. Console output requires print().
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`multiple_assignment_examples.py <pythonfiles/multiple_assignment_examples.py>`
+
+Example 1: Several values at once
+---------------------------------
+
+.. code-block:: python
+
+    name, age, year_level = "Noah", 13, 8
+    print(name)
+    print(age)
+    print(year_level)
+
+**Output:**
+
+.. code-block:: text
+
+    Noah
+    13
+    8
+
+
+Example 2: The same value for several variables
+-----------------------------------------------
+
+.. code-block:: python
+
+    red_score = blue_score = green_score = 0
+    blue_score += 5
+    print(red_score, blue_score, green_score)
+
+**Output:**
+
+.. code-block:: text
+
+    0 5 0
+
+
+Example 3: Swapping
+-------------------
+
+.. code-block:: python
+
+    left = "rock"
+    right = "paper"
+    left, right = right, left
+    print(left, right)
+
+**Output:**
+
+.. code-block:: text
+
+    paper rock
+
+
+Example 4: Fibonacci numbers
+----------------------------
+
+| Each new number is the sum of the two before it. Multiple assignment updates both at the same time.
+
+.. code-block:: python
+
+    a, b = 0, 1
+    for _ in range(10):
+        print(a, end=" ")
+        a, b = b, a + b
+    print()
+
+**Output:**
+
+.. code-block:: text
+
+    0 1 1 2 3 5 8 13 21 34 
+
+
+Example 5: Unpacking a list and a string
+----------------------------------------
+
+.. code-block:: python
+
+    dob = [14, 3, 2012]
+    day, month, year = dob
+    print(f"Born on day {day} of month {month} in {year}")
+
+    first, middle, last = "Joe"
+    print(first, middle, last)
+
+**Output:**
+
+.. code-block:: text
+
+    Born on day 14 of month 3 in 2012
+    J o e
+
+
+Example 6: Catching values returned from a function
+---------------------------------------------------
+
+.. code-block:: python
+
+    def divide(a, b):
+        return a // b, a % b
+
+    whole, remainder = divide(23, 5)
+    print(whole, "remainder", remainder)
+
+**Output:**
+
+.. code-block:: text
+
+    4 remainder 3
+
+
+Example 7: Sharing trap with lists
+----------------------------------
+
+.. code-block:: python
+
+    team_a = team_b = []          # one list, two names
+    team_a.append("Ava")
+    print(team_b)
+
+    team_c, team_d = [], []       # two separate lists
+    team_c.append("Ben")
+    print(team_d)
+
+**Output:**
+
+.. code-block:: text
+
+    ['Ava']
+    []
+
+
+Example 8: Wrong number of values
+---------------------------------
+
+.. code-block:: python
+
+    try:
+        x, y = 1, 2, 3
+    except ValueError as error:
+        print("Error:", error)
+
+**Output:**
+
+.. code-block:: text
+
+    Error: too many values to unpack (expected 2)
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Give x the value 4 and y the value 9 in one line
+    x, y = 4@@,@@ 9
+
+    # Swap x and y
+    x, y = @@y@@, @@x@@
+
+    # Set a, b and c all to 0
+    a = b = c = @@0@@
+
+    # Unpack the tuple into width and height
+    width, height = @@size@@
+
+.. fillin::
+
+    a, b, c = 1, 2, 3
+    print(b)            # @@2@@
+    a, c = c, a
+    print(a)            # @@3@@
+    print(c)            # @@1@@
+    p = q = 7
+    q += 1
+    print(p)            # @@7@@
+    print(q)            # @@8@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the program.
+    :show-code:
+
+    first, second = "gold", @@"silver"@@
+    first, second = @@second@@, first
+    total = count = @@0@@
+    for n in [3, 6, 9]:
+        total, count = total + n, count @@+@@ 1
+    print(first, second, total, count)
+
+Code ordering
+-------------
+
+**Example 1:** Swap two variables and print them.
+
+.. ordering::
+
+    a, b = 10, 20
+    print(a, b)
+    a, b = b, a
+    print(a, b)
+
+----
+
+**Example 2:** Print the first 6 Fibonacci numbers.
+
+.. ordering::
+
+    a, b = 0, 1
+    for _ in range(6):
+        print(a)
+        a, b = b, a + b
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``x, y = 5, 8``. What is ``y``?
+
+        [x] 8 | Correct! Values are matched left to right.
+        [ ] 5 | Incorrect. That is x.
+        [ ] (5, 8) | Incorrect.
+        [ ] 13 | Incorrect.
+
+
+    .. multichoice::
+
+        ``a, b = 1, 2`` then ``a, b = b, a``. What is ``a``?
+
+        [x] 2 | Correct! The values were swapped.
+        [ ] 1 | Incorrect.
+        [ ] 3 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``a, b = 1, 2, 3`` cause?
+
+        [x] ValueError: too many values to unpack | Correct!
+        [ ] a is 1 and b is (2, 3) | Incorrect. That needs ``*b``.
+        [ ] a is 1 and b is 2 | Incorrect. Python does not ignore the extra value.
+        [ ] Nothing | Incorrect.
+
+
+    .. multichoice::
+
+        ``x = y = 4`` then ``y = 10``. What is ``x``?
+
+        [x] 4 | Correct! Giving y a new number does not change x.
+        [ ] 10 | Incorrect.
+        [ ] 14 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``p, q = "ok"``. What is ``q``?
+
+        [x] "k" | Correct! A string unpacks one character per name.
+        [ ] "ok" | Incorrect.
+        [ ] "o" | Incorrect. That is p.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``a = b = []`` then ``a.append(1)``. What is ``b``?
+
+        [x] [1] | Correct! a and b are the same list.
+        [ ] [] | Incorrect. They share one list.
+        [ ] 1 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``_`` mean in ``name, _ = ("Ava", 13)``?
+
+        [x] A placeholder for a value we do not need | Correct!
+        [ ] It deletes the value | Incorrect. The value is still stored in _.
+        [ ] It is a syntax error | Incorrect.
+        [ ] It means "any number of values" | Incorrect. That is ``*``.

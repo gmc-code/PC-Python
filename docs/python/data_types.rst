@@ -16,6 +16,86 @@ Python Data Types
     # Check the data type of a variable using type()
     print(type(age))  # Output: <class 'int'>
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 18 30 22 30
+    :header-rows: 1
+
+    *   - **Type**
+        - **Example**
+        - **Mutable?**
+        - **Use it for**
+    *   - ``int``
+        - ``13``, ``-4``, ``0``
+        - n/a
+        - Whole numbers: counts, ages, scores
+    *   - ``float``
+        - ``3.14``, ``-0.5``, ``2.0``
+        - n/a
+        - Decimals: money, measurements
+    *   - ``str``
+        - ``"hello"``, ``'42'``
+        - No
+        - Text
+    *   - ``bool``
+        - ``True``, ``False``
+        - n/a
+        - Yes/no answers
+    *   - ``NoneType``
+        - ``None``
+        - n/a
+        - "No value yet"
+    *   - ``list``
+        - ``[1, 2, 3]``
+        - Yes
+        - An ordered collection you can change
+    *   - ``tuple``
+        - ``(1, 2, 3)``
+        - No
+        - An ordered collection that stays fixed
+    *   - ``dict``
+        - ``{"name": "Ava", "age": 13}``
+        - Yes
+        - Key: value pairs
+    *   - ``set``
+        - ``{1, 2, 3}``
+        - Yes
+        - Unique items with no order
+
+.. list-table:: Checking and converting types
+    :widths: 32 32 36
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``type(x)``
+        - ``type("hi")``
+        - ``<class 'str'>``
+    *   - ``isinstance(x, type)``
+        - ``isinstance(5, int)``
+        - ``True``
+    *   - ``int(x)``
+        - ``int("7")``, ``int(7.9)``
+        - ``7``, ``7`` (cuts off the decimal)
+    *   - ``float(x)``
+        - ``float("2.5")``, ``float(3)``
+        - ``2.5``, ``3.0``
+    *   - ``str(x)``
+        - ``str(42)``
+        - ``"42"``
+    *   - ``bool(x)``
+        - ``bool(0)``
+        - ``False``
+    *   - ``list(x)``
+        - ``list("abc")``
+        - ``['a', 'b', 'c']``
+    *   - ``tuple(x)`` / ``set(x)``
+        - ``set([1, 1, 2])``
+        - ``{1, 2}``
+
 ----
 
 Basic Data Types (int, float, str, bool)
@@ -502,7 +582,7 @@ Multiple Choice Questions
         Which statement about ``str(100)`` is TRUE?
 
         [x] It returns the string "100" | Correct! str() wraps numeric values into string representation.
-        [ ] It calculates 100 * 100 | Incorrect. Performing string conversion does not execute math.
+        [ ] It calculates 100 ``*`` 100 | Incorrect. Performing string conversion does not execute math.
         [ ] It raises a TypeError | Incorrect. Standard type casting operation.
         [ ] It returns integer 100 | Incorrect. Result data type is str.
 
@@ -556,4 +636,324 @@ Multiple Choice Questions
         [ ] 0 and 1 | Incorrect. True maps to 1, False maps to 0.
         [ ] ValueError | Incorrect. Boolean to integer conversion is supported natively.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`data_types_examples.py <pythonfiles/data_types_examples.py>`
+
+Example 1: Checking types
+-------------------------
+
+.. code-block:: python
+
+    values = [42, 3.5, "42", True, None, [1, 2], (1, 2), {"a": 1}, {1, 2}]
+    for v in values:
+        print(repr(v), "is", type(v).__name__)
+
+**Output:**
+
+.. code-block:: text
+
+    42 is int
+    3.5 is float
+    '42' is str
+    True is bool
+    None is NoneType
+    [1, 2] is list
+    (1, 2) is tuple
+    {'a': 1} is dict
+    {1, 2} is set
+
+
+Example 2: Why types matter
+---------------------------
+
+| The same operator does different things with different types.
+
+.. code-block:: python
+
+    print(5 + 5)
+    print("5" + "5")
+    print(5 * 3)
+    print("5" * 3)
+
+**Output:**
+
+.. code-block:: text
+
+    10
+    55
+    15
+    555
+
+
+Example 3: Converting input
+---------------------------
+
+| ``input()`` always returns a ``str``. Convert it before doing maths.
+
+.. code-block:: python
+
+    text = "17"            # pretend the user typed 17
+    print(text + "1")
+    number = int(text)
+    print(number + 1)
+
+    price = float("4.95")
+    print(price * 2)
+
+**Output:**
+
+.. code-block:: text
+
+    171
+    18
+    9.9
+
+
+Example 4: int() cuts off, round() rounds
+-----------------------------------------
+
+.. code-block:: python
+
+    print(int(7.9))
+    print(round(7.9))
+    print(int(-2.7))
+    print(round(2.567, 1))
+
+**Output:**
+
+.. code-block:: text
+
+    7
+    8
+    -2
+    2.6
+
+
+Example 5: Choosing the right collection
+----------------------------------------
+
+.. code-block:: python
+
+    # list: order matters and it can change
+    queue = ["Ava", "Ben"]
+    queue.append("Cara")
+
+    # tuple: fixed values, like coordinates
+    point = (3, 5)
+
+    # dict: look up a value by its key
+    ages = {"Ava": 13, "Ben": 14}
+
+    # set: remove duplicates
+    colours = set(["red", "blue", "red"])
+
+    print(queue)
+    print(point)
+    print(ages["Ben"])
+    print(len(colours))
+
+**Output:**
+
+.. code-block:: text
+
+    ['Ava', 'Ben', 'Cara']
+    (3, 5)
+    14
+    2
+
+
+Example 6: Conversions that fail
+--------------------------------
+
+.. code-block:: python
+
+    try:
+        int("hello")
+    except ValueError:
+        print("'hello' cannot be turned into an int")
+
+    try:
+        int("3.5")
+    except ValueError:
+        print("'3.5' needs float() first")
+
+    print(int(float("3.5")))
+
+**Output:**
+
+.. code-block:: text
+
+    'hello' cannot be turned into an int
+    '3.5' needs float() first
+    3
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``"10" + 5`` is a ``TypeError``. Convert one side first.
+    - ``int("3.5")`` is a ``ValueError``. Use ``float()`` for decimals.
+    - ``{}`` makes an empty **dictionary**, not an empty set. Use ``set()``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the type
+----------------
+
+.. fillin::
+
+    # Write the type: int, float, str, bool, list, tuple, dict or set
+    age = 14                       # @@int@@
+    height = 1.62                  # @@float@@
+    name = "Kai"                   # @@str@@
+    is_ready = False               # @@bool@@
+    marks = [7, 9, 6]              # @@list@@
+    point = (2, 8)                 # @@tuple@@
+    pet = {"name": "Rex"}          # @@dict@@
+    unique = {3, 6, 9}             # @@set@@
+
+.. fillin::
+
+    # Write what is printed
+    print(int("8") + 2)        # @@10@@
+    print("8" + "2")           # @@82@@
+    print(float(4))            # @@4.0@@
+    print(int(9.99))           # @@9@@
+    print(str(5) * 2)          # @@55@@
+    print(bool(0))             # @@False@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the conversion functions into the gaps.
+    :show-code:
+
+    age_text = "13"
+    age = @@int@@(age_text)
+    height = @@float@@("1.55")
+    message = "I am " + @@str@@(age)
+    letters = @@list@@("cat")
+    unique = @@set@@([1, 1, 2])
+    print(message, height, letters, unique)
+
+Code ordering
+-------------
+
+**Example 1:** Convert input to a number and use it.
+
+.. ordering::
+
+    text = input("How many apples? ")
+    apples = int(text)
+    cost = apples * 0.5
+    print("Cost: $" + str(cost))
+
+----
+
+**Example 2:** Check a value's type before using it.
+
+.. ordering::
+
+    value = 12
+    if isinstance(value, int):
+        print("Whole number")
+    else:
+        print("Not an int")
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What type is ``"3.14"``?
+
+        [x] str | Correct! The quotes make it a string.
+        [ ] float | Incorrect. It has quotes.
+        [ ] int | Incorrect.
+        [ ] bool | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``print("3" * 2)`` display?
+
+        [x] 33 | Correct! A string times a number repeats it.
+        [ ] 6 | Incorrect. "3" is a string, not a number.
+        [ ] 32 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``int(5.8)`` give?
+
+        [x] 5 | Correct! int() cuts off the decimal part.
+        [ ] 6 | Incorrect. int() does not round.
+        [ ] 5.8 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which collection cannot be changed after it is made?
+
+        [x] tuple | Correct! Tuples are immutable.
+        [ ] list | Incorrect. Lists can be changed.
+        [ ] dict | Incorrect. Dictionaries can be changed.
+        [ ] set | Incorrect. Sets can be changed.
+
+
+    .. multichoice::
+
+        What does ``type({})`` give?
+
+        [x] <class 'dict'> | Correct! Empty curly brackets make a dictionary.
+        [ ] <class 'set'> | Incorrect. Use set() for an empty set.
+        [ ] <class 'list'> | Incorrect.
+        [ ] <class 'tuple'> | Incorrect.
+
+
+    .. multichoice::
+
+        Which line causes a ``ValueError``?
+
+        [x] ``int("hello")`` | Correct! "hello" is not a number.
+        [ ] ``int("12")`` | Incorrect. This works.
+        [ ] ``float("2.5")`` | Incorrect. This works.
+        [ ] ``str(99)`` | Incorrect. This works.
+
+
+    .. multichoice::
+
+        Which type is best for storing a student's name with their mark, e.g. Ava → 87?
+
+        [x] dict | Correct! Key: value pairs like {"Ava": 87}.
+        [ ] set | Incorrect. Sets do not store pairs.
+        [ ] int | Incorrect.
+        [ ] bool | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``len(set([2, 2, 3, 3, 3]))`` give?
+
+        [x] 2 | Correct! A set keeps only unique values: {2, 3}.
+        [ ] 5 | Incorrect. Duplicates are removed.
+        [ ] 3 | Incorrect.
+        [ ] Error | Incorrect.

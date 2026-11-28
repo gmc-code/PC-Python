@@ -21,6 +21,74 @@ Python Classes & Objects
     my_dog = Dog("Buddy", 3)
     my_dog.bark()  # Output: Buddy says Woof!
 
+Syntax Summary
+==============
+
+.. code-block:: python
+
+    class Dog:                              # class names use CapitalWords
+        species = "Canis familiaris"        # class attribute: shared by every Dog
+
+        def __init__(self, name, age):      # runs when a new Dog is made
+            self.name = name                # instance attributes: each Dog has its own
+            self.age = age
+
+        def bark(self):                     # a method: a function inside a class
+            return f"{self.name} says woof!"
+
+    rex = Dog("Rex", 3)                     # make an object (an instance)
+    print(rex.name)                         # read an attribute
+    rex.age = 4                             # change an attribute
+    print(rex.bark())                       # call a method
+
+    class Puppy(Dog):                       # inheritance: Puppy gets everything Dog has
+        def bark(self):                     # override a method
+            return f"{self.name} says yip!"
+
+.. list-table::
+    :widths: 30 34 36
+    :header-rows: 1
+
+    *   - **Term / syntax**
+        - **Example**
+        - **Meaning**
+    *   - ``class Name:``
+        - ``class Car:``
+        - A blueprint for making objects
+    *   - Object / instance
+        - ``my_car = Car("Mazda")``
+        - One thing made from the class
+    *   - ``__init__(self, ...)``
+        - ``def __init__(self, make):``
+        - The constructor: sets up a new object
+    *   - ``self``
+        - ``self.make = make``
+        - The object the method is working on
+    *   - Attribute
+        - ``my_car.make``
+        - A variable that belongs to an object
+    *   - Method
+        - ``my_car.drive(10)``
+        - A function that belongs to an object
+    *   - ``__str__(self)``
+        - ``print(my_car)``
+        - Controls what ``print()`` shows
+    *   - ``class Child(Parent):``
+        - ``class Truck(Car):``
+        - Inheritance: the child gets the parent's attributes and methods
+    *   - ``super().__init__(...)``
+        - ``super().__init__(make)``
+        - Run the parent's ``__init__``
+    *   - ``isinstance(obj, Class)``
+        - ``isinstance(my_car, Car)``
+        - ``True`` if the object was made from that class (or a child of it)
+
+.. admonition:: Class vs object
+    :class: tip
+
+    A **class** is like a cookie cutter; each **object** is a cookie made with it.
+    Every cookie has the same shape (methods) but can have its own icing (attribute values).
+
 ----
 
 Classes, Objects, and Attributes
@@ -639,5 +707,375 @@ Multiple Choice Questions
         [ ] Neither class inherits from the other | Incorrect. Parent-child relationship is declared.
         [ ] Both classes are identical built-in modules | Incorrect. They are custom classes.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`classes_examples.py <pythonfiles/classes_examples.py>`
+
+Example 1: A Student class
+--------------------------
+
+.. code-block:: python
+
+    class Student:
+        def __init__(self, name, year):
+            self.name = name
+            self.year = year
+            self.marks = []
+
+        def add_mark(self, mark):
+            self.marks.append(mark)
+
+        def average(self):
+            if len(self.marks) == 0:
+                return 0
+            return sum(self.marks) / len(self.marks)
+
+    ava = Student("Ava", 8)
+    ava.add_mark(80)
+    ava.add_mark(90)
+    print(ava.name, "Year", ava.year)
+    print("Average:", ava.average())
+
+**Output:**
+
+.. code-block:: text
+
+    Ava Year 8
+    Average: 85.0
 
 
+Example 2: Each object has its own attributes
+---------------------------------------------
+
+.. code-block:: python
+
+    class Counter:
+        def __init__(self):
+            self.count = 0
+
+        def click(self):
+            self.count += 1
+
+    a = Counter()
+    b = Counter()
+    a.click()
+    a.click()
+    b.click()
+    print(a.count, b.count)
+
+**Output:**
+
+.. code-block:: text
+
+    2 1
+
+
+Example 3: __str__ for nice printing
+------------------------------------
+
+.. code-block:: python
+
+    class Book:
+        def __init__(self, title, author):
+            self.title = title
+            self.author = author
+
+        def __str__(self):
+            return f"'{self.title}' by {self.author}"
+
+    book = Book("Holes", "Louis Sachar")
+    print(book)
+
+**Output:**
+
+.. code-block:: text
+
+    'Holes' by Louis Sachar
+
+
+Example 4: A bank account with rules
+------------------------------------
+
+.. code-block:: python
+
+    class BankAccount:
+        def __init__(self, owner, balance=0):
+            self.owner = owner
+            self.balance = balance
+
+        def deposit(self, amount):
+            if amount > 0:
+                self.balance += amount
+
+        def withdraw(self, amount):
+            if amount > self.balance:
+                print("Not enough money!")
+            else:
+                self.balance -= amount
+
+    acc = BankAccount("Leo", 50)
+    acc.deposit(20)
+    acc.withdraw(100)
+    acc.withdraw(30)
+    print(acc.owner, acc.balance)
+
+**Output:**
+
+.. code-block:: text
+
+    Not enough money!
+    Leo 40
+
+
+Example 5: A list of objects
+----------------------------
+
+.. code-block:: python
+
+    class Planet:
+        def __init__(self, name, moons):
+            self.name = name
+            self.moons = moons
+
+    planets = [Planet("Earth", 1), Planet("Mars", 2), Planet("Jupiter", 95)]
+    for p in planets:
+        print(f"{p.name} has {p.moons} moon(s)")
+
+    most = max(planets, key=lambda p: p.moons)
+    print("Most moons:", most.name)
+
+**Output:**
+
+.. code-block:: text
+
+    Earth has 1 moon(s)
+    Mars has 2 moon(s)
+    Jupiter has 95 moon(s)
+    Most moons: Jupiter
+
+
+Example 6: Inheritance and super()
+----------------------------------
+
+.. code-block:: python
+
+    class Animal:
+        def __init__(self, name):
+            self.name = name
+
+        def speak(self):
+            return "..."
+
+        def introduce(self):
+            return f"I am {self.name} and I say {self.speak()}"
+
+    class Cat(Animal):
+        def speak(self):
+            return "meow"
+
+    class Parrot(Animal):
+        def __init__(self, name, word):
+            super().__init__(name)
+            self.word = word
+
+        def speak(self):
+            return self.word
+
+    for pet in [Cat("Tom"), Parrot("Polly", "hello")]:
+        print(pet.introduce())
+
+**Output:**
+
+.. code-block:: text
+
+    I am Tom and I say meow
+    I am Polly and I say hello
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting ``self`` as the first parameter of a method gives a ``TypeError`` when you call it.
+    - Writing ``name = name`` instead of ``self.name = name`` inside ``__init__``; the value is not saved.
+    - Misspelling ``__init__`` (two underscores on each side).
+    - Calling a method without brackets: ``acc.deposit`` instead of ``acc.deposit(10)``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    @@class@@ Pet:
+        def @@__init__@@(self, name, sound):
+            @@self@@.name = name
+            self.sound = sound
+
+        def speak(@@self@@):
+            return self.name + " says " + self.sound
+
+    rex = @@Pet@@("Rex", "woof")
+    print(rex.@@speak@@())
+
+.. fillin::
+
+    class Box:
+        def __init__(self, size):
+            self.size = size
+
+        def grow(self):
+            self.size = self.size * 2
+
+    a = Box(3)
+    b = Box(5)
+    a.grow()
+    print(a.size)      # @@6@@
+    print(b.size)      # @@5@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the Rectangle class.
+    :show-code:
+
+    class Rectangle:
+        def __init__(@@self@@, width, height):
+            self.width = width
+            self.@@height@@ = height
+
+        def area(self):
+            @@return@@ self.width * self.height
+
+    class Square(@@Rectangle@@):
+        def __init__(self, side):
+            @@super@@().__init__(side, side)
+
+    print(Square(4).area())
+
+Code ordering
+-------------
+
+**Example 1:** Make a class, create an object and call a method.
+
+.. ordering::
+
+    class Light:
+        def __init__(self):
+            self.is_on = False
+        def switch(self):
+            self.is_on = not self.is_on
+    lamp = Light()
+    lamp.switch()
+    print(lamp.is_on)
+
+----
+
+**Example 2:** A child class that overrides a method.
+
+.. ordering::
+
+    class Vehicle:
+        def wheels(self):
+            return 4
+    class Bike(Vehicle):
+        def wheels(self):
+            return 2
+    print(Bike().wheels())
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What is an object?
+
+        [x] One instance made from a class | Correct!
+        [ ] The blueprint for making things | Incorrect. That is a class.
+        [ ] A type of loop | Incorrect.
+        [ ] A function with no parameters | Incorrect.
+
+
+    .. multichoice::
+
+        When does ``__init__`` run?
+
+        [x] Automatically, when a new object is created | Correct!
+        [ ] Only when you call obj.__init__() | Incorrect.
+        [ ] When the program ends | Incorrect.
+        [ ] When you print the object | Incorrect. That uses ``__str__``.
+
+
+    .. multichoice::
+
+        What does ``self`` refer to inside a method?
+
+        [x] The object the method was called on | Correct!
+        [ ] The class itself | Incorrect.
+        [ ] The parent class | Incorrect.
+        [ ] The last object created | Incorrect.
+
+
+    .. multichoice::
+
+        ``class Cat(Animal):`` means...
+
+        [x] Cat inherits from Animal | Correct!
+        [ ] Animal inherits from Cat | Incorrect.
+        [ ] Cat is an attribute of Animal | Incorrect.
+        [ ] Cat calls Animal once | Incorrect.
+
+
+    .. multichoice::
+
+        Two ``Counter`` objects are made. One is clicked 3 times. What is the other one's count?
+
+        [x] 0 | Correct! Each object has its own attributes.
+        [ ] 3 | Incorrect. Attributes made with self belong to one object.
+        [ ] 6 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method controls what ``print(obj)`` shows?
+
+        [x] ``__str__`` | Correct!
+        [ ] ``__init__`` | Incorrect.
+        [ ] ``print`` | Incorrect.
+        [ ] ``show`` | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``super().__init__(name)`` do inside a child class?
+
+        [x] Runs the parent class's ``__init__`` | Correct!
+        [ ] Creates a new parent object | Incorrect.
+        [ ] Deletes the parent class | Incorrect.
+        [ ] Makes the child the parent | Incorrect.
+
+
+    .. multichoice::
+
+        Which is the correct way to call the ``drive`` method of ``car``?
+
+        [x] ``car.drive()`` | Correct!
+        [ ] ``drive.car()`` | Incorrect.
+        [ ] ``car.drive`` | Incorrect. Without brackets the method is not called.
+        [ ] ``Car.drive`` | Incorrect.

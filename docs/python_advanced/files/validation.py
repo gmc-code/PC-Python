@@ -1,4 +1,9 @@
-# vce validation
+"""Age validation: existence, type and range checks.
+
+1. strip() removes spaces, then an empty string means nothing was entered (existence).
+2. isdigit() checks that only digits were typed (type).
+3. 0 <= age <= 120 checks the value is realistic (range).
+"""
 
 age_input = input("Enter your age: ").strip()
 
@@ -12,6 +17,3 @@ else:
         print(f"Age accepted: {age}")
     else:
         print("Error: Age must be between 0 and 120.")
-
-
-

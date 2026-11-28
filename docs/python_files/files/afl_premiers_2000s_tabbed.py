@@ -1,12 +1,17 @@
+"""Copy two columns of afl_premiers_2000s.csv into a tab-separated file using csv.DictWriter.
+
+The data files are found in the same folder as this script, so it works
+wherever it is run from.
+"""
 import csv
+from pathlib import Path
 
-# csv_path = 'files/afl_premiers_2000s.csv'
-# csv_path2 = 'files/afl_premiers_2000s_tabbed.csv'
+HERE = Path(__file__).parent   # the folder this script is in
 
-csv_path = 'docs/python_files/files/afl_premiers_2000s.csv'
-csv_path2 = 'docs/python_files/files/afl_premiers_2000s_tabbed.csv'
+csv_path = HERE / "afl_premiers_2000s.csv"
+csv_path2 = HERE / "afl_premiers_2000s_tabbed.csv"
 
-with open(csv_path, 'r') as csv_file:
+with open(csv_path, 'r', newline='') as csv_file:
     csv_reader = csv.DictReader(csv_file)
 
     with open(csv_path2, 'w', newline='') as new_file:

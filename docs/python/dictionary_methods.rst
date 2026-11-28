@@ -17,6 +17,72 @@ Python Dictionary Methods
     # Accessing values safely using .get()
     print(student.get("name"))  # Output: Alex
 
+Syntax Summary
+==============
+
+``d = {"a": 1, "b": 2}`` is used in the examples below.
+
+.. list-table::
+    :widths: 30 34 36
+    :header-rows: 1
+
+    *   - **Method**
+        - **Example**
+        - **Result / meaning**
+    *   - ``.keys()``
+        - ``list(d.keys())``
+        - ``['a', 'b']``
+    *   - ``.values()``
+        - ``list(d.values())``
+        - ``[1, 2]``
+    *   - ``.items()``
+        - ``list(d.items())``
+        - ``[('a', 1), ('b', 2)]``
+    *   - ``.get(key)``
+        - ``d.get("z")``
+        - ``None`` (no error if missing)
+    *   - ``.get(key, default)``
+        - ``d.get("z", 0)``
+        - ``0``
+    *   - ``.update(other)``
+        - ``d.update({"b": 9, "c": 3})``
+        - Changes ``"b"``, adds ``"c"``
+    *   - ``.pop(key)``
+        - ``d.pop("a")``
+        - Removes ``"a"`` and returns ``1``
+    *   - ``.pop(key, default)``
+        - ``d.pop("z", None)``
+        - Returns ``None`` instead of a ``KeyError``
+    *   - ``.popitem()``
+        - ``d.popitem()``
+        - Removes and returns the **last** pair added
+    *   - ``.setdefault(key, value)``
+        - ``d.setdefault("c", 0)``
+        - Adds ``"c": 0`` only if ``"c"`` is missing
+    *   - ``.copy()``
+        - ``backup = d.copy()``
+        - A separate copy
+    *   - ``.clear()``
+        - ``d.clear()``
+        - Empties the dictionary: ``{}``
+    *   - ``dict.fromkeys(keys, value)``
+        - ``dict.fromkeys(["x", "y"], 0)``
+        - ``{'x': 0, 'y': 0}``
+    *   - ``sorted(d)``
+        - ``sorted({"b": 1, "a": 2})``
+        - ``['a', 'b']`` (sorted keys)
+    *   - ``max(d, key=d.get)``
+        - ``max(scores, key=scores.get)``
+        - The key with the biggest value
+
+.. admonition:: Which one should I use?
+    :class: tip
+
+    - Reading a value that might be missing → ``.get()``
+    - Adding or changing several values at once → ``.update()``
+    - Removing a value **and** using it → ``.pop()``
+    - Looping over keys and values together → ``.items()``
+
 ----
 
 Accessing Keys, Values, and Items
@@ -556,5 +622,309 @@ Multiple Choice Questions
         [ ] .pop() | Incorrect. Takes key name and optional default.
         [ ] .items() | Incorrect. Takes no arguments.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`dictionary_methods_examples.py <pythonfiles/dictionary_methods_examples.py>`
+
+Example 1: keys(), values() and items()
+---------------------------------------
+
+.. code-block:: python
+
+    stock = {"apples": 12, "pears": 5, "plums": 0}
+
+    print(list(stock.keys()))
+    print(list(stock.values()))
+    print(list(stock.items()))
+    print("Total fruit:", sum(stock.values()))
+
+**Output:**
+
+.. code-block:: text
+
+    ['apples', 'pears', 'plums']
+    [12, 5, 0]
+    [('apples', 12), ('pears', 5), ('plums', 0)]
+    Total fruit: 17
 
 
+Example 2: get() with a default
+-------------------------------
+
+.. code-block:: python
+
+    nicknames = {"Robert": "Bob", "Elizabeth": "Liz"}
+
+    for name in ["Robert", "Priya"]:
+        nick = nicknames.get(name, name)   # use the real name if there is no nickname
+        print(name, "->", nick)
+
+**Output:**
+
+.. code-block:: text
+
+    Robert -> Bob
+    Priya -> Priya
+
+
+Example 3: update()
+-------------------
+
+.. code-block:: python
+
+    settings = {"volume": 5, "theme": "light"}
+    settings.update({"theme": "dark", "language": "English"})
+    print(settings)
+
+**Output:**
+
+.. code-block:: text
+
+    {'volume': 5, 'theme': 'dark', 'language': 'English'}
+
+
+Example 4: pop() and popitem()
+------------------------------
+
+.. code-block:: python
+
+    orders = {"A1": "pizza", "A2": "pasta", "A3": "salad"}
+
+    served = orders.pop("A1")
+    print("Served:", served)
+    print(orders.pop("Z9", "no such order"))
+
+    last = orders.popitem()
+    print("Last order:", last)
+    print("Left:", orders)
+
+**Output:**
+
+.. code-block:: text
+
+    Served: pizza
+    no such order
+    Last order: ('A3', 'salad')
+    Left: {'A2': 'pasta'}
+
+
+Example 5: setdefault() to group items
+--------------------------------------
+
+.. code-block:: python
+
+    animals = [("dog", "mammal"), ("frog", "amphibian"), ("cat", "mammal"), ("eagle", "bird")]
+    groups = {}
+    for animal, group in animals:
+        groups.setdefault(group, []).append(animal)
+    print(groups)
+
+**Output:**
+
+.. code-block:: text
+
+    {'mammal': ['dog', 'cat'], 'amphibian': ['frog'], 'bird': ['eagle']}
+
+
+Example 6: Sorting a dictionary for display
+-------------------------------------------
+
+.. code-block:: python
+
+    scores = {"Cara": 78, "Ava": 92, "Ben": 85}
+
+    for name in sorted(scores):
+        print(name, scores[name])
+
+    winner = max(scores, key=scores.get)
+    print("Winner:", winner)
+
+**Output:**
+
+.. code-block:: text
+
+    Ava 92
+    Ben 85
+    Cara 78
+    Winner: Ava
+
+
+Example 7: copy() vs sharing
+----------------------------
+
+.. code-block:: python
+
+    original = {"x": 1}
+    shared = original
+    copied = original.copy()
+
+    original["x"] = 99
+    print(shared)
+    print(copied)
+
+**Output:**
+
+.. code-block:: text
+
+    {'x': 99}
+    {'x': 1}
+
+
+----
+
+Extra Practice
+==============
+
+Fill in the method
+------------------
+
+.. fillin::
+
+    marks = {"Ava": 80, "Ben": 70}
+
+    # Get Cara's mark, or 0 if missing
+    m = marks.@@get@@("Cara", 0)
+
+    # Add Cara and change Ben in one step
+    marks.@@update@@({"Ben": 75, "Cara": 88})
+
+    # Remove Ava and keep her mark
+    ava = marks.@@pop@@("Ava")
+
+    # A list of just the marks
+    all_marks = list(marks.@@values@@())
+
+    # Empty the dictionary
+    marks.@@clear@@()
+
+.. fillin::
+
+    d = {"x": 5, "y": 10}
+    print(len(d.keys()))         # @@2@@
+    print(sum(d.values()))       # @@15@@
+    print(d.get("z", -1))        # @@-1@@
+    print(d.pop("x"))            # @@5@@
+    print(len(d))                # @@1@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the methods into the gaps to complete the library program.
+    :show-code:
+
+    loans = {"Holes": "Mia", "Wonder": "Leo"}
+    loans.@@update@@({"Matilda": "Ari"})
+    returned = loans.@@pop@@("Holes")
+    borrower = loans.@@get@@("Dune", "nobody")
+    for book, person in loans.@@items@@():
+        print(book, person)
+    print(returned, borrower, list(loans.@@keys@@()))
+
+Code ordering
+-------------
+
+**Example 1:** Find the student with the highest mark.
+
+.. ordering::
+
+    marks = {"Ava": 81, "Ben": 93}
+    best = ""
+    for name, mark in marks.items():
+        if best == "" or mark > marks[best]:
+            best = name
+    print(best)
+
+----
+
+**Example 2:** Merge extra prices into a menu, then remove one.
+
+.. ordering::
+
+    menu = {"pie": 5}
+    menu.update({"wrap": 6, "soup": 4})
+    removed = menu.pop("pie")
+    print(menu, removed)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which method returns ``None`` instead of an error when a key is missing?
+
+        [x] ``get()`` | Correct!
+        [ ] ``pop()`` | Incorrect. pop() without a default gives a KeyError.
+        [ ] ``keys()`` | Incorrect.
+        [ ] ``items()`` | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"a": 1}`` then ``d.update({"a": 5, "b": 2})``. What is ``d``?
+
+        [x] {"a": 5, "b": 2} | Correct! "a" is changed and "b" is added.
+        [ ] {"a": 1, "b": 2} | Incorrect. "a" is changed to 5.
+        [ ] {"a": 1, "a": 5, "b": 2} | Incorrect. Keys are unique.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``d.pop("x")`` do?
+
+        [x] Removes the key "x" and returns its value | Correct!
+        [ ] Returns the value without removing it | Incorrect. That is get().
+        [ ] Removes the last pair | Incorrect. That is popitem().
+        [ ] Empties the dictionary | Incorrect. That is clear().
+
+
+    .. multichoice::
+
+        What does ``list({"a": 1, "b": 2}.items())`` give?
+
+        [x] [("a", 1), ("b", 2)] | Correct! Each pair is a tuple.
+        [ ] ["a", "b"] | Incorrect. That is keys().
+        [ ] [1, 2] | Incorrect. That is values().
+        [ ] {"a": 1, "b": 2} | Incorrect.
+
+
+    .. multichoice::
+
+        ``scores = {"Ava": 7, "Ben": 9}``. What is ``sum(scores.values())``?
+
+        [x] 16 | Correct!
+        [ ] 2 | Incorrect. That is the number of pairs.
+        [ ] "AvaBen" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``d = {"a": 1}``. What does ``d.setdefault("a", 99)`` return?
+
+        [x] 1 | Correct! "a" already exists, so nothing changes.
+        [ ] 99 | Incorrect. setdefault only adds when the key is missing.
+        [ ] None | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which method empties a dictionary?
+
+        [x] ``clear()`` | Correct!
+        [ ] ``pop()`` | Incorrect. pop() removes one key.
+        [ ] ``delete()`` | Incorrect. There is no delete() method.
+        [ ] ``empty()`` | Incorrect.

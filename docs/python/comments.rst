@@ -13,6 +13,47 @@ Comments
 
     print(player_score)
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 28 40 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Use**
+    *   - ``# comment``
+        - ``# Work out the total``
+        - A full-line comment explaining the next lines
+    *   - ``code  # comment``
+        - ``x = 5  # starting value``
+        - An inline comment at the end of a line (two spaces before ``#``)
+    *   - ``"""docstring"""``
+        - ``def area(r):`` then ``"""Return the area of a circle."""``
+        - Describes a function, class or file. Goes on the first line inside it.
+    *   - ``# code``
+        - ``# print(score)``
+        - "Commenting out" a line so it does not run while you test
+    *   - Header comment
+        - ``# Name: Ava  Date: 2026``
+        - A few lines at the top saying who wrote it and what it does
+    *   - ``# TODO:``
+        - ``# TODO: add a high score``
+        - A reminder of work still to do
+    *   - ``help(function)``
+        - ``help(area)``
+        - Shows a function's docstring
+    *   - VS Code shortcut
+        - ``Ctrl`` + ``/``
+        - Comments or uncomments the selected lines
+
+.. admonition:: Good comments explain *why*, not *what*
+    :class: tip
+
+    - Poor: ``x = x + 1  # add 1 to x`` (the code already says this)
+    - Better: ``lives = lives - 1  # player hit an enemy``
+
 ----
 
 Single-Line Comments
@@ -290,7 +331,7 @@ Multiple Choice Questions
 
         [x] """ or ''' | Correct! Either three double quotes or three single quotes create multi-line string blocks.
         [ ] " or ' | Incorrect. Single quotes only span a single line.
-        [ ] // or /* | Incorrect. C-style comment characters are invalid in Python.
+        [ ] // or ``/*`` | Incorrect. C-style comment characters are invalid in Python.
         [ ] # or ## | Incorrect. Multi-line blocks with # require # on every individual line.
 
 
@@ -330,7 +371,7 @@ Multiple Choice Questions
 
         [x] Place a # character at the beginning of every individual line | Correct! Each comment line must explicitly begin with #.
         [ ] Place # only on the first line and # on the last line | Incorrect. Python requires # on every line.
-        [ ] Use #* and *# to enclose the block | Incorrect. That syntax is invalid in Python.
+        [ ] Use ``#*`` and ``*#`` to enclose the block | Incorrect. That syntax is invalid in Python.
         [ ] Use a single # and press Enter to continue | Incorrect. Each line must start with # for valid comments.
 
     .. multichoice::
@@ -570,4 +611,253 @@ Multiple Choice Questions
         [ ] Re-installing Python | Incorrect. Comment toggles are standard editor actions.
         [ ] Compiling code to binary | Incorrect. Commenting is handled within source editors.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`comments_examples.py <pythonfiles/comments_examples.py>`
+
+Example 1: A program with a header comment
+------------------------------------------
+
+.. code-block:: python
+
+    # Program: Shop total
+    # Author:  A. Student
+    # Purpose: Works out the total cost of items in a cart
+
+    prices = [3.50, 2.00, 4.25]
+
+    # Add up every price in the cart
+    total = 0
+    for price in prices:
+        total += price
+
+    print("Total:", total)  # show the answer to the user
+
+**Output:**
+
+.. code-block:: text
+
+    Total: 9.75
+
+
+Example 2: Comments do not run
+------------------------------
+
+.. code-block:: python
+
+    print("Line 1")
+    # print("Line 2")
+    print("Line 3")  # print("This is part of the comment")
+
+**Output:**
+
+.. code-block:: text
+
+    Line 1
+    Line 3
+
+
+Example 3: A docstring in a function
+------------------------------------
+
+.. code-block:: python
+
+    def rectangle_area(length, width):
+        """Return the area of a rectangle."""
+        return length * width
+
+    print(rectangle_area(4, 6))
+    print(rectangle_area.__doc__)
+
+**Output:**
+
+.. code-block:: text
+
+    24
+    Return the area of a rectangle.
+
+
+Example 4: Commenting out code while testing
+--------------------------------------------
+
+.. code-block:: python
+
+    score = 50
+    bonus = 20
+    # score = score + bonus      # bonus turned off while testing
+    score = score * 2
+    print(score)
+
+**Output:**
+
+.. code-block:: text
+
+    100
+
+
+Example 5: Useful comments vs unhelpful comments
+------------------------------------------------
+
+.. code-block:: python
+
+    # Unhelpful: repeats the code
+    speed = 100  # set speed to 100
+
+    # Helpful: explains the reason
+    speed = 100  # km/h, the speed limit on this road
+
+    # Helpful: explains a tricky line
+    is_leap = year % 4 == 0  # simple rule; ignores century years
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Using ``//`` for comments (that is floor division in Python).
+    - Putting ``#`` inside a string: ``print("#1 player")`` prints the ``#``; it is **not** a comment.
+    - Forgetting to remove commented-out code before handing in a final version.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    @@#@@ Calculate the area of a square
+    side = 5
+    area = side * side  @@#@@ side squared
+
+    def greet(name):
+        @@"""@@Say hello to a person.@@"""@@
+        print("Hello", name)
+
+.. fillin::
+
+    # How many lines are printed by this program? Answer: @@2@@
+    print("A")
+    # print("B")
+    print("C")  # print("D")
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the comment symbols into the gaps.
+    :show-code:
+
+    @@#@@ Program to convert cm to inches
+    cm = 30
+    inches = cm / 2.54  @@#@@ there are 2.54 cm in an inch
+    @@#@@ print(cm)
+    print(round(inches, 1))
+
+Code ordering
+-------------
+
+**Example 1:** Put the program with comments in order.
+
+.. ordering::
+
+    # Ask for the temperature in Celsius
+    celsius = float(input("Temp in C: "))
+    # Convert to Fahrenheit
+    fahrenheit = celsius * 9 / 5 + 32
+    # Show the result
+    print(fahrenheit)
+
+----
+
+**Example 2:** A function with a docstring.
+
+.. ordering::
+
+    def double(n):
+        """Return n multiplied by 2."""
+        return n * 2
+    print(double(7))
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What does ``print("#1 fan")`` display?
+
+        [x] #1 fan | Correct! A # inside quotes is part of the string, not a comment.
+        [ ] Nothing | Incorrect. The # is inside the string.
+        [ ] 1 fan | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which is the most useful comment?
+
+        [x] ``lives -= 1  # player touched lava`` | Correct! It explains why.
+        [ ] ``lives -= 1  # subtract 1 from lives`` | Incorrect. It only repeats the code.
+        [ ] ``lives -= 1  # lives`` | Incorrect. This explains nothing.
+        [ ] ``lives -= 1  #`` | Incorrect. The comment is empty.
+
+
+    .. multichoice::
+
+        Where does a docstring go?
+
+        [x] On the first line inside a function | Correct!
+        [ ] After the return line | Incorrect.
+        [ ] At the end of the file | Incorrect.
+        [ ] Before the def line | Incorrect.
+
+
+    .. multichoice::
+
+        Why might you comment out a line of code?
+
+        [x] To stop it running while you test something | Correct!
+        [ ] To make it run faster | Incorrect.
+        [ ] To make it run twice | Incorrect.
+        [ ] To fix a syntax error in the line below | Incorrect.
+
+
+    .. multichoice::
+
+        Which symbol starts a comment in Python?
+
+        [x] ``#`` | Correct!
+        [ ] ``//`` | Incorrect. // is floor division.
+        [ ] ``--`` | Incorrect.
+        [ ] ``<!--`` | Incorrect. That is HTML.
+
+
+    .. multichoice::
+
+        How many lines does this print? ``print(1)`` then ``# print(2)`` then ``print(3)``
+
+        [x] 2 | Correct! The middle line is a comment.
+        [ ] 3 | Incorrect. The middle line does not run.
+        [ ] 1 | Incorrect.
+        [ ] 0 | Incorrect.
+
+
+    .. multichoice::
+
+        Which function shows a function's docstring?
+
+        [x] ``help()`` | Correct!
+        [ ] ``print()`` on its own | Incorrect.
+        [ ] ``doc()`` | Incorrect. There is no doc() function.
+        [ ] ``comment()`` | Incorrect.

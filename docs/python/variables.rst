@@ -14,6 +14,70 @@ Rules for Python variable names:
     • A variable name can only contain alpha-numeric characters (A-z, 0-9) and underscores ( _ )
     • Variable names are case-sensitive (``age``, ``Age`` and ``AGE`` are three different variables)
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 30 32 38
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Meaning**
+    *   - ``name = value``
+        - ``score = 0``
+        - Create a variable (or change its value)
+    *   - ``name = expression``
+        - ``total = price * 2``
+        - Work out the right side, then store it
+    *   - ``x = x + 1``
+        - ``lives = lives - 1``
+        - Update using the old value
+    *   - ``x += 1``
+        - ``score += 10``
+        - Short form of ``score = score + 10``
+    *   - ``a, b = 1, 2``
+        - ``x, y = 3, 4``
+        - Assign several variables at once
+    *   - ``a = b = 0``
+        - ``wins = losses = 0``
+        - Give several variables the same value
+    *   - ``a, b = b, a``
+        - ``x, y = y, x``
+        - Swap two values
+    *   - ``type(x)``
+        - ``type(3.5)``
+        - ``<class 'float'>``
+    *   - ``CONSTANT = value``
+        - ``MAX_LIVES = 3``
+        - Capitals show a value that should not change
+    *   - ``global name``
+        - ``global score``
+        - Lets a function change a variable made outside it
+
+.. list-table:: Naming rules
+    :widths: 50 25 25
+    :header-rows: 1
+
+    *   - **Rule**
+        - **Valid**
+        - **Invalid**
+    *   - Start with a letter or underscore
+        - ``age``, ``_temp``
+        - ``2nd_place``
+    *   - Only letters, numbers and ``_``
+        - ``player_1``
+        - ``player-1``, ``my score``
+    *   - Not a Python keyword
+        - ``class_name``
+        - ``class``, ``if``, ``for``
+    *   - Case-sensitive
+        - ``Age`` and ``age`` are **different** variables
+        -
+    *   - Use snake_case (lowercase with ``_``)
+        - ``high_score``
+        - ``HighScore`` (works, but not Python style)
+
 ----
 
 Python Reserved Words
@@ -182,6 +246,7 @@ Tasks
                 .. code-block:: python
 
                     length, width
+
 ===========================
 Variables
 ===========================
@@ -477,7 +542,7 @@ Multiple Choice Questions
         [x] Adds 1 to the current value of ``count`` and updates the variable | Correct! += is shorthand for count = count + 1.
         [ ] Checks if count is equal to 1 | Incorrect. == checks equality.
         [ ] Creates a new variable named count1 | Incorrect. += modifies the variable in place.
-        [ ] Multiplies count by 1 | Incorrect. *= performs multiplication assignment.
+        [ ] Multiplies count by 1 | Incorrect. ``*=`` performs multiplication assignment.
 
 
     .. multichoice::
@@ -524,10 +589,10 @@ Multiple Choice Questions
 
         What does evaluating ``x = 10; x *= 2`` leave inside ``x``?
 
-        [x] 20 | Correct! *= multiplies the current value (10) by 2 and reassigns it.
-        [ ] 12 | Incorrect. += adds, whereas *= multiplies.
-        [ ] 100 | Incorrect. 10 * 2 equals 20.
-        [ ] 5 | Incorrect. /= divides, whereas *= multiplies.
+        [x] 20 | Correct! ``*=`` multiplies the current value (10) by 2 and reassigns it.
+        [ ] 12 | Incorrect. += adds, whereas ``*=`` multiplies.
+        [ ] 100 | Incorrect. 10 ``*`` 2 equals 20.
+        [ ] 5 | Incorrect. /= divides, whereas ``*=`` multiplies.
 
 
     .. multichoice::
@@ -562,7 +627,7 @@ Multiple Choice Questions
 ----
 
 Multiple Variable Assignment and Unpacking
-=========================================
+==========================================
 
 Python provides concise syntax shortcuts for creating and assigning multiple variables simultaneously:
 
@@ -894,4 +959,310 @@ Multiple Choice Questions
         [ ] 7 | Incorrect. Scope variables do not add together automatically.
         [ ] NameError | Incorrect. val exists cleanly in global scope.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`variables_examples.py <pythonfiles/variables_examples.py>`
+
+Example 1: Variables hold different types
+-----------------------------------------
+
+.. code-block:: python
+
+    name = "Zara"
+    age = 13
+    height = 1.58
+    is_student = True
+
+    print(name, type(name))
+    print(age, type(age))
+    print(height, type(height))
+    print(is_student, type(is_student))
+
+**Output:**
+
+.. code-block:: text
+
+    Zara <class 'str'>
+    13 <class 'int'>
+    1.58 <class 'float'>
+    True <class 'bool'>
+
+
+Example 2: Using variables in a calculation
+-------------------------------------------
+
+.. code-block:: python
+
+    price = 4.50
+    quantity = 3
+    total = price * quantity
+    print("Total cost: $", total)
+
+**Output:**
+
+.. code-block:: text
+
+    Total cost: $ 13.5
+
+
+Example 3: Tracing a variable as it changes
+-------------------------------------------
+
+| A variable only remembers its **latest** value.
+
+.. code-block:: python
+
+    score = 10
+    print(score)
+    score = score + 5
+    print(score)
+    score = score * 2
+    print(score)
+    score -= 6
+    print(score)
+
+**Output:**
+
+.. code-block:: text
+
+    10
+    15
+    30
+    24
+
+
+Example 4: Swapping two variables
+---------------------------------
+
+.. code-block:: python
+
+    left = "cat"
+    right = "dog"
+
+    # The long way, with a temporary variable
+    temp = left
+    left = right
+    right = temp
+    print(left, right)
+
+    # The Python way
+    left, right = right, left
+    print(left, right)
+
+**Output:**
+
+.. code-block:: text
+
+    dog cat
+    cat dog
+
+
+Example 5: Constants
+--------------------
+
+.. code-block:: python
+
+    GST_RATE = 0.1
+    price = 80
+
+    gst = price * GST_RATE
+    print("GST:", gst)
+    print("Price with GST:", price + gst)
+
+**Output:**
+
+.. code-block:: text
+
+    GST: 8.0
+    Price with GST: 88.0
+
+
+Example 6: Variables from input
+-------------------------------
+
+| ``input()`` always gives a string, so convert numbers with ``int()`` or ``float()``.
+
+.. code-block:: python
+
+    name = input("What is your name? ")
+    birth_year = int(input("What year were you born? "))
+    age = 2026 - birth_year
+    print(name, "turns", age, "this year")
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Using a variable before giving it a value gives a ``NameError``.
+    - ``Score`` and ``score`` are different variables.
+    - ``5 = x`` is backwards; the variable goes on the **left**.
+    - ``"age"`` in quotes is text, not the variable ``age``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Create a variable called lives with the value 3
+    lives @@=@@ 3
+
+    # Add 1 to points (short form)
+    points @@+=@@ 1
+
+    # Swap a and b in one line
+    a, b = @@b@@, @@a@@
+
+    # Show the type of the variable height
+    print(@@type@@(height))
+
+    # A constant for the number of days in a week
+    DAYS_IN_WEEK = @@7@@
+
+.. fillin::
+
+    x = 4
+    y = x + 3
+    x = 10
+    print(x)    # @@10@@
+    print(y)    # @@7@@
+    y = y * x
+    print(y)    # @@70@@
+    x, y = y, x
+    print(x)    # @@70@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the rectangle program.
+    :show-code:
+
+    length = 8
+    width = @@5@@
+    area = length @@*@@ width
+    perimeter = 2 * (length @@+@@ width)
+    print("Area:", @@area@@)
+    print("Perimeter:", perimeter)
+    print(@@type@@(area))
+
+Code ordering
+-------------
+
+**Example 1:** Work out the cost of movie tickets.
+
+.. ordering::
+
+    ticket_price = 15
+    people = 4
+    total = ticket_price * people
+    print("Total:", total)
+
+----
+
+**Example 2:** Swap two variables using a temporary variable.
+
+.. ordering::
+
+    a = 1
+    b = 2
+    temp = a
+    a = b
+    b = temp
+    print(a, b)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which is a valid variable name?
+
+        [x] ``high_score`` | Correct!
+        [ ] ``high-score`` | Incorrect. Hyphens are not allowed.
+        [ ] ``2score`` | Incorrect. Names cannot start with a number.
+        [ ] ``high score`` | Incorrect. Spaces are not allowed.
+
+
+    .. multichoice::
+
+        ``x = 5`` then ``x = x * 3``. What is ``x``?
+
+        [x] 15 | Correct!
+        [ ] 5 | Incorrect. x was updated.
+        [ ] 8 | Incorrect. That would be x + 3.
+        [ ] 53 | Incorrect.
+
+
+    .. multichoice::
+
+        ``a = 2``, ``b = a``, then ``a = 9``. What is ``b``?
+
+        [x] 2 | Correct! b got the value 2 before a changed.
+        [ ] 9 | Incorrect. Changing a later does not change b.
+        [ ] 11 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``type(4.0)`` give?
+
+        [x] <class 'float'> | Correct! The decimal point makes it a float.
+        [ ] <class 'int'> | Incorrect.
+        [ ] <class 'str'> | Incorrect.
+        [ ] 4 | Incorrect.
+
+
+    .. multichoice::
+
+        Why is ``MAX_SPEED = 100`` written in capitals?
+
+        [x] To show it is a constant that should not change | Correct!
+        [ ] Python requires capitals for numbers | Incorrect.
+        [ ] It makes the program faster | Incorrect.
+        [ ] Capitals are needed for global variables | Incorrect.
+
+
+    .. multichoice::
+
+        ``x, y = 3, 7`` then ``x, y = y, x``. What is ``x``?
+
+        [x] 7 | Correct! The values were swapped.
+        [ ] 3 | Incorrect.
+        [ ] 10 | Incorrect.
+        [ ] (7, 3) | Incorrect.
+
+
+    .. multichoice::
+
+        What happens when you run ``print(total)`` before ``total`` has a value?
+
+        [x] NameError | Correct!
+        [ ] It prints 0 | Incorrect.
+        [ ] It prints nothing | Incorrect.
+        [ ] It prints total | Incorrect.
+
+
+    .. multichoice::
+
+        Which line is backwards and causes an error?
+
+        [x] ``10 = score`` | Correct! The variable name must be on the left.
+        [ ] ``score = 10`` | Incorrect. This is correct.
+        [ ] ``score = score + 10`` | Incorrect. This is correct.
+        [ ] ``score += 10`` | Incorrect. This is correct.

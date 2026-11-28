@@ -1,43 +1,94 @@
-'''
-Sure! Here's a summary of some commonly used byte methods in Python:
+"""Bytes and bytearrays: examples.
 
-1. **`decode()`**: Converts bytes to a string using a specified encoding.
-2. **`count(sub)`**: Returns the number of times a specified byte or substring appears in the bytes object.
-3. **`strip([chars])`**: Removes specified leading and trailing bytes.
-4. **`split([sep])`**: Splits the bytes object into a list of substrings based on a specified delimiter.
-5. **`startswith(prefix)`**: Checks if the bytes object starts with the specified prefix.
-6. **`endswith(suffix)`**: Checks if the bytes object ends with the specified suffix.
-7. **`find(sub)`**: Returns the lowest index where the specified byte or substring is found.
-8. **`index(sub)`**: Similar to `find()`, but raises a `ValueError` if the byte or substring is not found.
-9. **`replace(old, new)`**: Replaces occurrences of a specified byte or substring with another.
+bytes      - a fixed (immutable) sequence of numbers from 0 to 255
+bytearray  - the same, but it can be changed (mutable)
 
-These methods are useful for various operations when working with binary data in Python¹².
+Commonly used methods (they work on both types):
+    decode()        bytes -> str
+    count(sub)      how many times sub appears
+    strip()         remove spaces from both ends
+    split(sep)      break into a list
+    startswith(x)   True if it starts with x
+    endswith(x)     True if it ends with x
+    find(sub)       position of sub, or -1
+    index(sub)      like find(), but ValueError if missing
+    replace(a, b)   swap a for b
+"""
 
+# ---------------------------------------------------------------
+# Making bytes
+# ---------------------------------------------------------------
+print("--- Making bytes ---")
+data = b"Hello"                     # b prefix makes bytes
+print(data, type(data))
+print(data[0])                      # 72  (indexing gives a number)
+print(list(data))                   # [72, 101, 108, 108, 111]
+print(bytes([72, 105]))             # b'Hi'
+print(bytes(3))                     # b'\x00\x00\x00'
 
-(2) Python bytes() method - GeeksforGeeks. https://www.geeksforgeeks.org/python-bytes-method/.
-(3) Python Byte Arrays: A Comprehensive Guide - OpenGenus IQ. https://iq.opengenus.org/python-byte-arrays/.
-(4) Python bytes (). https://www.programiz.com/python-programming/methods/built-in/bytes.
-(5) bytes () in Python - Built-In Functions with Examples. https://diveintopython.org/functions/built-in/bytes.
+# ---------------------------------------------------------------
+# str <-> bytes
+# ---------------------------------------------------------------
+print("--- encode and decode ---")
+text = "café"
+encoded = text.encode("utf-8")
+print(encoded)                      # b'caf\xc3\xa9'  (é takes 2 bytes)
+print(len(text), len(encoded))      # 4 5
+print(encoded.decode("utf-8"))      # café
 
+print(ord("A"), chr(65))            # 65 A
 
-'''
-'''
-# my_bytes = bytes([num for num in range(256)])
-# print(list(my_bytes))
-# print(my_bytes)
-printable_bytes = bytes([num for num in range(32,127)])
-print(printable_bytes)
-print(printable_bytes[45])
-# b' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'
+# ---------------------------------------------------------------
+# All the printable ASCII characters (codes 32 to 126)
+# ---------------------------------------------------------------
+print("--- Printable characters ---")
+printable = bytes(range(32, 127))
+print(printable)
+print(printable[33])                # 65, which is the code for 'A'
 
-my_ba = bytearray([num for num in range(32,127)])
-print(my_ba)  # Output: bytearray(b'ABC')
-my_ba[0] = 68  # Modify the first byte
-print(my_ba)  # Output: bytearray(b'DBC')
-print(my_ba[45])
-'''
-b = b'example'
-print(dir(b))
-# ['capitalize', 'center', 'count', 'decode', 'endswith', 'expandtabs', 'find', 'fromhex', 'hex', 'index', 'isalnum', 'isalpha', 'isascii', 'isdigit', 'islower', 'isspace', 'istitle', 'isupper', 'join', 'ljust', 'lower', 'lstrip', 'maketrans', 'partition', 'removeprefix', 'removesuffix', 'replace', 'rfind', 'rindex', 'rjust', 'rpartition', 'rsplit', 'rstrip', 'split', 'splitlines', 'startswith', 'strip', 'swapcase', 'title', 'translate', 'upper', 'zfill']
-b = b'example'
-help(b)
+# ---------------------------------------------------------------
+# bytes methods (each returns a NEW object)
+# ---------------------------------------------------------------
+print("--- bytes methods ---")
+word = b"  banana split  "
+clean = word.strip()
+print(clean)                        # b'banana split'
+print(clean.count(b"a"))            # 3
+print(clean.find(b"split"))         # 7
+print(clean.replace(b"banana", b"apple"))
+print(clean.split(b" "))            # [b'banana', b'split']
+print(clean.startswith(b"ban"))     # True
+print(clean.endswith(b"x"))         # False
+print(clean.upper())                # b'BANANA SPLIT'
+
+# ---------------------------------------------------------------
+# bytearray can be changed
+# ---------------------------------------------------------------
+print("--- bytearray ---")
+ba = bytearray(b"cat")
+ba[0] = ord("b")                    # change the first byte
+print(ba)                           # bytearray(b'bat')
+ba.append(ord("s"))
+print(ba)                           # bytearray(b'bats')
+ba.extend(b"!!")
+print(ba.decode())                  # bats!!
+
+# bytes cannot be changed
+fixed = b"cat"
+try:
+    fixed[0] = 98
+except TypeError as error:
+    print("TypeError:", error)
+
+# ---------------------------------------------------------------
+# A simple secret code: shift each capital letter by 3
+# ---------------------------------------------------------------
+print("--- Caesar shift ---")
+secret = bytearray(b"HELLO")
+for i in range(len(secret)):
+    secret[i] = (secret[i] - 65 + 3) % 26 + 65
+print(secret.decode())              # KHOOR
+
+# To see every method a bytes object has, uncomment these lines:
+# print(dir(b"example"))
+# help(bytes)

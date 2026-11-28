@@ -4,6 +4,90 @@ Validation
 
 | The examples below are for existence, type and range validation.
 
+Syntax Summary
+--------------
+
+| **Validation** checks that input data is sensible **before** the program uses it.
+| It cannot tell if data is *true* (someone could type the wrong age), only that it is *reasonable*.
+
+.. list-table:: Types of validation check
+    :widths: 22 38 40
+    :header-rows: 1
+
+    *   - **Check**
+        - **Question it asks**
+        - **Python example**
+    *   - Existence (presence)
+        - Was anything entered?
+        - ``if text.strip() == "":``
+    *   - Type
+        - Is it the right kind of data?
+        - ``text.isdigit()`` or ``try: int(text)``
+    *   - Range
+        - Is the number between limits?
+        - ``if 0 <= age <= 120:``
+    *   - Length
+        - Is it too short or too long?
+        - ``if 8 <= len(password) <= 20:``
+    *   - Format (pattern)
+        - Does it look right?
+        - ``"@" in email`` or ``code[:2].isalpha()``
+    *   - Lookup (list)
+        - Is it one of the allowed values?
+        - ``if size in ["S", "M", "L"]:``
+    *   - Consistency
+        - Do two values agree?
+        - ``if end_date > start_date:``
+
+.. list-table:: Useful tools
+    :widths: 36 34 30
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - ``s.strip()``
+        - ``"  13 ".strip()``
+        - ``"13"``
+    *   - ``s.isdigit()``
+        - ``"13".isdigit()``, ``"-3".isdigit()``
+        - ``True``, ``False``
+    *   - ``s.isalpha()``
+        - ``"Ava".isalpha()``
+        - ``True``
+    *   - ``s.isalnum()``
+        - ``"abc123".isalnum()``
+        - ``True``
+    *   - ``try`` / ``except ValueError``
+        - ``float("2.5")``
+        - handles decimals and negatives that ``isdigit()`` rejects
+    *   - ``while True:`` + ``break``
+        - repeat until valid
+        - keeps asking the user
+    *   - ``raise ValueError("msg")``
+        - inside a function
+        - reports invalid data to the caller
+    *   - Type hint
+        - ``def f(age: int) -> bool:``
+        - documents expected types (not enforced)
+    *   - ``@dataclass``
+        - ``class User:`` with ``name: str``
+        - a class that stores typed fields
+    *   - ``__post_init__``
+        - checks inside a dataclass
+        - validates when the object is made
+    *   - Pydantic ``BaseModel``
+        - ``Field(ge=0, le=120)``
+        - automatic type and range checking
+
+.. admonition:: Validation pattern
+    :class: tip
+
+    #. **Clean** the input (``strip()``, ``lower()``).
+    #. Check **existence**, then **type**, then **range/length/format**, in that order.
+    #. If a check fails, give a **clear message** that says how to fix it.
+    #. Convert the text to the right type only **after** it has passed the type check.
+
 ----
 
 Age validation
@@ -412,3 +496,422 @@ See video at: https://www.youtube.com/watch?v=i4jespFbA1c
         print(f"\n⚠️ Invalid students encountered. Check 'student_marks_log.txt' for details.")
     else:
         print("\n✅ No invalid students.")
+
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`validation_examples.py <files/validation_examples.py>`
+
+Example 1: A reusable age checker
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| A function that returns an error message, or an empty string when the input is valid, is easy to test.
+
+.. code-block:: python
+
+    def check_age(text):
+        text = text.strip()
+        if text == "":
+            return "Age is required."
+        if not text.isdigit():
+            return "Age must be a whole number."
+        age = int(text)
+        if not 0 <= age <= 120:
+            return "Age must be between 0 and 120."
+        return ""
+
+    for test in ["", "abc", "-5", "150", " 13 "]:
+        message = check_age(test)
+        print(f"{test!r:8} -> {message or 'valid'}")
+
+**Output:**
+
+.. code-block:: text
+
+    ''       -> Age is required.
+    'abc'    -> Age must be a whole number.
+    '-5'     -> Age must be a whole number.
+    '150'    -> Age must be between 0 and 120.
+    ' 13 '   -> valid
+
+
+Example 2: Keep asking until valid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    while True:
+        text = input("Enter your age: ")
+        error = check_age(text)
+        if error == "":
+            break
+        print("Error:", error)
+    age = int(text)
+    print("Thanks, age", age, "accepted")
+
+Example 3: Validating a decimal with try/except
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| ``isdigit()`` rejects ``"2.5"`` and ``"-3"``. ``float()`` with ``try`` accepts them.
+
+.. code-block:: python
+
+    def read_temperature(text):
+        try:
+            temp = float(text)
+        except ValueError:
+            return None, "Temperature must be a number."
+        if not -50 <= temp <= 60:
+            return None, "Temperature must be between -50 and 60."
+        return temp, ""
+
+    for t in ["23.5", "-4", "hot", "75"]:
+        value, error = read_temperature(t)
+        print(t, "->", value if error == "" else error)
+
+**Output:**
+
+.. code-block:: text
+
+    23.5 -> 23.5
+    -4 -> -4.0
+    hot -> Temperature must be a number.
+    75 -> Temperature must be between -50 and 60.
+
+
+Example 4: Password length and content checks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def password_problems(pw):
+        problems = []
+        if len(pw) < 8:
+            problems.append("at least 8 characters")
+        if not any(ch.isdigit() for ch in pw):
+            problems.append("a number")
+        if not any(ch.isupper() for ch in pw):
+            problems.append("a capital letter")
+        return problems
+
+    for pw in ["cat", "sunshine1", "Sunshine1"]:
+        p = password_problems(pw)
+        print(pw, "->", "OK" if not p else "needs " + ", ".join(p))
+
+**Output:**
+
+.. code-block:: text
+
+    cat -> needs at least 8 characters, a number, a capital letter
+    sunshine1 -> needs a capital letter
+    Sunshine1 -> OK
+
+
+Example 5: Lookup and format checks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def check_order(size, postcode):
+        errors = []
+        if size.upper() not in ["S", "M", "L", "XL"]:
+            errors.append("size must be S, M, L or XL")
+        if not (len(postcode) == 4 and postcode.isdigit()):
+            errors.append("postcode must be 4 digits")
+        return errors
+
+    print(check_order("m", "3000"))
+    print(check_order("XXL", "30a0"))
+
+**Output:**
+
+.. code-block:: text
+
+    []
+    ['size must be S, M, L or XL', 'postcode must be 4 digits']
+
+
+Example 6: Email format check
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    def looks_like_email(email):
+        email = email.strip()
+        if email.count("@") != 1:
+            return False
+        name, domain = email.split("@")
+        return len(name) > 0 and "." in domain and not domain.endswith(".")
+
+    for e in ["ava@school.edu.au", "ava.school.edu.au", "ava@school", "@school.com"]:
+        print(f"{e:20} {looks_like_email(e)}")
+
+**Output:**
+
+.. code-block:: text
+
+    ava@school.edu.au    True
+    ava.school.edu.au    False
+    ava@school           False
+    @school.com          False
+
+
+Example 7: Validating inside a dataclass
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| ``__post_init__`` runs straight after a dataclass object is made, so it is a good place for checks.
+
+.. code-block:: python
+
+    from dataclasses import dataclass
+
+    @dataclass
+    class Student:
+        name: str
+        year: int
+
+        def __post_init__(self):
+            self.name = self.name.strip().title()
+            if self.name == "":
+                raise ValueError("Name is required")
+            if not 7 <= self.year <= 12:
+                raise ValueError("Year level must be 7 to 12")
+
+    print(Student("  mia nguyen ", 9))
+    for name, year in [("", 8), ("Leo", 3)]:
+        try:
+            Student(name, year)
+        except ValueError as e:
+            print("Error:", e)
+
+**Output:**
+
+.. code-block:: text
+
+    Student(name='Mia Nguyen', year=9)
+    Error: Name is required
+    Error: Year level must be 7 to 12
+
+
+Example 8: Validating every row of data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    rows = [
+        {"name": "Ava", "mark": "87"},
+        {"name": "", "mark": "70"},
+        {"name": "Ben", "mark": "ninety"},
+        {"name": "Cara", "mark": "105"},
+    ]
+
+    valid, rejected = [], []
+    for row in rows:
+        mark = row["mark"]
+        if row["name"] and mark.isdigit() and 0 <= int(mark) <= 100:
+            valid.append(row)
+        else:
+            rejected.append(row)
+
+    print("Valid:", [r["name"] for r in valid])
+    print("Rejected:", len(rejected))
+
+**Output:**
+
+.. code-block:: text
+
+    Valid: ['Ava']
+    Rejected: 3
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Converting with ``int()`` **before** checking the type, so the program crashes on bad input.
+    - Forgetting ``strip()``, so ``" 13 "`` fails ``isdigit()``.
+    - Using ``isdigit()`` for numbers that may be negative or decimal.
+    - Type hints are **not** checked by Python when the program runs. ``def f(x: int)`` still accepts ``"hi"``.
+    - Error messages that do not explain how to fix the problem.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    text = input("Age: ").@@strip@@()
+
+    # Existence check
+    if text == @@""@@:
+        print("Required")
+    # Type check
+    elif not text.@@isdigit@@():
+        print("Must be a number")
+    # Range check
+    elif not 0 <= @@int@@(text) <= 120:
+        print("Out of range")
+    else:
+        print("Valid")
+
+.. fillin::
+
+    # Write the type of validation check: existence, type, range, length, format or lookup
+    if name.strip() == "":                  # @@existence@@
+    if not mark.isdigit():                  # @@type@@
+    if not 1 <= rating <= 5:                # @@range@@
+    if len(password) < 8:                   # @@length@@
+    if "@" not in email:                    # @@format@@
+    if size not in ["S", "M", "L"]:         # @@lookup@@
+
+.. fillin::
+
+    print("42".isdigit())       # @@True@@
+    print("-4".isdigit())       # @@False@@
+    print("4.5".isdigit())      # @@False@@
+    print(" 7".isdigit())       # @@False@@
+    print("Ava".isalpha())      # @@True@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the rating validator.
+    :show-code:
+
+    def get_rating(text):
+        text = text.@@strip@@()
+        @@try@@:
+            rating = int(text)
+        @@except@@ ValueError:
+            return "Rating must be a whole number"
+        if rating < 1 @@or@@ rating > 5:
+            return "Rating must be 1 to 5"
+        return f"Thanks for rating {rating}"
+
+    print(get_rating(" 4 "), get_rating("ten"), get_rating("9"))
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Validate a year level with existence, type and range checks.
+
+.. ordering::
+
+    text = input("Year level: ").strip()
+    if text == "":
+        print("Year level is required")
+    elif not text.isdigit():
+        print("Year level must be a number")
+    elif not 7 <= int(text) <= 12:
+        print("Year level must be 7 to 12")
+    else:
+        print("Accepted")
+
+----
+
+**Example 2:** Keep asking until a valid number is entered.
+
+.. ordering::
+
+    while True:
+        text = input("Quantity: ")
+        if text.isdigit() and int(text) > 0:
+            break
+        print("Enter a whole number above 0")
+    print("Ordering", text)
+
+Extra multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        ``if 1 <= rating <= 5:`` is which type of check?
+
+        [x] Range check | Correct!
+        [ ] Existence check | Incorrect.
+        [ ] Length check | Incorrect.
+        [ ] Format check | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``"-12".isdigit()`` return?
+
+        [x] False | Correct! The minus sign is not a digit.
+        [ ] True | Incorrect.
+        [ ] -12 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Why should you call ``strip()`` before ``isdigit()``?
+
+        [x] Spaces around the input would make isdigit() return False | Correct!
+        [ ] strip() converts the text to a number | Incorrect.
+        [ ] isdigit() only works on uppercase text | Incorrect.
+        [ ] It makes the code run faster | Incorrect.
+
+
+    .. multichoice::
+
+        What can validation NOT guarantee?
+
+        [x] That the data is true | Correct! It only checks that data is sensible.
+        [ ] That a value is in range | Incorrect. Range checks do this.
+        [ ] That something was entered | Incorrect. Existence checks do this.
+        [ ] That a value is the right type | Incorrect. Type checks do this.
+
+
+    .. multichoice::
+
+        Which is the best way to validate a temperature like ``"-3.5"``?
+
+        [x] ``try: float(text)`` with ``except ValueError`` | Correct!
+        [ ] ``text.isdigit()`` | Incorrect. It rejects the minus sign and decimal point.
+        [ ] ``int(text)`` with no checks | Incorrect. It crashes on decimals.
+        [ ] ``len(text) > 0`` | Incorrect. That is only an existence check.
+
+
+    .. multichoice::
+
+        ``def f(age: int):`` is called with ``f("hello")``. What does Python do?
+
+        [x] Runs it anyway; type hints are not enforced | Correct! Tools like linters or Pydantic can check them.
+        [ ] Raises a TypeError straight away | Incorrect.
+        [ ] Converts "hello" to an int | Incorrect.
+        [ ] Refuses to start the program | Incorrect.
+
+
+    .. multichoice::
+
+        In a dataclass, where is the best place to put validation checks?
+
+        [x] ``__post_init__`` | Correct! It runs straight after the object is made.
+        [ ] ``__str__`` | Incorrect.
+        [ ] In the type hints | Incorrect. Type hints do not check values.
+        [ ] After every print | Incorrect.
+
+
+    .. multichoice::
+
+        ``if size not in ["S", "M", "L"]:`` is which type of check?
+
+        [x] Lookup check | Correct!
+        [ ] Range check | Incorrect.
+        [ ] Type check | Incorrect.
+        [ ] Length check | Incorrect.

@@ -13,6 +13,94 @@ json files
 | To minify json online see: https://onlinejsontools.com/minify-json
 | To produce pretty json see: https://onlinejsontools.com/prettify-json
 
+Syntax Summary
+--------------
+
+.. code-block:: python
+
+    import json
+
+    text = json.dumps(data, indent=4)      # Python -> JSON string   (s = string)
+    data = json.loads(text)                # JSON string -> Python
+
+    with open("files/data.json", "w") as f:
+        json.dump(data, f, indent=4)       # Python -> JSON file
+    with open("files/data.json", "r") as f:
+        data = json.load(f)                # JSON file -> Python
+
+.. list-table:: The four functions
+    :widths: 22 26 26 26
+    :header-rows: 1
+
+    *   -
+        - **From**
+        - **To**
+        - **Memory aid**
+    *   - ``json.dumps()``
+        - Python object
+        - JSON **string**
+        - dump **s**\ tring
+    *   - ``json.loads()``
+        - JSON **string**
+        - Python object
+        - load **s**\ tring
+    *   - ``json.dump()``
+        - Python object
+        - JSON **file**
+        - no s: file
+    *   - ``json.load()``
+        - JSON **file**
+        - Python object
+        - no s: file
+
+.. list-table:: JSON and Python types
+    :widths: 30 30 40
+    :header-rows: 1
+
+    *   - **JSON**
+        - **Python**
+        - **Example JSON**
+    *   - object ``{ }``
+        - ``dict``
+        - ``{"name": "Ava", "age": 13}``
+    *   - array ``[ ]``
+        - ``list``
+        - ``[1, 2, 3]``
+    *   - string
+        - ``str``
+        - ``"hello"`` (double quotes only)
+    *   - number
+        - ``int`` / ``float``
+        - ``42``, ``3.5``
+    *   - ``true`` / ``false``
+        - ``True`` / ``False``
+        - lowercase in JSON
+    *   - ``null``
+        - ``None``
+        -
+
+.. list-table:: Useful options
+    :widths: 40 60
+    :header-rows: 1
+
+    *   - **Option**
+        - **Effect**
+    *   - ``indent=4``
+        - spreads the JSON over several lines so it is easy to read
+    *   - ``sort_keys=True``
+        - writes the keys in alphabetical order
+    *   - ``ensure_ascii=False``
+        - keeps characters like ``é`` and ``°`` instead of ``é``
+    *   - ``data["key"][0]["name"]``
+        - reaches into nested JSON: dictionary key, then list index, then key
+
+.. admonition:: JSON rules
+    :class: tip
+
+    - Keys must be strings in **double quotes**: ``{"age": 13}`` not ``{'age': 13}``.
+    - No trailing commas: ``[1, 2, 3,]`` is invalid JSON.
+    - Tuples become lists, and number keys become strings, when saved as JSON.
+
 ----
 
 Structure
@@ -575,3 +663,392 @@ dump json processed file data to a file
         ]
     }
 
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`json_files_examples.py <files/json_files_examples.py>`
+
+Example 1: Python to JSON text and back
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    student = {"name": "Ava", "year": 8, "subjects": ["Maths", "Science"], "captain": False, "locker": None}
+
+    text = json.dumps(student)
+    print(text)
+    print(type(text))
+
+    back = json.loads(text)
+    print(back["subjects"][1])
+    print(type(back))
+
+**Output:**
+
+.. code-block:: text
+
+    {"name": "Ava", "year": 8, "subjects": ["Maths", "Science"], "captain": false, "locker": null}
+    <class 'str'>
+    Science
+    <class 'dict'>
+
+
+Example 2: Pretty printing
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    pet = {"name": "Rex", "tricks": ["sit", "roll"], "age": 4}
+    print(json.dumps(pet, indent=4, sort_keys=True))
+
+**Output:**
+
+.. code-block:: text
+
+    {
+        "age": 4,
+        "name": "Rex",
+        "tricks": [
+            "sit",
+            "roll"
+        ]
+    }
+
+
+Example 3: Reading the months file
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    with open("files/months.json", "r") as f:
+        data = json.load(f)
+
+    months = data["months"]
+    print(len(months), "months")
+    print(months[0])
+    print([m["Abbr"] for m in months if m["Month"].startswith("J")])
+
+**Output:**
+
+.. code-block:: text
+
+    12 months
+    {'Month': 'January', 'Abbr': 'Jan', 'Numeric': '1'}
+    ['Jan', 'Jun', 'Jul']
+
+
+Example 4: Reaching into nested JSON
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    with open("files/employees.json", "r") as f:
+        data = json.load(f)
+
+    workers = data["employees"]["office_worker"]
+    for w in workers:
+        print(w["firstName"], w["lastName"])
+
+    writer = data["employees"]["writer"]
+    print("Writer:", writer["firstName"])
+
+**Output:**
+
+.. code-block:: text
+
+    John Doe
+    Peter Jones
+    Writer: Anna
+
+
+Example 5: Saving a high score table
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    scores = [{"name": "Ava", "score": 420}, {"name": "Ben", "score": 380}]
+
+    with open("files/scores.json", "w") as f:
+        json.dump(scores, f, indent=4)
+
+    with open("files/scores.json", "r") as f:
+        loaded = json.load(f)
+
+    loaded.append({"name": "Cara", "score": 450})
+    loaded.sort(key=lambda s: s["score"], reverse=True)
+    for rank, s in enumerate(loaded, 1):
+        print(rank, s["name"], s["score"])
+
+**Output:**
+
+.. code-block:: text
+
+    1 Cara 450
+    2 Ava 420
+    3 Ben 380
+
+
+Example 6: What changes in the round trip
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    original = {1: "one", "point": (3, 4), "ok": True}
+    back = json.loads(json.dumps(original))
+    print(original)
+    print(back)
+
+**Output:**
+
+.. code-block:: text
+
+    {1: 'one', 'point': (3, 4), 'ok': True}
+    {'1': 'one', 'point': [3, 4], 'ok': True}
+
+
+Example 7: Handling bad JSON
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    for text in ['{"a": 1}', "{'a': 1}", '[1, 2, 3,]']:
+        try:
+            print(json.loads(text))
+        except json.JSONDecodeError as error:
+            print("Invalid JSON:", text, "->", error.msg)
+
+**Output:**
+
+.. code-block:: text
+
+    {'a': 1}
+    Invalid JSON: {'a': 1} -> Expecting property name enclosed in double quotes
+    Invalid JSON: [1, 2, 3,] -> Illegal trailing comma before end of array
+
+
+Example 8: Settings file with defaults
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+    import json
+
+    defaults = {"volume": 5, "theme": "light"}
+
+    try:
+        with open("files/settings.json") as f:
+            settings = json.load(f)
+    except FileNotFoundError:
+        settings = defaults.copy()
+
+    settings["theme"] = "dark"
+    with open("files/settings.json", "w") as f:
+        json.dump(settings, f, indent=2)
+
+    with open("files/settings.json") as f:
+        print(f.read())
+
+**Output:**
+
+.. code-block:: text
+
+    {
+      "volume": 5,
+      "theme": "dark"
+    }
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Mixing up ``load``/``loads`` and ``dump``/``dumps``: the **s** versions work with strings, not files.
+    - Using single quotes in JSON text. JSON needs double quotes.
+    - Forgetting ``json.load()`` gives a dictionary or list, so you need keys and indexes to reach the data.
+    - Opening the file with ``"r"`` when calling ``json.dump()``; it needs ``"w"``.
+
+----
+
+Extra Practice
+--------------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    import json
+
+    # Python dict to a JSON string
+    text = json.@@dumps@@(data)
+
+    # JSON string to Python
+    data = json.@@loads@@(text)
+
+    # Save to a file, nicely spaced
+    with open("files/out.json", @@"w"@@) as f:
+        json.@@dump@@(data, f, @@indent@@=4)
+
+    # Read from a file
+    with open("files/out.json", "r") as f:
+        data = json.@@load@@(f)
+
+.. fillin::
+
+    data = {"team": "Hawks", "players": [{"name": "Ava", "goals": 3}, {"name": "Ben", "goals": 1}]}
+    print(data["team"])                    # @@Hawks@@
+    print(len(data["players"]))            # @@2@@
+    print(data["players"][1]["name"])      # @@Ben@@
+    print(data["players"][0]["goals"])     # @@3@@
+
+.. fillin::
+
+    # Write the Python value each JSON value becomes
+    # true    ->  @@True@@
+    # null    ->  @@None@@
+    # [1, 2]  ->  a @@list@@
+    # {"a":1} ->  a @@dict@@
+
+Code cloze
+~~~~~~~~~~
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to add a new month to the JSON file.
+    :show-code:
+
+    import json
+    with open("files/months.json", @@"r"@@) as f:
+        data = json.@@load@@(f)
+    data["months"].@@append@@({"Month": "Bonus", "Abbr": "Bon", "Numeric": "13"})
+    with open("files/months_new.json", "w") as f:
+        json.@@dump@@(data, f, indent=4)
+    print(@@len@@(data["months"]))
+
+Code ordering
+~~~~~~~~~~~~~
+
+**Example 1:** Load a JSON file and print each month name.
+
+.. ordering::
+
+    import json
+    with open("files/months.json", "r") as f:
+        data = json.load(f)
+    for month in data["months"]:
+        print(month["Month"])
+
+----
+
+**Example 2:** Save a dictionary as a JSON file.
+
+.. ordering::
+
+    import json
+    pet = {"name": "Rex", "age": 4}
+    with open("files/pet.json", "w") as f:
+        json.dump(pet, f, indent=4)
+
+Extra multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which function turns a JSON **string** into a Python object?
+
+        [x] ``json.loads()`` | Correct!
+        [ ] ``json.load()`` | Incorrect. load() reads from a file.
+        [ ] ``json.dumps()`` | Incorrect. dumps() goes the other way.
+        [ ] ``json.dump()`` | Incorrect.
+
+
+    .. multichoice::
+
+        Which function writes a Python object to a JSON **file**?
+
+        [x] ``json.dump()`` | Correct!
+        [ ] ``json.dumps()`` | Incorrect. dumps() makes a string.
+        [ ] ``json.load()`` | Incorrect.
+        [ ] ``json.write()`` | Incorrect. There is no json.write().
+
+
+    .. multichoice::
+
+        What does JSON ``null`` become in Python?
+
+        [x] None | Correct!
+        [ ] 0 | Incorrect.
+        [ ] "" | Incorrect.
+        [ ] False | Incorrect.
+
+
+    .. multichoice::
+
+        Which is valid JSON?
+
+        [x] ``{"name": "Ava"}`` | Correct!
+        [ ] ``{'name': 'Ava'}`` | Incorrect. JSON needs double quotes.
+        [ ] ``{name: "Ava"}`` | Incorrect. Keys need quotes.
+        [ ] ``{"name": "Ava",}`` | Incorrect. No trailing commas.
+
+
+    .. multichoice::
+
+        What does ``indent=4`` do in ``json.dumps(data, indent=4)``?
+
+        [x] Spreads the JSON over several lines so it is easy to read | Correct!
+        [ ] Keeps only 4 items | Incorrect.
+        [ ] Rounds numbers to 4 places | Incorrect.
+        [ ] Adds 4 blank lines | Incorrect.
+
+
+    .. multichoice::
+
+        ``data = {"pets": [{"name": "Rex"}]}``. How do you get "Rex"?
+
+        [x] ``data["pets"][0]["name"]`` | Correct!
+        [ ] ``data["name"]`` | Incorrect. name is inside the list.
+        [ ] ``data["pets"]["name"]`` | Incorrect. pets is a list, so it needs an index.
+        [ ] ``data[0]["name"]`` | Incorrect. data is a dictionary.
+
+
+    .. multichoice::
+
+        A tuple ``(3, 4)`` is saved with ``json.dump`` and loaded back. What is it now?
+
+        [x] A list [3, 4] | Correct! JSON has arrays, which become lists.
+        [ ] A tuple (3, 4) | Incorrect.
+        [ ] A string "(3, 4)" | Incorrect.
+        [ ] An error | Incorrect.
+
+
+    .. multichoice::
+
+        What error does ``json.loads("{'a': 1}")`` raise?
+
+        [x] json.JSONDecodeError | Correct! Single quotes are not valid JSON.
+        [ ] KeyError | Incorrect.
+        [ ] TypeError | Incorrect.
+        [ ] No error | Incorrect.

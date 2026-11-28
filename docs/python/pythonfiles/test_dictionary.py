@@ -1,205 +1,116 @@
-eastern_state_capitals = {
-                'Victoria': 'Melbourne',
-                'New South Wales': 'Sydney',
-                'Queensland': 'Brisbane'
-                }
-capital = eastern_state_capitals['Victoria']
-print(capital)
+"""Dictionaries: examples using Australian states and capital cities.
 
-eastern_state_capitals = {
-                'Vic': 'Melbourne',
-                'VIC': 'MELB',
-                }
-print(eastern_state_capitals['Vic'])
-print(eastern_state_capitals['VIC'])
-
-# ===============================================
-sample_dict = {'a': 1, 'b': 2, 'c': 3}
-value = sample_dict.get('a')
-print(value)
-# Output is 1
-value = sample_dict.get('d')
-print(value)
-# Output is None
-value = sample_dict.get('d', 0)
-print(value)
-# Output is 0
-
-sample_dict = {'a': 1, 'b': 2, 'c': 3}
-value = sample_dict['a']
-print(value)
-# Output is 1
-# value = sample_dict['d']
-# print(value)
-# Output is Error message KeyError: 'd'
-
-
-# --------------------
-state_capitals = dict([
-    ["New South Wales", "Sydney"],
-    ["Victoria", "Melbourne"],
-    ["Queensland", "Brisbane"]
-])
-print(state_capitals)
-# {'New South Wales': 'Sydney', 'Victoria': 'Melbourne', 'Queensland': 'Brisbane'}
-# --------------------
-capitals = dict([
-    ("South Australia", "Adelaide"),
-    ("Western Australia", "Perth"),
-    ("Australian Capital Territory", "Canberra")
-])
-print(capitals)
-# {'South Australia': 'Adelaide', 'Western Australia': 'Perth', 'Australian Capital Territory': 'Canberra'}
-# --------------------
-states = ["Queensland", "South Australia", "Western Australia"]
-cities = ["Brisbane", "Adelaide", "Perth"]
-capitals = dict(zip(states, cities))
-print(capitals)
-# --------------------
-states = ["Western Australia", "Tasmania", "Northern Territory"]
-cities = ["Perth", "Hobart", "Darwin"]
-capitals = {state: city for state, city in zip(states, cities)}
-print(capitals)
-
-
-simple_dict = dict(a=1, b=2, c=3, d=4)
-print(simple_dict)
-
+A dictionary stores key: value pairs.  dict[key] gives the value.
 """
-my_dict = {'y': 'triangle', 'x': 'square', 'z': 'pentagon'}
-my_dict_sorted_list = sorted(my_dict)
-print(my_dict_sorted_list)
-"""
+import copy
 
-states = ["Western Australia", "Tasmania", "Northern Territory"]
-cities = ["Perth", "Hobart", "Darwin"]
+# ---------------------------------------------------------------
+# 1. Creating dictionaries (five ways)
+# ---------------------------------------------------------------
+print("--- Creating dictionaries ---")
 
-capitals = {}
-for i in range(len(states)):
-    capitals[states[i]] = cities[i]
+# a) Curly brackets
+eastern = {
+    "Victoria": "Melbourne",
+    "New South Wales": "Sydney",
+    "Queensland": "Brisbane",
+}
+print(eastern)
 
-print(capitals)
+# b) dict() with a list of pairs
+southern = dict([("South Australia", "Adelaide"), ("Tasmania", "Hobart")])
+print(southern)
 
-# ----------------------
+# c) dict() with keyword arguments (keys must be simple names)
+release_years = dict(Python=1991, Java=1995, JavaScript=1995)
+print(release_years)
 
-states = ["Queensland", "South Australia", "Western Australia"]
-cities = ["Brisbane", "Adelaide", "Perth"]
+# d) zip() two lists together
+states = ["Western Australia", "Northern Territory"]
+cities = ["Perth", "Darwin"]
+print(dict(zip(states, cities)))
 
+# e) Build it up in a loop
 capitals = {}
 for i in range(len(states)):
     capitals[states[i]] = cities[i]
 print(capitals)
-# {'Queensland': 'Brisbane', 'South Australia': 'Adelaide', 'Western Australia': 'Perth'}
 
-simple_dict = dict(a=1, b=2, c=3, d=4)
-print(simple_dict)
-# {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+# ---------------------------------------------------------------
+# 2. Reading values: [] vs get()
+# ---------------------------------------------------------------
+print("--- Reading values ---")
+print(eastern["Victoria"])                     # Melbourne
+print(eastern.get("Victoria"))                 # Melbourne
+print(eastern.get("Tasmania"))                 # None (no error)
+print(eastern.get("Tasmania", "not listed"))   # not listed
 
-continents = dict(Africa=30.37, Asia=44.58, Europe=10.18)
-print(continents)
-# {'Africa': 30.37, 'Asia': 44.58, 'Europe': 10.18}
+try:
+    print(eastern["Tasmania"])
+except KeyError as error:
+    print("KeyError:", error)
 
-languages_release_years = dict(Python=1991, Java=1995, JavaScript=1995)
-print(languages_release_years)
-# {'Python': 1991, 'Java': 1995, 'JavaScript': 1995}
+# Keys are case-sensitive
+codes = {"Vic": "Melbourne", "VIC": "MELB"}
+print(codes["Vic"], codes["VIC"])
 
+# ---------------------------------------------------------------
+# 3. Adding, changing and deleting
+# ---------------------------------------------------------------
+print("--- Adding, changing, deleting ---")
+eastern["ACT"] = "Canberra"                    # add
+eastern["New South Wales"] = "SYDNEY"          # change
+removed = eastern.pop("Queensland")            # delete and keep the value
+print("Removed:", removed)
+del eastern["ACT"]                             # delete
+eastern.update({"Queensland": "Brisbane", "Tasmania": "Hobart"})
+print(eastern)
+print(len(eastern), "pairs")
 
-# =========================================
+# ---------------------------------------------------------------
+# 4. Looping
+# ---------------------------------------------------------------
+print("--- Looping ---")
+for state in eastern:                          # keys
+    print(state)
+for city in eastern.values():                  # values
+    print(city)
+for state, city in eastern.items():            # both
+    print(f"The capital of {state} is {city}")
 
+# ---------------------------------------------------------------
+# 5. Counting with a dictionary
+# ---------------------------------------------------------------
+print("--- Counting ---")
+votes = ["koala", "kangaroo", "koala", "wombat", "koala"]
+tally = {}
+for animal in votes:
+    tally[animal] = tally.get(animal, 0) + 1
+print(tally)                                   # {'koala': 3, 'kangaroo': 1, 'wombat': 1}
+print("Winner:", max(tally, key=tally.get))
 
+# ---------------------------------------------------------------
+# 6. fromkeys(): same starting value for every key
+# ---------------------------------------------------------------
+print("--- fromkeys ---")
+scores = dict.fromkeys(["Ava", "Ben", "Cara"], 0)
+print(scores)                                  # {'Ava': 0, 'Ben': 0, 'Cara': 0}
+scores["Ben"] += 5
+print(scores)
 
-import copy
+# ---------------------------------------------------------------
+# 7. Copies: shared, shallow and deep  (Year 9+)
+# ---------------------------------------------------------------
+print("--- Copies ---")
+original = {"name": "Ava", "marks": [80, 90]}
 
-# Original dictionary with various types of values
-original_dict = {
-    'a': 'string',          # String
-    'b': 42,                # Integer
-    'c': (1, 2, 3),         # Tuple
-    'd': [4, 5, 6],         # List
-    'e': {'key': 'value'}   # Dictionary
-}
+shared = original                  # same dictionary, two names
+shallow = original.copy()          # new dictionary, but the list inside is shared
+deep = copy.deepcopy(original)     # completely separate copy
 
-# Create a shallow copy
-shallow_copy = original_dict.copy()
+original["name"] = "Ava M"
+original["marks"].append(100)
 
-# the mutable objects will not change in the original
-shallow_copy['a'] = 'new_string'
-shallow_copy['b'] = 100
-shallow_copy['c'] = (7, 8, 9)
-# the mutable objects will change in the original
-shallow_copy['d'].append(7)
-shallow_copy['e']['key'] = 'new_value'
-
-print("Original Dictionary:", original_dict)
-# Output: {'a': 'string', 'b': 42, 'c': (1, 2, 3), 'd': [4, 5, 6, 7], 'e': {'key': 'new_value'}}
-print("Shallow Copy:", shallow_copy)
-# Output: {'a': 'new_string', 'b': 100, 'c': (7, 8, 9), 'd': [4, 5, 6, 7], 'e': {'key': 'new_value'}}
-
-
-import copy
-
-# Original dictionary with various types of values
-original_dict = {
-    'a': 'string',          # String
-    'b': 42,                # Integer
-    'c': (1, 2, 3),         # Tuple
-    'd': [4, 5, 6],         # List
-    'e': {'key': 'value'}   # Dictionary
-}
-
-# Create a deep copy
-deep_copy = copy.deepcopy(original_dict)
-
-# Modify the values in the deep copy
-deep_copy['a'] = 'new_string'
-deep_copy['b'] = 100
-deep_copy['c'] = (7, 8, 9)
-deep_copy['d'].append(7)
-deep_copy['e']['key'] = 'new_value'
-
-print("Original Dictionary:", original_dict)
-# Output: {'a': 'string', 'b': 42, 'c': (1, 2, 3), 'd': [4, 5, 6], 'e': {'key': 'value'}}
-print("Deep Copy:", deep_copy)
-# Output: {'a': 'new_string', 'b': 100, 'c': (7, 8, 9), 'd': [4, 5, 6, 7], 'e': {'key': 'new_value'}}
-
-#==============================================
-
-keys = ('a', 'b', 'c')
-value = 0
-new_dict = dict.fromkeys(keys, value)
-print(new_dict)
-# Output is {'a': 0, 'b': 0, 'c': 0}
-
-# ==============================================
-
-# Example 1: Create a dictionary with keys from coordinates_dict and a default value
-keys = ('x', 'y', 'z')
-value = 0
-coordinates_dict = dict.fromkeys(keys, value)
-print(coordinates_dict)
-# Output is {'x': 0, 'y': 0, 'z': 0}
-
-# Example 2: Create a dictionary with keys from fruits_dict and a default value
-keys = ('apple', 'banana', 'cherry')
-value = 'unknown'
-fruits_dict = dict.fromkeys(keys, value)
-print(fruits_dict)
-# Output is {'apple': 'unknown', 'banana': 'unknown', 'cherry': 'unknown'}
-
-# Example 3: Create a dictionary with keys from colors_dict and a default value
-keys = ('red', 'green', 'blue')
-value = '#FFFFFF'
-colors_dict = dict.fromkeys(keys, value)
-print(colors_dict)
-# Output is {'red': '#FFFFFF', 'green': '#FFFFFF', 'blue': '#FFFFFF'}
-
-# Example 4: Create a dictionary with keys from animals_dict and a default value
-keys = ('cat', 'dog', 'bird')
-value = 'sound'
-animals_dict = dict.fromkeys(keys, value)
-print(animals_dict)
-# Output is {'cat': 'sound', 'dog': 'sound', 'bird': 'sound'}
-
-# ==========================
-
-
+print("shared: ", shared)          # sees every change
+print("shallow:", shallow)         # name unchanged, but the shared list changed
+print("deep:   ", deep)            # nothing changed

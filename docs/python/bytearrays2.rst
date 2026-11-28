@@ -31,6 +31,55 @@ Syntax:
     print(x)
     # Output is bytearray(b'abc123')
 
+Syntax Summary
+--------------
+
+``ba = bytearray(b"cat")`` is used in the examples below. These methods **change** the bytearray itself.
+
+.. list-table::
+    :widths: 34 34 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **ba becomes**
+    *   - ``bytearray(b"...")``
+        - ``ba = bytearray(b"cat")``
+        - ``bytearray(b'cat')``
+    *   - ``bytearray(n)``
+        - ``bytearray(2)``
+        - ``bytearray(b'\x00\x00')``
+    *   - ``ba[i] = n``
+        - ``ba[0] = ord("b")``
+        - ``bytearray(b'bat')``
+    *   - ``.append(n)``
+        - ``ba.append(ord("s"))``
+        - ``bytearray(b'cats')``
+    *   - ``.extend(data)``
+        - ``ba.extend(b"fish")``
+        - ``bytearray(b'catfish')``
+    *   - ``.insert(i, n)``
+        - ``ba.insert(0, ord("s"))``
+        - ``bytearray(b'scat')``
+    *   - ``.pop()``
+        - ``ba.pop()``
+        - returns ``116``; ``bytearray(b'ca')``
+    *   - ``.remove(n)``
+        - ``ba.remove(ord("a"))``
+        - ``bytearray(b'ct')``
+    *   - ``.reverse()``
+        - ``ba.reverse()``
+        - ``bytearray(b'tac')``
+    *   - ``.clear()``
+        - ``ba.clear()``
+        - ``bytearray(b'')``
+    *   - ``.decode()``
+        - ``ba.decode()``
+        - returns ``'cat'``
+    *   - ``bytes(ba)``
+        - ``bytes(ba)``
+        - returns ``b'cat'`` (a fixed copy)
+
 ----
 
 bytearray Methods
@@ -220,3 +269,110 @@ append
         print(string)
         # Output is Hello, World!
 
+----
+
+More Worked Examples
+--------------------
+
+| Download all the worked examples on this page as one file: :download:`bytearrays2_examples.py <pythonfiles/bytearrays2_examples.py>`
+
+.. code-block:: python
+
+    ba = bytearray(b"cat")
+    ba[0] = ord("b")
+    print(ba)
+    ba.append(ord("s"))
+    print(ba)
+    ba.extend(b"!!")
+    print(ba)
+    ba.reverse()
+    print(ba.decode())
+    last = ba.pop()
+    print(last, chr(last))
+    print(bytes(ba))
+
+**Output:**
+
+.. code-block:: text
+
+    bytearray(b'bat')
+    bytearray(b'bats')
+    bytearray(b'bats!!')
+    !!stab
+    98 b
+    b'!!sta'
+
+
+----
+
+Practice
+--------
+
+Fill in the code
+~~~~~~~~~~~~~~~~
+
+.. fillin::
+
+    ba = bytearray(b"pen")
+
+    # Change the first letter to t
+    ba[@@0@@] = ord("t")
+
+    # Add the letter s on the end
+    ba.@@append@@(ord("s"))
+
+    # Add b"ny" on the end
+    ba.@@extend@@(b"ny")
+
+    # Turn it into a string
+    word = ba.@@decode@@()
+
+Multiple choice questions
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 4
+
+
+    .. multichoice::
+
+        ``ba = bytearray(b"hat")`` then ``ba[0] = ord("c")``. What is ``ba.decode()``?
+
+        [x] "cat" | Correct!
+        [ ] "hat" | Incorrect. bytearrays can be changed.
+        [ ] "chat" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What must you give to ``ba.append()``?
+
+        [x] One integer from 0 to 255 | Correct! e.g. ba.append(ord("s")).
+        [ ] A string | Incorrect.
+        [ ] A list of strings | Incorrect.
+        [ ] Nothing | Incorrect.
+
+
+    .. multichoice::
+
+        Which method adds several bytes to the end?
+
+        [x] ``extend()`` | Correct!
+        [ ] ``append()`` | Incorrect. append() adds one value.
+        [ ] ``insert()`` | Incorrect.
+        [ ] ``add()`` | Incorrect.
+
+
+    .. multichoice::
+
+        ``ba = bytearray(b"abc")``. What does ``ba.pop()`` return?
+
+        [x] 99 | Correct! It removes the last byte (c = 99) and returns it.
+        [ ] "c" | Incorrect. Bytes are integers.
+        [ ] b"c" | Incorrect.
+        [ ] bytearray(b"ab") | Incorrect. That is what ba becomes.

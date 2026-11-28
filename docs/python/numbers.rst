@@ -17,6 +17,74 @@ Python Numbers
     print("Price:", price, type(price))
     print("Complex:", z, type(z))
 
+Syntax Summary
+==============
+
+.. list-table::
+    :widths: 30 32 38
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result**
+    *   - Integer
+        - ``42``, ``-7``, ``1_000_000``
+        - Whole number (``int``). Underscores make big numbers easy to read.
+    *   - Float
+        - ``3.14``, ``2.0``, ``1.5e3``
+        - Decimal (``float``). ``1.5e3`` is 1500.0
+    *   - ``+ - * /``
+        - ``7 / 2``
+        - ``3.5`` (``/`` always gives a float)
+    *   - ``//`` and ``%``
+        - ``7 // 2``, ``7 % 2``
+        - ``3`` and ``1`` (whole part and remainder)
+    *   - ``**``
+        - ``2 ** 5``
+        - ``32``
+    *   - ``int(x)``
+        - ``int(4.9)``, ``int("12")``
+        - ``4``, ``12``
+    *   - ``float(x)``
+        - ``float("2.5")``
+        - ``2.5``
+    *   - ``round(x)``
+        - ``round(3.7)``
+        - ``4``
+    *   - ``round(x, n)``
+        - ``round(3.14159, 2)``
+        - ``3.14``
+    *   - ``abs(x)``
+        - ``abs(-8)``
+        - ``8``
+    *   - ``max()`` / ``min()``
+        - ``max(3, 9, 4)``
+        - ``9``
+    *   - ``sum(list)``
+        - ``sum([1, 2, 3])``
+        - ``6``
+    *   - ``import math``
+        - ``math.sqrt(16)``
+        - ``4.0``
+    *   - ``math.pi``
+        - ``math.pi``
+        - ``3.141592653589793``
+    *   - ``math.floor()`` / ``math.ceil()``
+        - ``math.ceil(2.1)``
+        - ``3`` (round up); ``math.floor(2.9)`` is ``2``
+    *   - ``import random``
+        - ``random.randint(1, 6)``
+        - A random whole number from 1 to 6 (both included)
+    *   - ``f"{x:.2f}"``
+        - ``f"{2.5:.2f}"``
+        - ``"2.50"`` (two decimal places)
+
+.. admonition:: Floats are not always exact
+    :class: note
+
+    ``0.1 + 0.2`` gives ``0.30000000000000004`` because computers store decimals in binary.
+    Use ``round()`` or an f-string like ``f"{x:.2f}"`` when showing money.
+
 ----
 
 Numeric Types and Arithmetic Operators (+, -, *, /, //, %, **)
@@ -129,7 +197,7 @@ Multiple Choice Questions
         [x] The remainder after division | Correct! Modulus returns leftover remainder from integer division.
         [ ] The percentage of two numbers | Incorrect. % returns division remainder.
         [ ] The result rounded down | Incorrect. Floor division // rounds down.
-        [ ] Power exponentiation | Incorrect. ** performs exponentiation.
+        [ ] Power exponentiation | Incorrect. ``**`` performs exponentiation.
 
 
     .. multichoice::
@@ -146,10 +214,10 @@ Multiple Choice Questions
 
         Which expression calculates $5^3$ (5 raised to the power of 3) in Python?
 
-        [x] 5 ** 3 | Correct! ** is the exponentiation operator in Python.
+        [x] 5 ``**`` 3 | Correct! ``**`` is the exponentiation operator in Python.
         [ ] 5 ^ 3 | Incorrect. ^ is a bitwise XOR operator in Python.
-        [ ] 5 * 3 | Incorrect. * performs multiplication.
-        [ ] power(5, 3) | Incorrect. Correct exponent operator is ** or pow(5, 3).
+        [ ] 5 ``*`` 3 | Incorrect. ``*`` performs multiplication.
+        [ ] power(5, 3) | Incorrect. Correct exponent operator is ``**`` or pow(5, 3).
 
 
     .. multichoice::
@@ -186,7 +254,7 @@ Multiple Choice Questions
 
         What is the result of ``2 + 3 * 4`` according to operator precedence?
 
-        [x] 14 | Correct! Multiplication takes precedence over addition (3 * 4 = 12; 2 + 12 = 14).
+        [x] 14 | Correct! Multiplication takes precedence over addition (3 ``*`` 4 = 12; 2 + 12 = 14).
         [ ] 20 | Incorrect. Precedence executes multiplication before addition.
         [ ] 24 | Incorrect. Follows standard operator precedence rules.
         [ ] 10 | Incorrect. Evaluates to 14.
@@ -391,3 +459,329 @@ Multiple Choice Questions
         [ ] 2.5 | Incorrect. Rounds to whole integer when ndigits is omitted.
         [ ] Error | Incorrect. Valid rounding operation.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`numbers_examples.py <pythonfiles/numbers_examples.py>`
+
+Example 1: int and float
+------------------------
+
+.. code-block:: python
+
+    a = 10
+    b = 4
+    print(a / b, type(a / b))
+    print(a // b, type(a // b))
+    print(a + 0.0)
+    print(1_000_000 + 1)
+
+**Output:**
+
+.. code-block:: text
+
+    2.5 <class 'float'>
+    2 <class 'int'>
+    10.0
+    1000001
+
+
+Example 2: Rounding
+-------------------
+
+.. code-block:: python
+
+    price = 19.987
+    print(round(price))
+    print(round(price, 2))
+    print(f"${price:.2f}")
+
+    print(0.1 + 0.2)
+    print(round(0.1 + 0.2, 2))
+
+**Output:**
+
+.. code-block:: text
+
+    20
+    19.99
+    $19.99
+    0.30000000000000004
+    0.3
+
+
+Example 3: Using the math module
+--------------------------------
+
+.. code-block:: python
+
+    import math
+
+    radius = 3
+    area = math.pi * radius ** 2
+    print("Area:", round(area, 2))
+
+    print(math.sqrt(81))
+    print(math.floor(4.8))
+    print(math.ceil(4.2))
+
+**Output:**
+
+.. code-block:: text
+
+    Area: 28.27
+    9.0
+    4
+    5
+
+
+Example 4: How many buses?
+--------------------------
+
+| ``math.ceil()`` rounds up, which is useful when you cannot have part of something.
+
+.. code-block:: python
+
+    import math
+
+    students = 130
+    seats_per_bus = 48
+    buses = math.ceil(students / seats_per_bus)
+    print("Buses needed:", buses)
+
+**Output:**
+
+.. code-block:: text
+
+    Buses needed: 3
+
+
+Example 5: Statistics on a list
+-------------------------------
+
+.. code-block:: python
+
+    temps = [22, 25, 19, 30, 27]
+    print("Highest:", max(temps))
+    print("Lowest:", min(temps))
+    print("Total:", sum(temps))
+    print("Average:", sum(temps) / len(temps))
+    print("Range:", max(temps) - min(temps))
+
+**Output:**
+
+.. code-block:: text
+
+    Highest: 30
+    Lowest: 19
+    Total: 123
+    Average: 24.6
+    Range: 11
+
+
+Example 6: Random numbers
+-------------------------
+
+.. code-block:: python
+
+    import random
+
+    dice = random.randint(1, 6)
+    print("You rolled", dice)
+
+    chance = random.random()      # a float from 0.0 up to (not including) 1.0
+    print(chance)
+
+| The output changes each time you run it.
+
+Example 7: Distance between two numbers
+---------------------------------------
+
+.. code-block:: python
+
+    guess = 42
+    secret = 50
+    difference = abs(guess - secret)
+    print("You were", difference, "away")
+
+**Output:**
+
+.. code-block:: text
+
+    You were 8 away
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Forgetting ``import math`` before ``math.sqrt()`` gives a ``NameError``.
+    - ``int(3.9)`` is ``3``, not ``4``. Use ``round()`` to round.
+    - ``random.randint(1, 6)`` **includes** 6, but ``range(1, 6)`` does not.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    import math
+
+    # Square root of 49
+    root = math.@@sqrt@@(49)
+
+    # Round 3.14159 to 2 decimal places
+    short = @@round@@(3.14159, 2)
+
+    # Always round UP
+    boxes = math.@@ceil@@(items / 12)
+
+    # Make -15 positive
+    distance = @@abs@@(-15)
+
+    # Largest value in the list
+    best = @@max@@(scores)
+
+.. fillin::
+
+    print(7 / 2)            # @@3.5@@
+    print(7 // 2)           # @@3@@
+    print(int(6.99))        # @@6@@
+    print(round(6.5001))    # @@7@@
+    print(abs(-3))          # @@3@@
+    print(min(4, 2, 8))     # @@2@@
+    print(2 ** 10)          # @@1024@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the words into the gaps to complete the circle calculator.
+    :show-code:
+
+    @@import@@ math
+    radius = 2.5
+    area = math.@@pi@@ * radius ** 2
+    circumference = 2 * math.pi * radius
+    print(@@round@@(area, 1))
+    print(math.@@floor@@(circumference))
+    print(@@abs@@(-radius))
+
+Code ordering
+-------------
+
+**Example 1:** Work out the average of a list of scores.
+
+.. ordering::
+
+    scores = [70, 85, 90]
+    total = sum(scores)
+    average = total / len(scores)
+    print(round(average, 1))
+
+----
+
+**Example 2:** Roll a dice until you get a 6.
+
+.. ordering::
+
+    import random
+    roll = 0
+    while roll != 6:
+        roll = random.randint(1, 6)
+        print(roll)
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What does ``round(2.678, 1)`` give?
+
+        [x] 2.7 | Correct! Rounded to 1 decimal place.
+        [ ] 2.6 | Incorrect. 2.678 rounds up.
+        [ ] 3 | Incorrect. That would be round(2.678).
+        [ ] 2.68 | Incorrect. That is 2 decimal places.
+
+
+    .. multichoice::
+
+        What does ``math.ceil(7.1)`` give?
+
+        [x] 8 | Correct! ceil always rounds up.
+        [ ] 7 | Incorrect. That is floor.
+        [ ] 7.1 | Incorrect.
+        [ ] 7.0 | Incorrect.
+
+
+    .. multichoice::
+
+        What does ``abs(-12)`` give?
+
+        [x] 12 | Correct! abs gives the distance from zero.
+        [ ] -12 | Incorrect.
+        [ ] 0 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        Which line could print 6?
+
+        [x] ``print(random.randint(1, 6))`` | Correct! randint includes both ends.
+        [ ] ``print(random.randint(1, 5))`` | Incorrect. The largest is 5.
+        [ ] ``print(list(range(1, 6))[5])`` | Incorrect. That list has only 5 items, so this is an IndexError.
+        [ ] ``print(random.random())`` | Incorrect. random() gives a float below 1.
+
+
+    .. multichoice::
+
+        What type is the result of ``8 / 4``?
+
+        [x] float | Correct! / always gives a float (2.0).
+        [ ] int | Incorrect.
+        [ ] str | Incorrect.
+        [ ] bool | Incorrect.
+
+
+    .. multichoice::
+
+        What must you write before using ``math.sqrt()``?
+
+        [x] ``import math`` | Correct!
+        [ ] ``include math`` | Incorrect. Python uses import.
+        [ ] ``using math`` | Incorrect.
+        [ ] Nothing | Incorrect. You get a NameError without import.
+
+
+    .. multichoice::
+
+        What does ``sum([2, 4, 6]) / 3`` give?
+
+        [x] 4.0 | Correct! 12 / 3 is 4.0.
+        [ ] 4 | Incorrect. / gives a float.
+        [ ] 12 | Incorrect. That is just the sum.
+        [ ] 2 | Incorrect.
+
+
+    .. multichoice::
+
+        Which shows ``x = 5.5`` as ``5.50``?
+
+        [x] ``f"{x:.2f}"`` | Correct!
+        [ ] ``round(x, 2)`` | Incorrect. This gives 5.5 because trailing zeros are dropped.
+        [ ] ``int(x)`` | Incorrect. This gives 5.
+        [ ] ``str(x) + 2`` | Incorrect. This is a TypeError.

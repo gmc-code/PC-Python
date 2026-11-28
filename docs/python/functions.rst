@@ -15,6 +15,71 @@ Python Functions
     # Calling (executing) the function
     greet()
 
+Syntax Summary
+==============
+
+.. code-block:: python
+
+    # Define a function (does not run yet)
+    def function_name(parameter1, parameter2):
+        """Docstring: what the function does."""
+        # body: indented code
+        return result          # optional: send a value back
+
+    # Call the function (this runs it)
+    answer = function_name(argument1, argument2)
+
+.. list-table::
+    :widths: 34 34 32
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Meaning**
+    *   - ``def name():``
+        - ``def greet():``
+        - Define a function with no parameters
+    *   - ``def name(a, b):``
+        - ``def add(a, b):``
+        - Parameters are the names in the brackets
+    *   - ``name(x, y)``
+        - ``add(3, 4)``
+        - Call the function; ``3`` and ``4`` are the arguments
+    *   - ``return value``
+        - ``return a + b``
+        - Send a value back and stop the function
+    *   - ``return a, b``
+        - ``return low, high``
+        - Return several values (as a tuple)
+    *   - No ``return``
+        - ``print(greet())``
+        - The function returns ``None``
+    *   - Default parameter
+        - ``def greet(name="friend"):``
+        - Used when no argument is given
+    *   - Keyword argument
+        - ``greet(name="Ava")``
+        - Name the parameter when calling
+    *   - ``*args``
+        - ``def total(*nums):``
+        - Accept any number of arguments (a tuple)
+    *   - Local variable
+        - a variable made inside ``def``
+        - Only exists inside the function
+    *   - ``global name``
+        - ``global score``
+        - Change a variable made outside the function
+    *   - Docstring
+        - ``"""Return the area."""``
+        - Describes the function; shown by ``help()``
+
+.. admonition:: print vs return
+    :class: tip
+
+    - ``print()`` **shows** a value on the screen. The program cannot use it afterwards.
+    - ``return`` **gives back** a value so it can be stored, used in maths or printed later.
+    - Most useful functions **return** a value and let the caller decide what to do with it.
+
 ----
 
 Defining and Calling Functions
@@ -765,3 +830,406 @@ Multiple Choice Questions
         [ ] None | Incorrect. val holds string "A".
         [ ] SyntaxError | Incorrect. Valid global variable access.
 
+----
+
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`functions_examples.py <pythonfiles/functions_examples.py>`
+
+Example 1: A function with no parameters
+----------------------------------------
+
+.. code-block:: python
+
+    def draw_line():
+        print("-" * 20)
+
+    draw_line()
+    print("Weekly report")
+    draw_line()
+
+**Output:**
+
+.. code-block:: text
+
+    --------------------
+    Weekly report
+    --------------------
+
+
+Example 2: Parameters and return
+--------------------------------
+
+.. code-block:: python
+
+    def rectangle_area(length, width):
+        """Return the area of a rectangle."""
+        return length * width
+
+    a = rectangle_area(5, 3)
+    b = rectangle_area(2, 10)
+    print(a, b, a + b)
+
+**Output:**
+
+.. code-block:: text
+
+    15 20 35
+
+
+Example 3: print vs return
+--------------------------
+
+.. code-block:: python
+
+    def double_print(n):
+        print(n * 2)
+
+    def double_return(n):
+        return n * 2
+
+    x = double_print(4)       # shows 8, but x gets None
+    y = double_return(4)      # shows nothing, y gets 8
+    print("x is", x)
+    print("y is", y)
+
+**Output:**
+
+.. code-block:: text
+
+    8
+    x is None
+    y is 8
+
+
+Example 4: Converting temperatures
+----------------------------------
+
+.. code-block:: python
+
+    def c_to_f(celsius):
+        return celsius * 9 / 5 + 32
+
+    for c in [0, 25, 100]:
+        print(f"{c} C = {c_to_f(c)} F")
+
+**Output:**
+
+.. code-block:: text
+
+    0 C = 32.0 F
+    25 C = 77.0 F
+    100 C = 212.0 F
+
+
+Example 5: A function that returns True or False
+------------------------------------------------
+
+.. code-block:: python
+
+    def is_valid_age(age):
+        return 0 < age < 120
+
+    print(is_valid_age(13))
+    print(is_valid_age(-5))
+
+**Output:**
+
+.. code-block:: text
+
+    True
+    False
+
+
+Example 6: Default and keyword arguments
+----------------------------------------
+
+.. code-block:: python
+
+    def greet(name, greeting="Hello"):
+        return f"{greeting}, {name}!"
+
+    print(greet("Ava"))
+    print(greet("Ben", "G'day"))
+    print(greet(greeting="Hi", name="Cara"))
+
+**Output:**
+
+.. code-block:: text
+
+    Hello, Ava!
+    G'day, Ben!
+    Hi, Cara!
+
+
+Example 7: Returning more than one value
+----------------------------------------
+
+.. code-block:: python
+
+    def stats(numbers):
+        average = sum(numbers) / len(numbers)
+        return min(numbers), max(numbers), average
+
+    low, high, avg = stats([4, 9, 2, 7])
+    print(low, high, avg)
+
+**Output:**
+
+.. code-block:: text
+
+    2 9 5.5
+
+
+Example 8: Functions calling functions
+--------------------------------------
+
+.. code-block:: python
+
+    def square(n):
+        return n * n
+
+    def sum_of_squares(a, b):
+        return square(a) + square(b)
+
+    print(sum_of_squares(3, 4))
+
+**Output:**
+
+.. code-block:: text
+
+    25
+
+
+Example 9: Local variables stay inside
+--------------------------------------
+
+.. code-block:: python
+
+    def make_total():
+        total = 100           # local: only exists in here
+        return total
+
+    total = 5                 # a different, global variable
+    result = make_total()
+    print(result, total)
+
+**Output:**
+
+.. code-block:: text
+
+    100 5
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - Calling a function before it is defined gives a ``NameError``. Put ``def`` above the call.
+    - Forgetting the brackets: ``greet`` does not call the function; ``greet()`` does.
+    - Giving the wrong number of arguments gives a ``TypeError``.
+    - Lines after ``return`` (in the same block) never run.
+    - Using ``print`` when you need ``return``, then getting ``None``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Define a function called triple with one parameter n
+    @@def@@ triple(n):
+        # Send back three times n
+        @@return@@ n * 3
+
+    # Call the function with 5 and store the answer
+    answer = @@triple@@(5)
+
+.. fillin::
+
+    def add(a, b):
+        return a + b
+
+    def shout(word):
+        print(word.upper())
+
+    print(add(2, 3))          # @@5@@
+    print(add("a", "b"))      # @@ab@@
+    x = shout("hi")           # prints @@HI@@
+    print(x)                  # @@None@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the keywords into the gaps to complete the grade function.
+    :show-code:
+
+    @@def@@ grade(mark):
+        if mark >= 85:
+            @@return@@ "A"
+        elif mark >= 65:
+            return "B"
+        else:
+            return "C"
+
+    for m in [90, 70, 40]:
+        print(m, @@grade@@(m))
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the shop function.
+    :show-code:
+
+    def total_cost(price, qty, discount=@@0@@):
+        cost = price * @@qty@@
+        return cost - discount
+
+    print(total_cost(5, 4))
+    print(total_cost(5, 4, @@discount@@=3))
+
+Code ordering
+-------------
+
+**Example 1:** A function that finds the area of a circle.
+
+.. ordering::
+
+    import math
+    def circle_area(radius):
+        area = math.pi * radius ** 2
+        return round(area, 2)
+    print(circle_area(3))
+
+----
+
+**Example 2:** A function that counts vowels.
+
+.. ordering::
+
+    def count_vowels(word):
+        count = 0
+        for letter in word.lower():
+            if letter in "aeiou":
+                count += 1
+        return count
+    print(count_vowels("Australia"))
+
+----
+
+**Example 3:** Use one function inside another.
+
+.. ordering::
+
+    def is_even(n):
+        return n % 2 == 0
+    def count_evens(numbers):
+        total = 0
+        for n in numbers:
+            if is_even(n):
+                total += 1
+        return total
+    print(count_evens([1, 2, 4, 7]))
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        Which keyword starts a function definition?
+
+        [x] ``def`` | Correct!
+        [ ] ``function`` | Incorrect. That is JavaScript.
+        [ ] ``func`` | Incorrect.
+        [ ] ``define`` | Incorrect.
+
+
+    .. multichoice::
+
+        In ``def area(w, h):``, what are ``w`` and ``h``?
+
+        [x] Parameters | Correct!
+        [ ] Arguments | Incorrect. Arguments are the values given in the call.
+        [ ] Return values | Incorrect.
+        [ ] Global variables | Incorrect.
+
+
+    .. multichoice::
+
+        What does a function return if it has no ``return`` statement?
+
+        [x] None | Correct!
+        [ ] 0 | Incorrect.
+        [ ] An empty string | Incorrect.
+        [ ] It causes an error | Incorrect.
+
+
+    .. multichoice::
+
+        ``def f(x): return x + 1``. What is ``f(f(3))``?
+
+        [x] 5 | Correct! f(3) is 4, then f(4) is 5.
+        [ ] 4 | Incorrect. f is called twice.
+        [ ] 3 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        ``def greet(name="friend"):`` What does ``greet()`` use for ``name``?
+
+        [x] "friend" | Correct! The default value is used.
+        [ ] None | Incorrect.
+        [ ] "" | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        What happens to lines after ``return`` in the same block?
+
+        [x] They never run | Correct! return ends the function.
+        [ ] They run after the return | Incorrect.
+        [ ] They run first | Incorrect.
+        [ ] They cause a SyntaxError | Incorrect.
+
+
+    .. multichoice::
+
+        ``def add(a, b): return a + b``. What does ``add(1)`` cause?
+
+        [x] TypeError, because b is missing | Correct!
+        [ ] It returns 1 | Incorrect.
+        [ ] It returns None | Incorrect.
+        [ ] NameError | Incorrect.
+
+
+    .. multichoice::
+
+        Why is ``return`` usually better than ``print`` inside a function?
+
+        [x] The returned value can be stored and used later | Correct!
+        [ ] return is faster to type | Incorrect.
+        [ ] print does not work in functions | Incorrect.
+        [ ] return shows the value in colour | Incorrect.
+
+
+    .. multichoice::
+
+        A variable made inside a function is called...
+
+        [x] a local variable | Correct! It only exists inside the function.
+        [ ] a global variable | Incorrect.
+        [ ] a parameter | Incorrect. Parameters are in the def brackets.
+        [ ] a constant | Incorrect.

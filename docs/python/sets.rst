@@ -12,6 +12,77 @@ Sets
     # Creating a simple set of numbers (duplicates are automatically ignored)
     numbers = {1, 2, 3, 3, 4}  # Result: {1, 2, 3, 4}
 
+Syntax Summary
+==============
+
+``a = {1, 2, 3}`` and ``b = {3, 4}`` are used in the examples below.
+
+.. list-table::
+    :widths: 32 30 38
+    :header-rows: 1
+
+    *   - **Syntax**
+        - **Example**
+        - **Result / meaning**
+    *   - ``{x, y, z}``
+        - ``a = {1, 2, 3}``
+        - Make a set (no duplicates, no order)
+    *   - ``set()``
+        - ``empty = set()``
+        - An empty set (``{}`` is an empty **dict**)
+    *   - ``set(list)``
+        - ``set([1, 1, 2])``
+        - ``{1, 2}`` (removes duplicates)
+    *   - ``.add(x)``
+        - ``a.add(4)``
+        - Add one item
+    *   - ``.update(items)``
+        - ``a.update([5, 6])``
+        - Add several items
+    *   - ``.remove(x)``
+        - ``a.remove(2)``
+        - Remove ``x`` (``KeyError`` if missing)
+    *   - ``.discard(x)``
+        - ``a.discard(9)``
+        - Remove ``x`` if it is there (no error)
+    *   - ``.pop()``
+        - ``a.pop()``
+        - Remove and return any one item
+    *   - ``.clear()``
+        - ``a.clear()``
+        - Remove everything
+    *   - ``len(set)``
+        - ``len(a)``
+        - ``3``
+    *   - ``x in set``
+        - ``2 in a``
+        - ``True`` (very fast)
+    *   - ``a | b`` or ``a.union(b)``
+        - ``a | b``
+        - ``{1, 2, 3, 4}`` (in either)
+    *   - ``a & b`` or ``a.intersection(b)``
+        - ``a & b``
+        - ``{3}`` (in both)
+    *   - ``a - b`` or ``a.difference(b)``
+        - ``a - b``
+        - ``{1, 2}`` (in ``a`` but not ``b``)
+    *   - ``a ^ b``
+        - ``a ^ b``
+        - ``{1, 2, 4}`` (in one but not both)
+    *   - ``a <= b`` or ``a.issubset(b)``
+        - ``{1, 2} <= a``
+        - ``True``
+    *   - ``sorted(set)``
+        - ``sorted({3, 1, 2})``
+        - ``[1, 2, 3]`` (a sorted list)
+
+.. admonition:: Things sets cannot do
+    :class: tip
+
+    - No indexes: ``a[0]`` is a ``TypeError``, because sets have no order.
+    - No duplicates: ``{1, 1, 1}`` is just ``{1}``.
+    - Items must be immutable: numbers, strings and tuples are fine; lists are not.
+
 ----
 
 Adding Items to a Set
@@ -569,7 +640,7 @@ Multiple Choice Questions
 ----
 
 Iterating Through a Set
-======================
+=======================
 
 Iterating means stepping through items in a set one by one using a **for loop**. Because sets are **unordered**, items may appear in any random order during iteration!
 
@@ -711,4 +782,301 @@ Multiple Choice Questions
         [ ] {"a", "b"} | Incorrect. The loop prints items individually.
         [ ] Error | Incorrect. Valid loop syntax.
 
+----
 
+More Worked Examples
+====================
+
+| Download all the worked examples on this page as one file: :download:`sets_examples.py <pythonfiles/sets_examples.py>`
+
+Example 1: Removing duplicates
+------------------------------
+
+.. code-block:: python
+
+    votes = ["pizza", "tacos", "pizza", "sushi", "tacos", "pizza"]
+    choices = set(votes)
+    print("Different choices:", len(choices))
+    print(sorted(choices))
+
+**Output:**
+
+.. code-block:: text
+
+    Different choices: 3
+    ['pizza', 'sushi', 'tacos']
+
+
+Example 2: Adding and removing
+------------------------------
+
+.. code-block:: python
+
+    badges = {"bronze"}
+    badges.add("silver")
+    badges.add("bronze")          # already there, so nothing changes
+    badges.update(["gold", "star"])
+    badges.discard("platinum")    # not there, but no error
+    badges.remove("star")
+    print(sorted(badges))
+    print(len(badges))
+
+**Output:**
+
+.. code-block:: text
+
+    ['bronze', 'gold', 'silver']
+    3
+
+
+Example 3: Union, intersection and difference
+---------------------------------------------
+
+.. code-block:: python
+
+    soccer = {"Ava", "Ben", "Cara", "Dev"}
+    netball = {"Cara", "Eli", "Ava"}
+
+    print("Plays either:", sorted(soccer | netball))
+    print("Plays both:", sorted(soccer & netball))
+    print("Only soccer:", sorted(soccer - netball))
+    print("Only one sport:", sorted(soccer ^ netball))
+
+**Output:**
+
+.. code-block:: text
+
+    Plays either: ['Ava', 'Ben', 'Cara', 'Dev', 'Eli']
+    Plays both: ['Ava', 'Cara']
+    Only soccer: ['Ben', 'Dev']
+    Only one sport: ['Ben', 'Dev', 'Eli']
+
+
+Example 4: Letters in common
+----------------------------
+
+.. code-block:: python
+
+    word1 = set("python")
+    word2 = set("typing")
+    print(sorted(word1 & word2))
+
+**Output:**
+
+.. code-block:: text
+
+    ['n', 'p', 't', 'y']
+
+
+Example 5: Checking attendance
+------------------------------
+
+.. code-block:: python
+
+    class_list = {"Ava", "Ben", "Cara", "Dev"}
+    present = {"Ben", "Dev"}
+
+    absent = class_list - present
+    print("Absent:", sorted(absent))
+    print("Everyone here?", present == class_list)
+
+**Output:**
+
+.. code-block:: text
+
+    Absent: ['Ava', 'Cara']
+    Everyone here? False
+
+
+Example 6: Unique words in a sentence
+-------------------------------------
+
+.. code-block:: python
+
+    sentence = "the cat and the dog and the bird"
+    words = sentence.split()
+    unique = set(words)
+    print(len(words), "words,", len(unique), "unique")
+
+**Output:**
+
+.. code-block:: text
+
+    8 words, 5 unique
+
+
+.. admonition:: Common mistakes
+    :class: warning
+
+    - ``empty = {}`` makes a dictionary. Use ``set()``.
+    - ``my_set[0]`` is a ``TypeError``. Turn it into a sorted list first.
+    - ``.remove(x)`` gives a ``KeyError`` if ``x`` is missing. Use ``.discard(x)`` to be safe.
+    - Printing a set may show the items in a different order each time. Use ``sorted()``.
+
+----
+
+Extra Practice
+==============
+
+Fill in the code
+----------------
+
+.. fillin::
+
+    # Make an empty set
+    seen = @@set@@()
+
+    # Add "red" to the set
+    seen.@@add@@("red")
+
+    # Remove "blue" without an error if missing
+    seen.@@discard@@("blue")
+
+    # Items in both a and b
+    both = a @@&@@ b
+
+    # Items in a or b
+    either = a @@|@@ b
+
+    # Items in a but not b
+    only_a = a @@-@@ b
+
+.. fillin::
+
+    a = {1, 2, 3, 4}
+    b = {3, 4, 5}
+    print(len(a))           # @@4@@
+    print(len(a | b))       # @@5@@
+    print(len(a & b))       # @@2@@
+    print(len(a - b))       # @@2@@
+    print(5 in a)           # @@False@@
+    print(len({1, 1, 2}))   # @@2@@
+
+Code cloze
+----------
+
+.. cloze:: python
+    :instructions: Drag the items into the gaps to complete the club members program.
+    :show-code:
+
+    chess = {"Mia", "Leo", "Ari"}
+    coding = {"Leo", "Zoe"}
+    chess.@@add@@("Kai")
+    both = chess @@&@@ coding
+    everyone = chess.@@union@@(coding)
+    only_chess = chess @@-@@ coding
+    print(@@sorted@@(both), len(everyone), len(only_chess))
+
+Code ordering
+-------------
+
+**Example 1:** Count the different letters in a word.
+
+.. ordering::
+
+    word = "mississippi"
+    letters = set(word)
+    print(sorted(letters))
+    print(len(letters))
+
+----
+
+**Example 2:** Find students who did not hand in homework.
+
+.. ordering::
+
+    students = {"Ava", "Ben", "Cara"}
+    handed_in = {"Ava", "Cara"}
+    missing = students - handed_in
+    for name in missing:
+        print(name, "needs to hand in homework")
+
+Extra multiple choice questions
+-------------------------------
+
+.. mcqgroup::
+    :nav_position: both
+    :show-instant-feedback:
+    :enable-instant-feedback:
+    :shuffle_questions:
+    :num_questions: 5
+
+
+    .. multichoice::
+
+        What is ``len({2, 2, 3, 3, 3})``?
+
+        [x] 2 | Correct! Sets keep only one copy of each value.
+        [ ] 5 | Incorrect. Duplicates are removed.
+        [ ] 3 | Incorrect.
+        [ ] Error | Incorrect.
+
+
+    .. multichoice::
+
+        How do you make an empty set?
+
+        [x] ``set()`` | Correct!
+        [ ] ``{}`` | Incorrect. That is an empty dictionary.
+        [ ] ``[]`` | Incorrect. That is an empty list.
+        [ ] ``()`` | Incorrect. That is an empty tuple.
+
+
+    .. multichoice::
+
+        ``a = {1, 2, 3}``, ``b = {2, 3, 4}``. What is ``a & b``?
+
+        [x] {2, 3} | Correct! & gives the items in both.
+        [ ] {1, 2, 3, 4} | Incorrect. That is a | b.
+        [ ] {1} | Incorrect. That is a - b.
+        [ ] {1, 4} | Incorrect. That is a ^ b.
+
+
+    .. multichoice::
+
+        ``a = {1, 2, 3}``, ``b = {2, 3, 4}``. What is ``a - b``?
+
+        [x] {1} | Correct! Items in a that are not in b.
+        [ ] {4} | Incorrect. That is b - a.
+        [ ] {2, 3} | Incorrect.
+        [ ] {-1} | Incorrect. Sets are not subtracted like numbers.
+
+
+    .. multichoice::
+
+        What is the difference between ``remove()`` and ``discard()``?
+
+        [x] remove() gives an error if the item is missing; discard() does not | Correct!
+        [ ] discard() deletes the whole set | Incorrect.
+        [ ] They are the same | Incorrect.
+        [ ] remove() only works on numbers | Incorrect.
+
+
+    .. multichoice::
+
+        Why does ``my_set[0]`` cause an error?
+
+        [x] Sets have no order, so they have no indexes | Correct!
+        [ ] The set is empty | Incorrect.
+        [ ] Indexes start at 1 for sets | Incorrect.
+        [ ] You must use my_set(0) | Incorrect.
+
+
+    .. multichoice::
+
+        Which method adds one item to a set?
+
+        [x] ``add()`` | Correct!
+        [ ] ``append()`` | Incorrect. append() is for lists.
+        [ ] ``insert()`` | Incorrect.
+        [ ] ``push()`` | Incorrect.
+
+
+    .. multichoice::
+
+        Which is the quickest way to remove duplicates from a list ``names``?
+
+        [x] ``set(names)`` | Correct!
+        [ ] ``names.unique()`` | Incorrect. Lists do not have unique().
+        [ ] ``sorted(names)`` | Incorrect. This sorts but keeps duplicates.
+        [ ] ``names.remove()`` | Incorrect.
